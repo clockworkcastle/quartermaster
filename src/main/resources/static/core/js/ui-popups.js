@@ -270,7 +270,33 @@
   }
 
 
-  UI.define({ avatar: avatar, box: box, boxes: boxes, columns: columns, confirm: confirm, details: details, figures: figures, modal: modal, profile: profile });
+  var OFFER_KINDS = { ALL: 'All', WHAT_FITS: 'What Fits', IMPORTANT_ONLY: 'Important Only', NOT_NOW: 'Not Now' };
+  /**
+   * Before work that costs: Steward's offer (GET or POST /api/allowances/offer) as a pop-up: the API's usage box with
+   * the cost on its bar, Steward's why, and its choices (All, What Fits, Important Only, Not Now), each with its line.
+   * Resolves with the choice picked, or null for Not Now or Cancel. An offer that doesn't ask resolves All at once,
+   * with no pop-up, unless opts.always (for work the person wants to confirm every time).
+   * opts: {title, offer, ok, always, note}.
+   */
+  function offer(opts) {
+    var o = opts.offer || {}, choices = o.choices || [];
+    if (!o.ask && !opts.always) return Promise.resolve(choices[0] || null);
+    var u = o.usage || {}, unit = u.unit || 'calls';
+    var runs = choices.filter(function (c) { return c.kind !== 'NOT_NOW' && c.fits; });
+    var picked = runs[0] || choices[0] || null;
+    var top = UI.usage({ api: u.label || u.resource, used: u.limit - u.left, limit: u.limit,
+      text: (u.limit - u.left) + ' of ' + u.limit + ' ' + unit + ' used · ' + u.left + ' left',
+      next: picked && picked.kind !== 'NOT_NOW' ? picked.cost : 0 });
+    var list = el('div', 'mt-2');
+    choices.forEach(function (c, i) {
+      list.appendChild(UI.choice('offerChoice', String(i), OFFER_KINDS[c.kind] || c.kind, c.text, c === picked, null,
+        function () { picked = c; }));
+    });
+    return confirm({ title: opts.title, top: top, block: o.why ? [o.why] : null, extra: list, ok: opts.ok, note: opts.note })
+      .then(function (yes) { return yes && picked && picked.kind !== 'NOT_NOW' ? picked : null; });
+  }
+
+  UI.define({ avatar: avatar, box: box, boxes: boxes, columns: columns, confirm: confirm, details: details, figures: figures, modal: modal, offer: offer, profile: profile });
   // the kit's own pieces, as it uses them inside each other, name themselves too (Template Overlay)
   avatar = UI.avatar; box = UI.box; boxes = UI.boxes; columns = UI.columns; figures = UI.figures;
 })(window.UI);

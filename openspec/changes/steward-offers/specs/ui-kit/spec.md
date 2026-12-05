@@ -5,7 +5,7 @@
 its choices, each with its line; it SHALL resolve with the choice picked, or null for Not Now or Cancel. With
 `always`, it SHALL show even when the offer doesn't ask; without, an offer that doesn't ask SHALL resolve All at once.
 
-Checked by: no test yet
+Checked by: `ui.test.js`, `templates.test.js`
 
 #### Scenario: What fits
 - **WHEN** the offer has What Fits "60 calls" and Not Now

@@ -3,7 +3,7 @@
 ### Requirement: Beans found by type
 An app SHALL add its pieces as beans (`NavItem`, `AppSetting`, `ApiKey`, `SettingsDefaults`, `SettingsValues`, `ReadyCheck`, `UiSlot`, and Steward `Action`s for the work that spends calls) and the template SHALL find them by type.
 
-Checked by: `PagesTest`, no test yet (Action beans)
+Checked by: `PagesTest`, `OffersTest` (Action beans)
 
 #### Scenario: Nav item
 - **WHEN** an app declares `new NavItem("Notes", "/notes", 10)`

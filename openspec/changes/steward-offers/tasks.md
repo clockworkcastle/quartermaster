@@ -8,8 +8,8 @@
 
 ## 2. The offer pop-up
 
-- [ ] 2.1 Tests (`ui.test.js`): What Fits and Not Now shown with their lines; picking resolves the choice; Not Now and Cancel resolve null; an offer that doesn't ask resolves All without a pop-up unless `always`
-- [ ] 2.2 `UI.offer` on `UI.confirm` and `UI.usage` (a new `ui-offer.js` if `ui-popups.js` would pass 600 lines); in the gallery
+- [x] 2.1 Tests (`ui.test.js`): What Fits and Not Now shown with their lines; picking resolves the choice; Not Now and Cancel resolve null; an offer that doesn't ask resolves All without a pop-up unless `always`
+- [x] 2.2 `UI.offer` on `UI.confirm` and `UI.usage` (a new `ui-offer.js` if `ui-popups.js` would pass 600 lines); in the gallery
 
 ## 3. Show API Costs and the badges
 

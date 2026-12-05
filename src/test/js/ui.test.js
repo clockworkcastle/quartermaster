@@ -286,6 +286,54 @@ test('UI.confirm: what it uses on top, a note by the buttons, and OK off until r
   void again;
 });
 
+// Steward's offer (GET/POST /api/allowances/offer): 110 of 1,000 calls left, 50 kept spare
+const OFFER = { ask: true, why: '87 calls needed, 60 left',
+  choices: [{ kind: 'WHAT_FITS', units: 0, cost: 60, fits: true, text: '60 calls · squads 48 of the 75', parts: [] },
+            { kind: 'NOT_NOW', units: 0, cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC', parts: [] }],
+  usage: { resource: 'scores-api', label: 'Scores API', unit: 'calls', limit: 1000, spent: 890, left: 110, reserve: 50 } };
+
+test('UI.offer: the usage box, Steward\'s why and its choices; OK resolves the one picked', async () => {
+  const w = load(['ui.js']);
+  const picked = w.UI.offer({ title: 'Refresh Matches', offer: OFFER, ok: 'Refresh' });
+  const m = w.document.querySelectorAll('.modal').pop();
+  assert.ok(m.querySelector('.ui-usage'), 'the API\'s usage box on top');
+  assert.match(m.querySelector('.ui-usage').textContent, /Scores API/);
+  assert.match(m.textContent, /87 calls needed, 60 left/, 'Steward\'s why');
+  const labels = m.querySelectorAll('input[type=radio]').map(r => r.closest('label').textContent);
+  assert.deepEqual(labels, ['What Fits60 calls · squads 48 of the 75', 'Not Now' + 'Not now: starts again at 00:00 UTC']);
+  assert.strictEqual(m.querySelectorAll('input[type=radio]')[0].checked, true, 'the first that runs something, picked');
+  const ok = m.querySelectorAll('.modal-footer button')[1];
+  assert.strictEqual(ok.textContent, 'Refresh');
+  ok.click();
+  const c = await picked;
+  assert.strictEqual(c.kind, 'WHAT_FITS');
+  assert.strictEqual(c.cost, 60);
+});
+
+test('UI.offer: Not Now and Cancel resolve null; an offer that doesn\'t ask resolves All at once, unless always', async () => {
+  let w = load(['ui.js']);
+  let picked = w.UI.offer({ title: 'Refresh', offer: OFFER });
+  let m = w.document.querySelectorAll('.modal').pop();
+  const notNow = m.querySelectorAll('input[type=radio]')[1];
+  notNow.checked = true; notNow.dispatchEvent(new w.Event('change'));
+  m.querySelectorAll('.modal-footer button')[1].click();
+  assert.strictEqual(await picked, null, 'Not Now');
+  picked = w.UI.offer({ title: 'Refresh', offer: OFFER });
+  w.document.querySelectorAll('.modal').pop().dispatchEvent(new w.Event('hidden.bs.modal'));
+  assert.strictEqual(await picked, null, 'Cancel');
+  const all = { ask: false, why: null, choices: [{ kind: 'ALL', units: 12, cost: 12, fits: true, text: '12 calls · 838 left', parts: [] }],
+    usage: OFFER.usage };
+  w = load(['ui.js']);
+  const at = await w.UI.offer({ title: 'Refresh', offer: all });
+  assert.strictEqual(at.kind, 'ALL');
+  assert.strictEqual(w.document.querySelectorAll('.modal').length, 0, 'no pop-up when Steward doesn\'t ask');
+  picked = w.UI.offer({ title: 'Refresh', offer: all, always: true });
+  m = w.document.querySelectorAll('.modal').pop();
+  assert.ok(m, 'always: asked anyway');
+  m.querySelectorAll('.modal-footer button')[1].click();
+  assert.strictEqual((await picked).kind, 'ALL');
+});
+
 test('UI.usage: what is about to be used is a lighter piece on the end of the bar', () => {
   const w = load(['ui.js']);
   const u = w.UI.usage({ api: 'Example API', used: 40, limit: 100, text: 'x', next: 10, notes: ['Last refreshed just now'] });

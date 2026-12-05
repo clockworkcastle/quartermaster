@@ -6,7 +6,7 @@
 each choice's kind, units, cost, whether it fits and its line (number first), with the API's usage now. It SHALL make
 no API calls; an action not declared SHALL be a 400 ProblemDetail.
 
-Checked by: no test yet
+Checked by: `OffersTest`, `AllowancesControllerTest`, `ApiDocsTest`
 
 #### Scenario: Fits
 - **WHEN** "squads" (up to 1 call each, normal) is asked for 12 units with 900 of 1,000 left and 50 spare
