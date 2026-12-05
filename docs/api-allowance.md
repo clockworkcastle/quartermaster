@@ -32,7 +32,7 @@ An app declares each piece of work that spends calls as a Steward `Action` bean 
 work runs, the page asks for Steward's offer and shows it; Steward checks the chosen work again when it runs.
 
 ```java
-@Bean Action squads() { return Action.of("trains-api", "timetables", Cost.each(1)).ranged(); }   // "up to": as many as fit
+@Bean Action timetables() { return Action.of("trains-api", "timetables", Cost.each(1)).ranged(); }   // "up to": as many as fit
 @Bean Action history() { return Action.of("trains-api", "history", Cost.each(1)).at(Priority.OPTIONAL); }
 ```
 
