@@ -176,3 +176,11 @@ day: Quartermaster is the apps' API management (keys), and usage belongs with th
 beyond Spring), so an app without outside APIs loses little by carrying it.
 **api_usage dropped (4 Dec 2026):** the template's old calls-left table, superseded by Steward, is dropped by
 `V4__drop_api_usage.sql`; `Store.saveUsage` and `Store.usage` are gone.
+
+### D23. Steward's offers through the template (5 Dec 2026)
+**Decided:** apps declare the work that spends calls as Steward `Action` beans; the template answers Steward's offer
+for them (`/api/allowances/offer`), draws it (`UI.offer`) and badges the buttons with it (Show API Costs, now a
+template setting). The app works out only what only it knows (how many units), never a cost. **Why:** every app with a
+rationed API needs a cost shown before spending, and a pop-up, a badge and a refusal must say the same number; the
+betting app had four ways of adding up a cost. **Needed Steward 0.3.1:** What Fits for a plan (its parts in order,
+cut down where they can be), so a refresh that doesn't all fit can still do most of it.

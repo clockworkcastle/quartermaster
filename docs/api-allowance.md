@@ -25,3 +25,30 @@ class TrainsAllowance implements Allowance {    // io.github.clockworkcastle.ste
     public Period period() { return Period.DAY; }
 }
 ```
+
+## Before work that costs: offers, the pop-up and cost badges
+
+An app declares each piece of work that spends calls as a Steward `Action` bean (each with its own name). Before the
+work runs, the page asks for Steward's offer and shows it; Steward checks the chosen work again when it runs.
+
+```java
+@Bean Action squads() { return Action.of("trains-api", "timetables", Cost.each(1)).ranged(); }   // "up to": as many as fit
+@Bean Action history() { return Action.of("trains-api", "history", Cost.each(1)).at(Priority.OPTIONAL); }
+```
+
+```js
+// one action, or several on one API as a plan
+App.getJson('/api/allowances/offer?action=timetables&units=75')
+App.sendJson('/api/allowances/offer', [{ action: 'timetables', units: 75 }, { action: 'history', units: 6 }])
+  .then(function (offer) { return UI.offer({ title: 'Refresh', offer: offer, ok: 'Refresh', always: true }); })
+  .then(function (choice) { if (choice) run(choice.parts); });   // null: Not Now or Cancel
+```
+
+- **`GET` / `POST /api/allowances/offer`**: whether to ask, why, the choices (All, What Fits, Important Only, Not Now),
+  each with its cost, whether it fits and its line (number first), and the API's usage. No calls; an action not
+  declared is a 400.
+- **`UI.offer({title, offer, ok, always})`**: the pop-up (usage box, Steward's why, the choices); resolves the choice
+  picked, or null. An offer that doesn't ask resolves All at once, unless `always`.
+- **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's cost on every button marked
+  `data-action="timetables"` (and `data-units="75"`). An app may declare its own setting under the bean name
+  `showApiCostsSetting`; otherwise the template's is used.

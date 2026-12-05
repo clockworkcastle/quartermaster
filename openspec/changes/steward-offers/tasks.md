@@ -18,5 +18,5 @@
 
 ## 4. Docs and check
 
-- [ ] 4.1 `docs/`: how an app declares actions and uses `UI.offer`; a decision (Steward's offers through the template)
-- [ ] 4.2 `openspec validate --all --strict`; `.\run test` green
+- [x] 4.1 `docs/`: how an app declares actions and uses `UI.offer`; a decision (Steward's offers through the template)
+- [x] 4.2 `openspec validate --all --strict`; `.\run test` green
