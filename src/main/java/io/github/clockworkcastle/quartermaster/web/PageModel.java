@@ -17,6 +17,7 @@ import io.github.clockworkcastle.quartermaster.config.DebugProperties;
 import io.github.clockworkcastle.quartermaster.desktop.DesktopMode;
 import io.github.clockworkcastle.quartermaster.model.NavItem;
 import io.github.clockworkcastle.quartermaster.service.ApiKeys;
+import io.github.clockworkcastle.quartermaster.service.AppSettings;
 import io.github.clockworkcastle.quartermaster.service.Settings;
 import io.github.clockworkcastle.quartermaster.service.SetupState;
 
@@ -36,8 +37,11 @@ public class PageModel {
     private final boolean tracing;
     private final Map<String, Object> texts = new LinkedHashMap<>();
 
+    private final ObjectProvider<AppSettings> appSettings;
+
     public PageModel(AppInfo app, Settings settings, SetupState setup, ApiKeys keys, ObjectProvider<NavItem> nav, Environment env,
-                     ObjectProvider<DebugProperties> debug) {
+                     ObjectProvider<DebugProperties> debug, ObjectProvider<AppSettings> appSettings) {
+        this.appSettings = appSettings;
         this.app = app;
         this.debugTools = debug.getIfAvailable(DebugProperties::defaults).tools();
         this.tracing = debugTools && debug.getIfAvailable(DebugProperties::defaults).tracing();
@@ -54,6 +58,17 @@ public class PageModel {
         texts.put("reset", b.bind("local-app.text.reset", Bindable.listOf(String.class)).orElse(
                 List.of("Puts every setting back to the defaults", "Keeps your API keys and data")));
         texts.put("cleared", env.getProperty("local-app.text.cleared", "Data cleared. Your settings and keys are kept."));
+    }
+
+    /** Show API Costs on (Settings › General): the page head says so, and cost-badges.js badges the spending buttons. */
+    @ModelAttribute("showApiCosts")
+    public boolean showApiCosts() {
+        AppSettings a = appSettings.getIfAvailable();
+        try {
+            return a != null && a.isOn("show-api-costs");
+        } catch (IllegalArgumentException notDeclared) {
+            return false;
+        }
     }
 
     @ModelAttribute("app")

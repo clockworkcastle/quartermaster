@@ -29,6 +29,9 @@
     <script src="/core/js/ui-layout.js"></script>
     <!-- the card and footer templates (Cards.table, Footers.usage...): /core/js/cards.js -->
     <script src="/core/js/cards.js"></script>
+    <!-- Show API Costs (Settings › General): Steward's cost on each button marked data-action; off: nothing added -->
+    <script th:inline="javascript">window.SHOW_API_COSTS = /*[[${showApiCosts == true}]]*/ false;</script>
+    <script src="/core/js/cost-badges.js"></script>
     <!-- Template Overlay (Settings → Debugging): outlines and names what's made from the template, on every page.
          A debug tool: not there at all with local-app.debug.tools: false -->
     <script th:if="${debugTools != false}" src="/core/js/inspect.js"></script>

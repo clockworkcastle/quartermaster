@@ -15,7 +15,7 @@ Checked by: `ui.test.js`, `templates.test.js`
 With Show API Costs on, a button marked `data-action` (and `data-units`) SHALL carry a small badge with Steward's cost
 for it, number first ("1 call", "~72 calls" for a learnt one); with it off, none.
 
-Checked by: no test yet
+Checked by: `cost-badges.test.js`
 
 #### Scenario: One call
 - **WHEN** Show API Costs is on and a button has `data-action="highlights"` costing 1 call

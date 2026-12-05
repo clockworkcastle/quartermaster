@@ -293,7 +293,11 @@
         function () { picked = c; }));
     });
     return confirm({ title: opts.title, top: top, block: o.why ? [o.why] : null, extra: list, ok: opts.ok, note: opts.note })
-      .then(function (yes) { return yes && picked && picked.kind !== 'NOT_NOW' ? picked : null; });
+      .then(function (yes) {
+        var run = yes && picked && picked.kind !== 'NOT_NOW' ? picked : null;
+        if (run && window.CostBadges) setTimeout(CostBadges.refresh, 0);   // what's left changes once it runs
+        return run;
+      });
   }
 
   UI.define({ avatar: avatar, box: box, boxes: boxes, columns: columns, confirm: confirm, details: details, figures: figures, modal: modal, offer: offer, profile: profile });

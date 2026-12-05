@@ -13,8 +13,8 @@
 
 ## 3. Show API Costs and the badges
 
-- [ ] 3.1 Tests (`settings.test.js`, `ui.test.js`): the General setting, off by default, kept; a `data-action` button gets "1 call"; off: no badge
-- [ ] 3.2 The `AppSetting` and the badge script in the kit (same key the betting app uses)
+- [x] 3.1 Tests (`settings.test.js`, `ui.test.js`): the General setting, off by default, kept; a `data-action` button gets "1 call"; off: no badge
+- [x] 3.2 The `AppSetting` and the badge script in the kit (same key the betting app uses)
 
 ## 4. Docs and check
 

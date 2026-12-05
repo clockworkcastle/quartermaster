@@ -5,7 +5,9 @@ import javax.sql.DataSource;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.boot.autoconfigure.AutoConfigurationExcludeFilter;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.core.env.Environment;
 
 import io.github.clockworkcastle.quartermaster.config.DebugProperties;
@@ -18,7 +20,9 @@ import io.github.clockworkcastle.quartermaster.repository.Store;
 @AutoConfiguration(beforeName = {
         "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration",            // (Spring Boot 4)
         "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration"})            // (before 4)
-@ComponentScan(basePackages = "io.github.clockworkcastle.quartermaster")
+// (auto-configurations stay out of the scan, so their conditions work: ApiCostsAutoConfiguration)
+@ComponentScan(basePackages = "io.github.clockworkcastle.quartermaster",
+        excludeFilters = @ComponentScan.Filter(type = FilterType.CUSTOM, classes = AutoConfigurationExcludeFilter.class))
 @EnableConfigurationProperties(DebugProperties.class)
 public class LocalAppAutoConfiguration {
 
