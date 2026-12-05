@@ -9,12 +9,12 @@ no API calls; an action not declared SHALL be a 400 ProblemDetail.
 Checked by: no test yet
 
 #### Scenario: Fits
-- **WHEN** "squads" (1 call each, normal) is asked for 12 units with 900 of 1,000 left and 50 spare
-- **THEN** `ask` is false and the one choice is All: "12 calls", fits
+- **WHEN** "squads" (up to 1 call each, normal) is asked for 12 units with 900 of 1,000 left and 50 spare
+- **THEN** `ask` is false and the one choice is All: "up to 12 calls · 850 left", fits
 
 #### Scenario: Doesn't fit
 - **WHEN** a plan of 6 fixtures, 6 results and 75 squads is asked with 110 left and 50 spare
-- **THEN** `ask` is true, All isn't offered, and What Fits is "60 calls"
+- **THEN** `ask` is true, All isn't offered, and What Fits is "60 calls · squads 48 of the 75"
 
 #### Scenario: Unknown action
 - **WHEN** `action=nothing` is asked

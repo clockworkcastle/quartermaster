@@ -7,6 +7,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
+import io.github.clockworkcastle.quartermaster.service.Offers;
 import io.github.clockworkcastle.steward.MemoryAllowanceStore;
 import io.github.clockworkcastle.steward.Steward;
 
@@ -17,7 +18,7 @@ class AllowancesControllerTest {
     void anAppWithStewardGetsItsAllowances() {
         new ApplicationContextRunner()
                 .withBean(Steward.class, () -> new Steward(List.of(), new MemoryAllowanceStore()))
-                .withUserConfiguration(AllowancesController.class)
+                .withUserConfiguration(Offers.class, AllowancesController.class)
                 .run(context -> assertThat(context).hasSingleBean(AllowancesController.class));
     }
 }

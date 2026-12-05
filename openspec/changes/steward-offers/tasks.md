@@ -2,9 +2,9 @@
 
 ## 1. Action beans and the offer answer
 
-- [ ] 1.1 Tests (`AllowancesControllerTest`, `ApiDocsTest`): one action fits (All, "12 calls"); a plan that doesn't fit (What Fits "60 calls", no All); an unknown action is a 400 naming it; no API calls made; two actions with one name fail start-up
-- [ ] 1.2 Collect `Action` beans by name (`LocalAppAutoConfiguration`)
-- [ ] 1.3 The offer answer record and the GET/POST endpoints on `AllowancesController`
+- [x] 1.1 Tests (`AllowancesControllerTest`, `ApiDocsTest`): one action fits (All, "12 calls"); a plan that doesn't fit (What Fits "60 calls", no All); an unknown action is a 400 naming it; no API calls made; two actions with one name fail start-up
+- [x] 1.2 Collect `Action` beans by name (`LocalAppAutoConfiguration`)
+- [x] 1.3 The offer answer record and the GET/POST endpoints on `AllowancesController`
 
 ## 2. The offer pop-up
 
