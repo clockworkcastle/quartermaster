@@ -59,3 +59,13 @@ Checked by: `settings.test.js`, `ui.test.js` (the bar); the betting app's `GoalA
 #### Scenario: After a call
 - **WHEN** an answer has `X-RateLimit-Remaining: 940` of 1,000
 - **THEN** the usage bar shows 60 of 1,000 used
+
+### Requirement: Show API Costs
+Settings' General card SHALL have Show API Costs (off by default), with a line saying it puts each button's API cost
+on it; it SHALL be kept like the other settings.
+
+Checked by: `ApiCostsAutoConfigurationTest`, `cost-badges.test.js`
+
+#### Scenario: Turned on
+- **WHEN** Show API Costs is switched on and the app restarts
+- **THEN** it's still on and buttons that spend calls show their cost
