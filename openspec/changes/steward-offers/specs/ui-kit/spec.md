@@ -13,7 +13,7 @@ Checked by: `ui.test.js`, `templates.test.js`
 
 ### Requirement: Cost badges
 With Show API Costs on, a button marked `data-action` (and `data-units`), or with a line Steward has already given (`data-cost-text`), SHALL carry a small badge with Steward's cost
-for it, number first ("1 call", "~72 calls" for a learnt one); with it off, none.
+for it, number first ("1 call", "75 calls (max)" for an "up to", "~72 calls" for a learnt one); with it off, none.
 
 Checked by: `cost-badges.test.js`
 

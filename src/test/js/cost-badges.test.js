@@ -23,7 +23,7 @@ test('Show API Costs on: each data-action button has Steward\'s cost, number fir
   w.CostBadges.mark(w.document);
   await settle(); await settle();
   assert.equal(badge(w, 'one'), '1 call');
-  assert.equal(badge(w, 'many'), 'up to 75 calls');
+  assert.equal(badge(w, 'many'), '75 calls (max)', 'number first: the most it can be, (max) after');
   assert.equal(badge(w, 'learnt'), '~72 calls');
   assert.equal(badge(w, 'plain'), null, 'not a spending button');
   assert.equal(badge(w, 'priced'), '~72 calls', 'priced by Steward already (a plan, a learnt match): its line as given');
