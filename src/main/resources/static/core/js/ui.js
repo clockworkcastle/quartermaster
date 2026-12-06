@@ -34,6 +34,7 @@
 //               only for UI.profile
 //             UI.confirm({title, block, boxes, ok, danger, typeToConfirm})   asks first: resolves true (OK) or false
 //             UI.offer({title, offer, ok, always, extra, size})  Steward's offer (/api/allowances/offer): usage, why, choices; resolves the one picked or null
+//             UI.breakdown({action, title, answer})  the calls a declared action would make (/api/allowances/breakdown): priority, numbered due calls by group
 //             UI.details({title, facts: [[label, value]], note, body})   a details pop-up: one record's facts, as rows
 //             UI.profile({title, subtitle, initials, image, facts, badges, stats, sections, tabs})   a profile pop-up:
 //               a picture (or initials), name and a line under it, badges, stat tiles, then boxes of figures or tabs
@@ -67,7 +68,7 @@
 //               name ⓘ, Low / Medium / High badge, what things cost, its usage bar; UI.usages([...]) two side by side
 // Files: this one is the kit's core (UI.el, UI.plural, UI.icon, UI.mark, UI.define); each part adds its pieces:
 //   ui-layout.js (page, card, timeline, tiles, grid, carousel, form, heading, text) · ui-buttons.js (buttons, links,
-//   blocks) · ui-popups.js (modal, details, profile, confirm, offer, boxes, figures) · ui-tables.js (table, compare, rows) ·
+//   blocks) · ui-popups.js (modal, details, profile, confirm, offer, breakdown, boxes, figures) · ui-tables.js (table, compare, rows) ·
 //   ui-inputs.js (toggles, tiles, choice, text, number, select, search, date, path picker) · ui-charts.js (chart) ·
 //   ui-bits.js (badge, chip, progress, usage, stat, empty, loading, tooltip, code)
 // Loaded on every page (core/fragments.html's page head), after app.js and before the page's own scripts. Every part after this one.

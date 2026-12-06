@@ -184,3 +184,10 @@ template setting). The app works out only what only it knows (how many units), n
 rationed API needs a cost shown before spending, and a pop-up, a badge and a refusal must say the same number; the
 betting app had four ways of adding up a cost. **Needed Steward 0.3.1:** What Fits for a plan (its parts in order,
 cut down where they can be), so a refresh that doesn't all fit can still do most of it.
+
+### D24. Breakdowns: the app's list, the template's answer and pop-up (6 Dec 2026)
+**Decided:** an app may list the calls a declared action would make (`ActionBreakdown` beans); the template answers them
+with the action's priority and What Fits' order (`/api/allowances/breakdown`) and shows them (`UI.breakdown`, opened
+from usage-box rows). **Why:** a cost the person can't see inside is hard to trust; only the app knows which calls its
+work makes, but the answer and pop-up are the same for every app. **Exit:** if a second app needs What Fits to name the
+exact items it keeps, the items move into Steward (an itemised plan) and the answer keeps its shape.

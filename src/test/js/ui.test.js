@@ -985,3 +985,36 @@ test('pop-ups load as cards do: the bar under the title (no spinner) until load\
   assert.strictEqual(grid.body.querySelectorAll('.ui-grid .ui-stat').length, 2, 'or a Stat Tile each');
   assert.ok(grid.body.querySelector('.ui-stat .badge'), 'a badge as a value');
 });
+
+// action-breakdowns: the calls an action would make (GET /api/allowances/breakdown)
+const BREAKDOWN = { action: 'squads', api: 'scores-api', priority: 'NORMAL', due: 2, total: 3, calls: [
+  { order: 1, label: 'Peterborough United · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: true },
+  { order: null, label: 'Brentford · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: false },
+  { order: 2, label: 'Oxford United · squad', why: 'players and their season stats', group: 'Wed 9 Dec', due: true }] };
+
+test('UI.breakdown: the priority, the calls by group, the due ones numbered, each due now or skipped', async () => {
+  const w = load(['ui.js']);
+  w.UI.breakdown({ action: 'squads', answer: BREAKDOWN });
+  await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
+  const m = w.document.querySelectorAll('.modal').pop();
+  assert.strictEqual(m.querySelector('.modal-title').textContent, 'Squads Refresh');
+  const text = m.querySelector('.modal-body').textContent;
+  assert.match(text, /Normal priority/);
+  assert.match(text, /2 of 3 due now/);
+  assert.match(text, /1\.Peterborough United · squad/);
+  assert.match(text, /–Brentford · squad.*saved: skipped now/);
+  assert.match(text, /2\.Oxford United · squad.*due now/);
+  assert.ok(text.indexOf('Tue 8 Dec') < text.indexOf('Wed 9 Dec'), 'grouped in order');
+});
+
+test('UI.usage: a cost row naming its action is a link that opens its breakdown', async () => {
+  const w = load(['ui.js']);
+  const box = w.UI.usage({ api: 'Scores API', used: 10, limit: 100,
+    costs: [['3 calls (max) per squads refresh', false, { action: 'squads', answer: BREAKDOWN }], ['2 calls per fixtures refresh']] });
+  const links = box.querySelectorAll('a');
+  assert.strictEqual(links.length, 1, 'only the row naming an action');
+  assert.strictEqual(links[0].textContent, '3 calls (max) per squads refresh');
+  links[0].dispatchEvent(new w.Event('click'));
+  await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
+  assert.strictEqual(w.document.querySelectorAll('.modal').pop().querySelector('.modal-title').textContent, 'Squads Refresh');
+});

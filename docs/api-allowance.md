@@ -52,3 +52,26 @@ App.sendJson('/api/allowances/offer', [{ action: 'timetables', units: 75 }, { ac
 - **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's cost on every button marked
   `data-action="timetables"` (and `data-units="75"`). An app may declare its own setting under the bean name
   `showApiCostsSetting`; otherwise the template's is used.
+
+## What a piece of work calls: breakdowns
+
+An app can say which calls one of its declared actions would make, so the person can click a cost and see them. Declare
+an `ActionBreakdown` bean for the action; the template adds its priority and What Fits' order:
+
+```java
+@Bean
+ActionBreakdown timetables(Timetables t) {
+    return new ActionBreakdown() {
+        public String action() { return "timetables"; }
+        public List<Call> calls() {   // in the order the work makes them, worked out from what's saved
+            return t.routes().stream().map(r -> new Call(r.name() + " · timetable", "departure times", r.area(), r.isStale())).toList();
+        }
+    };
+}
+```
+
+- **`GET /api/allowances/breakdown?action=`**: the API, the action's priority, how many are due of how many, and each
+  call (its label, what it's for, its group, whether it's due), the due ones numbered in What Fits' order. No calls; an
+  action not declared is a 400, one with no breakdown a 404.
+- **`UI.breakdown({action, title})`**: the pop-up. A usage box row naming its action, `[text, bold, {action}]`, is a
+  link that opens it.

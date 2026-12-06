@@ -66,7 +66,8 @@
    * An API's usage box (as the betting app's Settings › APIs): a bordered box with the API's name (and an ⓘ for more
    * about it), a Low / Medium / High Usage badge on the right, what each thing costs (one line each, [text, bold]), and
    * at the bottom its usage bar ("40 of 100 calls used · 60 left · resets 00:00", what that leaves on the right).
-   * u: {api, info: onClick for the ⓘ, level: [label, kind, tip], costs: [[text, bold]], used, limit, text, right: [text, tip],
+   * u: {api, info: onClick for the ⓘ, level: [label, kind, tip], costs: [[text, bold, {action, title}]] (naming an
+   * action makes the text a link to its calls, UI.breakdown), used, limit, text, right: [text, tip],
    * next (what's about to be used: a lighter piece on the bar), notes (muted lines under it)}.
    * Put two side by side with UI.usages([...]).
    */
@@ -87,7 +88,10 @@
       var t = el('table', 'table table-sm table-borderless mb-0 small'), tb = el('tbody');
       u.costs.forEach(function (c) {
         var tr = el('tr');
-        tr.appendChild(el('td', 'ps-0 py-0 w-100' + (c[1] ? ' fw-semibold text-body' : ''), c[0]));
+        // a row naming its action ([text, bold, {action, title}]) opens that action's calls (UI.breakdown)
+        var go = c[2] && c[2].action ? c[2] : null;
+        tr.appendChild(fill(el('td', 'ps-0 py-0 w-100' + (c[1] ? ' fw-semibold text-body' : '')),
+          go ? UI.link(c[0], '#', { onClick: function () { UI.breakdown(go); } }) : c[0]));
         tb.appendChild(tr);
       });
       t.appendChild(tb);

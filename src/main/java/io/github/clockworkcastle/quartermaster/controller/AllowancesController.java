@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.github.clockworkcastle.quartermaster.api.ApiAnswer;
 import io.github.clockworkcastle.quartermaster.api.Items;
+import io.github.clockworkcastle.quartermaster.model.BreakdownAnswer;
 import io.github.clockworkcastle.quartermaster.model.OfferAnswer;
+import io.github.clockworkcastle.quartermaster.service.Breakdowns;
 import io.github.clockworkcastle.quartermaster.service.Offers;
 import io.github.clockworkcastle.steward.Steward;
 import io.swagger.v3.oas.annotations.Operation;
@@ -23,10 +25,12 @@ public class AllowancesController {
 
     private final Steward steward;
     private final Offers offers;
+    private final Breakdowns breakdowns;
 
-    public AllowancesController(Steward steward, Offers offers) {
+    public AllowancesController(Steward steward, Offers offers, Breakdowns breakdowns) {
         this.steward = steward;
         this.offers = offers;
+        this.breakdowns = breakdowns;
     }
 
     @Operation(summary = "Each API's allowance now", description = "Limit, spent, left, kept spare and when it resets. No calls.")
@@ -49,5 +53,13 @@ public class AllowancesController {
     @PostMapping("/api/allowances/offer")
     public ApiAnswer<OfferAnswer> plan(@RequestBody List<OfferAnswer.Part> parts) {
         return ApiAnswer.of(offers.plan(parts));
+    }
+
+    @Operation(summary = "The calls one declared action would make", description = "The app's list (each call, what "
+            + "it's for, whether it's due now), with the action's priority and What Fits' order. No calls; an action not "
+            + "declared is a 400, one with no breakdown a 404.")
+    @GetMapping("/api/allowances/breakdown")
+    public ApiAnswer<BreakdownAnswer> breakdown(@RequestParam String action) {
+        return ApiAnswer.of(breakdowns.breakdown(action));
     }
 }

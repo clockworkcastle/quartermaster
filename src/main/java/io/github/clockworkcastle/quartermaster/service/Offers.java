@@ -62,7 +62,8 @@ public class Offers {
         return OfferAnswer.of(plan.offer(), steward.now(resource));
     }
 
-    private Action action(String name) {
+    /** A declared action by name: an IllegalArgumentException (400) if it isn't declared. */
+    public Action action(String name) {
         Action a = name == null ? null : actions.get(name);
         if (a == null) {
             throw new IllegalArgumentException("No action named \"" + name + "\" is declared");

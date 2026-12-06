@@ -302,7 +302,45 @@
       });
   }
 
-  UI.define({ avatar: avatar, box: box, boxes: boxes, columns: columns, confirm: confirm, details: details, figures: figures, modal: modal, offer: offer, profile: profile });
+  /**
+   * The calls one declared action would make (GET /api/allowances/breakdown, action-breakdowns): its priority, then
+   * the calls by group, the due ones numbered in What Fits' order, each "due now" or "saved: skipped now". No calls.
+   * opts: {action, title (default "<Action> Refresh"), answer (a breakdown answer already in hand: nothing asked)}.
+   */
+  var PRIORITIES = { ESSENTIAL: ['Essential priority', 'theme'], NORMAL: ['Normal priority', 'muted'], OPTIONAL: ['Optional priority', 'warning'] };
+  function breakdown(opts) {
+    var title = opts.title || String(opts.action || '').replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) + ' Refresh';
+    var ask = opts.answer ? Promise.resolve(opts.answer)
+      : App.getJson('/api/allowances/breakdown?action=' + encodeURIComponent(opts.action));
+    return modal({ ui: 'Pop-up: Breakdown', title: title, size: 'lg', load: function () { return ask.then(breakdownBody); } });
+  }
+  function breakdownBody(a) {
+    var body = el('div', 'ui-breakdown'), p = PRIORITIES[a.priority] || [a.priority, 'muted'];
+    var head = el('div', 'd-flex align-items-center gap-2 mb-2');
+    head.append(badge(p[0], p[1]), el('span', 'text-muted', a.due + ' of ' + a.total + ' due now'
+      + (a.due > 1 ? ' · numbered in the order What Fits keeps them' : '')));
+    body.appendChild(head);
+    if (!(a.calls || []).length) { body.appendChild(empty('Nothing to fetch.')); return body; }
+    var group = {}, t = null;
+    a.calls.forEach(function (c) {
+      if (!t || c.group !== group.name) {
+        group = { name: c.group };
+        if (c.group) body.appendChild(el('div', 'fw-semibold mt-2', c.group));
+        t = el('tbody');
+        var table = el('table', 'table table-sm mb-1');
+        table.appendChild(t);
+        body.appendChild(table);
+      }
+      var tr = el('tr', c.due ? '' : 'text-muted');
+      tr.append(el('td', 'text-end pe-2', c.order != null ? c.order + '.' : '–'),
+        fill(el('td', 'w-100'), [el('div', 'text-body', c.label), c.why ? el('div', 'small text-muted', c.why) : null]),
+        fill(el('td', 'text-nowrap'), badge(c.due ? 'due now' : 'saved: skipped now', c.due ? 'success' : 'muted')));
+      t.appendChild(tr);
+    });
+    return body;
+  }
+
+  UI.define({ avatar: avatar, box: box, boxes: boxes, breakdown: breakdown, columns: columns, confirm: confirm, details: details, figures: figures, modal: modal, offer: offer, profile: profile });
   // the kit's own pieces, as it uses them inside each other, name themselves too (Template Overlay)
   avatar = UI.avatar; box = UI.box; boxes = UI.boxes; columns = UI.columns; figures = UI.figures;
 })(window.UI);

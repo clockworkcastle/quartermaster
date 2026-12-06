@@ -34,7 +34,7 @@
     'Badges': 'A word or two of status.', 'Chips': 'Tags you can remove.', 'Progress Bars': 'How much is used.',
     'Stat Tiles': 'One number that matters, and what it means.', 'Figures': 'Labels and values, in a box.',
     'Empty and Loading': 'Nothing there yet, or on its way.',
-    'Basic': 'For most things.', 'Form': 'Add or edit a record.', 'Profile': 'Everything about one person or thing.', 'Folder Picker': 'Pick a folder or a .db file on this computer.', 'Details': 'One thing\'s facts: as a list, or a grid.', 'Loading': 'Its content once it\'s loaded: the bar under the title until then.', 'Confirmation': 'Asks before doing something.', 'Offer': 'Before work that costs: what it uses, and the choices.', 'Danger Confirmation': 'Asks before something that can\'t be undone.', 'Tooltip': 'A bit more, on hover.', 'Icons': 'The icons in the kit.'
+    'Basic': 'For most things.', 'Form': 'Add or edit a record.', 'Profile': 'Everything about one person or thing.', 'Folder Picker': 'Pick a folder or a .db file on this computer.', 'Details': 'One thing\'s facts: as a list, or a grid.', 'Loading': 'Its content once it\'s loaded: the bar under the title until then.', 'Confirmation': 'Asks before doing something.', 'Offer': 'Before work that costs: what it uses, and the choices.', 'Breakdown': 'The calls a piece of work would make, and which are due.', 'Danger Confirmation': 'Asks before something that can\'t be undone.', 'Tooltip': 'A bit more, on hover.', 'Icons': 'The icons in the kit.'
   };
   /** Pieces as tiles in a grid (UI.grid), as Notifications: a dangerous one red, as its block would be. */
   function grid(rows) {
@@ -369,6 +369,12 @@
                   { kind: 'NOT_NOW', cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC' }],
         usage: { label: 'API', unit: 'calls', limit: 1000, left: 110 } } })
         .then(function (c) { notify(c ? 'Picked ' + c.text + '.' : 'Not now.', c ? 'success' : 'info'); });
+    }],
+    ['Breakdown', function () {   // the calls an action would make (made up here: nothing asked)
+      UI.breakdown({ title: 'Title', answer: { action: 'items', api: 'API', priority: 'NORMAL', due: 2, total: 3, calls: [
+        { order: 1, label: 'Item 1', why: 'What it is for.', group: 'Group 1', due: true },
+        { order: null, label: 'Item 2', why: 'What it is for.', group: 'Group 1', due: false },
+        { order: 2, label: 'Item 3', why: 'What it is for.', group: 'Group 2', due: true }] } });
     }],
     ['Danger Confirmation', function () {
       UI.confirm({ title: 'Title', danger: true, block: ['Text content.', ['Bold text.', true]], ok: 'Delete', typeToConfirm: 'DELETE' })
