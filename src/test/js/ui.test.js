@@ -310,6 +310,17 @@ test('UI.offer: the usage box, Steward\'s why and its choices; OK resolves the o
   assert.strictEqual(c.cost, 60);
 });
 
+test('UI.offer: an app\'s own part (extra) sits above the choices; size as UI.confirm\'s', async () => {
+  const w = load(['ui.js']);
+  const parts = w.UI.box('Squads', ['Fetches each team\'s players.'], null, 'up to 75 calls');
+  w.UI.offer({ title: 'Refresh', offer: OFFER, extra: parts, size: 'lg', always: true });
+  const m = w.document.querySelectorAll('.modal').pop();
+  assert.ok(m.contains(parts), 'the app\'s part is in it');
+  const all = Array.from(m.querySelectorAll('*'));
+  assert.ok(all.indexOf(parts) < all.indexOf(m.querySelector('input[type=radio]')), 'above the choices');
+  assert.match(m.querySelector('.modal-dialog').className, /modal-lg/);
+});
+
 test('UI.offer: Not Now and Cancel resolve null; an offer that doesn\'t ask resolves All at once, unless always', async () => {
   let w = load(['ui.js']);
   let picked = w.UI.offer({ title: 'Refresh', offer: OFFER });

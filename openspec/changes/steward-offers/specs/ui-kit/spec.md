@@ -2,7 +2,7 @@
 
 ### Requirement: The offer pop-up
 `UI.offer` SHALL draw a pop-up from an offer answer: the API's usage box with the cost on its bar, Steward's why, and
-its choices, each with its line; it SHALL resolve with the choice picked, or null for Not Now or Cancel. With
+its choices, each with its line (an app's own part, such as what each part fetches, above them); it SHALL resolve with the choice picked, or null for Not Now or Cancel. With
 `always`, it SHALL show even when the offer doesn't ask; without, an offer that doesn't ask SHALL resolve All at once.
 
 Checked by: `ui.test.js`, `templates.test.js`

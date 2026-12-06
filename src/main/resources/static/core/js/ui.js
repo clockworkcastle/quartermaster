@@ -33,7 +33,7 @@
 // Pop-ups     UI.modal({title, body, buttons})   a pop-up made on the spot (a long body scrolls inside); the wide size is
 //               only for UI.profile
 //             UI.confirm({title, block, boxes, ok, danger, typeToConfirm})   asks first: resolves true (OK) or false
-//             UI.offer({title, offer, ok, always})  Steward's offer (/api/allowances/offer): usage, why, choices; resolves the one picked or null
+//             UI.offer({title, offer, ok, always, extra, size})  Steward's offer (/api/allowances/offer): usage, why, choices; resolves the one picked or null
 //             UI.details({title, facts: [[label, value]], note, body})   a details pop-up: one record's facts, as rows
 //             UI.profile({title, subtitle, initials, image, facts, badges, stats, sections, tabs})   a profile pop-up:
 //               a picture (or initials), name and a line under it, badges, stat tiles, then boxes of figures or tabs

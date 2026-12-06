@@ -276,7 +276,8 @@
    * the cost on its bar, Steward's why, and its choices (All, What Fits, Important Only, Not Now), each with its line.
    * Resolves with the choice picked, or null for Not Now or Cancel. An offer that doesn't ask resolves All at once,
    * with no pop-up, unless opts.always (for work the person wants to confirm every time).
-   * opts: {title, offer, ok, always, note}.
+   * opts: {title, offer, ok, always, note, size, extra}: extra (an element) sits under the why, above the choices,
+   * e.g. what each part fetches.
    */
   function offer(opts) {
     var o = opts.offer || {}, choices = o.choices || [];
@@ -287,12 +288,13 @@
     var top = UI.usage({ api: u.label || u.resource, used: u.limit - u.left, limit: u.limit,
       text: (u.limit - u.left) + ' of ' + u.limit + ' ' + unit + ' used · ' + u.left + ' left',
       next: picked && picked.kind !== 'NOT_NOW' ? picked.cost : 0 });
-    var list = el('div', 'mt-2');
+    var list = el('div', 'mt-2'), body = list;
+    if (opts.extra) { body = el('div'); body.append(opts.extra, list); }
     choices.forEach(function (c, i) {
       list.appendChild(UI.choice('offerChoice', String(i), OFFER_KINDS[c.kind] || c.kind, c.text, c === picked, null,
         function () { picked = c; }));
     });
-    return confirm({ title: opts.title, top: top, block: o.why ? [o.why] : null, extra: list, ok: opts.ok, note: opts.note })
+    return confirm({ title: opts.title, size: opts.size, top: top, block: o.why ? [o.why] : null, extra: body, ok: opts.ok, note: opts.note })
       .then(function (yes) {
         var run = yes && picked && picked.kind !== 'NOT_NOW' ? picked : null;
         if (run && window.CostBadges) setTimeout(CostBadges.refresh, 0);   // what's left changes once it runs
