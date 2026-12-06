@@ -67,7 +67,7 @@ public class Store implements AutoCloseable {
     static final String APP_HISTORY = "flyway_app_history";
 
     /** What Clear Data always keeps: the settings (API keys too), Steward's allowances and what actions' runs cost, and the migrations' history. */
-    static final List<String> KEPT_ON_CLEAR = List.of("settings", "setting_values", "steward_allowance", "steward_run", TEMPLATE_HISTORY, APP_HISTORY);
+    static final List<String> KEPT_ON_CLEAR = List.of("settings", "setting_values", "steward_allowance", "steward_run", "steward_share", TEMPLATE_HISTORY, APP_HISTORY);
 
     private final AppSchema schema;
     private final String appMigrations;

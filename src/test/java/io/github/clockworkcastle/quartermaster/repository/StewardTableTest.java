@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 
 /**
- * Quartermaster makes Steward's tables with its own migrations (V2__steward.sql, V3__steward_runs.sql, D22), so together
+ * Quartermaster makes Steward's tables with its own migrations (V2__steward.sql, V3__steward_runs.sql, V5__steward_shares.sql, D22), so together
  * they must stay the tables Steward's jar describes (steward/schema.sql). A Steward that adds to it needs a new
  * migration here.
  */
@@ -17,7 +17,8 @@ class StewardTableTest {
 
     @Test
     void ourMigrationsMakeStewardsTables() throws IOException {
-        assertThat(statement("/db/local-app/V2__steward.sql") + " " + statement("/db/local-app/V3__steward_runs.sql"))
+        assertThat(statement("/db/local-app/V2__steward.sql") + " " + statement("/db/local-app/V3__steward_runs.sql")
+                + " " + statement("/db/local-app/V5__steward_shares.sql"))
                 .isEqualTo(statement("/steward/schema.sql"));
     }
 
