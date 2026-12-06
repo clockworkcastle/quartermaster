@@ -8,7 +8,8 @@ const offer = (text, kind) => ({ data: { ask: false, why: null, usage: { unit: '
   choices: [{ kind: kind || 'ALL', units: 1, cost: 1, fits: true, text, parts: [] }] } });
 const page = on => load(['app.js', 'ui.js', 'cost-badges.js'], {
   html: '<button id="one" data-action="highlights">Look</button><button id="many" data-action="squads" data-units="75">Squads</button>' +
-        '<button id="learnt" data-action="live">Follow</button><button id="plain">Plain</button>',
+        '<button id="learnt" data-action="live">Follow</button><button id="plain">Plain</button>' +
+        '<button id="priced" data-cost-text="~72 calls">Follow</button>',
   before: w => { w.SHOW_API_COSTS = on; },
   routes: {
     '/api/allowances/offer?action=highlights&units=1': offer('1 call · 838 left'),
@@ -25,6 +26,7 @@ test('Show API Costs on: each data-action button has Steward\'s cost, number fir
   assert.equal(badge(w, 'many'), 'up to 75 calls');
   assert.equal(badge(w, 'learnt'), '~72 calls');
   assert.equal(badge(w, 'plain'), null, 'not a spending button');
+  assert.equal(badge(w, 'priced'), '~72 calls', 'priced by Steward already (a plan, a learnt match): its line as given');
 });
 
 test('Show API Costs off: no badge, and nothing asked', async () => {

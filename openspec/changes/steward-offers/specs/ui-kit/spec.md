@@ -12,7 +12,7 @@ Checked by: `ui.test.js`, `templates.test.js`
 - **THEN** the pop-up shows both, and picking What Fits resolves with it
 
 ### Requirement: Cost badges
-With Show API Costs on, a button marked `data-action` (and `data-units`) SHALL carry a small badge with Steward's cost
+With Show API Costs on, a button marked `data-action` (and `data-units`), or with a line Steward has already given (`data-cost-text`), SHALL carry a small badge with Steward's cost
 for it, number first ("1 call", "~72 calls" for a learnt one); with it off, none.
 
 Checked by: `cost-badges.test.js`
