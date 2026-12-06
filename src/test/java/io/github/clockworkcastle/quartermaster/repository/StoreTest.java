@@ -57,7 +57,7 @@ class StoreTest {
         }
         try (Store s = new Store(tmp.resolve("b.db"))) {   // an app with no tables of its own
             assertThat(tables(s)).filteredOn(n -> !n.startsWith("flyway_"))
-                    .containsExactlyInAnyOrder("settings", "setting_values", "refreshes", "steward_allowance", "steward_run", "steward_share");
+                    .containsExactlyInAnyOrder("settings", "setting_values", "refreshes", "steward_allowance", "steward_run", "steward_share", "steward_period");
             assertThat(tables(s)).as("the template's migrations' history").contains("flyway_local_app_history");
         }
     }
@@ -126,7 +126,7 @@ class StoreTest {
             assertThat(s.query("SELECT tag FROM tags", rs -> rs.getString(1))).containsExactly("kept");
             assertThat(s.first("SELECT value FROM settings WHERE name = 'theme'", rs -> rs.getString(1))).contains("green");
             assertThat(seen).contains("notes", "tags");
-            assertThat(s.keptOnClear()).containsExactly("settings", "setting_values", "steward_allowance", "steward_run", "steward_share",
+            assertThat(s.keptOnClear()).containsExactly("settings", "setting_values", "steward_allowance", "steward_run", "steward_share", "steward_period",
                     "flyway_local_app_history", "flyway_app_history", "tags");
         }
     }
