@@ -14,6 +14,7 @@ import io.github.clockworkcastle.quartermaster.model.OfferAnswer;
 import io.github.clockworkcastle.quartermaster.service.Breakdowns;
 import io.github.clockworkcastle.quartermaster.service.Offers;
 import io.github.clockworkcastle.steward.Breakdown;
+import io.github.clockworkcastle.steward.Level;
 import io.github.clockworkcastle.steward.Steward;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -61,5 +62,14 @@ public class AllowancesController {
     @GetMapping("/api/allowances/breakdown")
     public ApiAnswer<Breakdown.Answer> breakdown(@RequestParam String action) {
         return ApiAnswer.of(breakdowns.breakdown(action));
+    }
+
+    @Operation(summary = "How heavy a run is on an allowance", description = "Steward's usage level: LOW, MEDIUM or HIGH, how "
+            + "many runs costing `each` a period covers against the bands (runs per period: `low` or more is low, `medium` "
+            + "or more medium), and its line. No calls; an unknown allowance or bad bands is a 400.")
+    @GetMapping("/api/allowances/level")
+    public ApiAnswer<Level> level(@RequestParam String resource, @RequestParam long each, @RequestParam long low,
+                                  @RequestParam long medium) {
+        return ApiAnswer.of(steward.level(resource, each, Level.Bands.of(low, medium)));
     }
 }

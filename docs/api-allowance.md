@@ -75,3 +75,28 @@ Breakdown timetables(Timetables t) {
   400, one with no breakdown a 404. (Steward's own `/actuator/steward/{api}/{action}` answers the same, when exposed.)
 - **`UI.breakdown({action, title})`**: the pop-up; a call that isn't due shows the app's reason, else "saved: skipped
   now". A usage box row naming its action, `[text, bold, {action}]`, is a link that opens it.
+
+## The usage box, from Steward
+
+Give the kit's usage box an allowance as `/api/allowances` answers it, and Steward's usage level for a run of your
+work; the box draws the rest, the same in every app:
+
+```js
+App.getJson('/api/allowances').then(function (a) {
+  var odds = a.items.find(function (n) { return n.resource === 'odds-api'; });
+  return App.getJson('/api/allowances/level?resource=odds-api&each=23&low=60&medium=25').then(function (level) {
+    box.replaceChildren(UI.usage({ api: 'The Odds API Usage', now: odds, level: level, costs: [['23 credits per match']] }));
+  });
+});
+```
+
+- **The bar and its line** ("150 of 500 credits used · 350 left · resets on 1 Jan"; a reset within a day shows its
+  time, "resets 00:00"), and **Steward's warnings** under it, including "At this rate it runs out around 24 Dec …" and
+  "Ran out on 4 of the last 7 days …" (Steward 0.6).
+- **The level:** `GET /api/allowances/level?resource=&each=&low=&medium=` (runs per period: `low` or more is low,
+  `medium` or more medium; no calls) gives Steward's `Level`; the box shows Low / Medium / High Usage in green / amber /
+  red with Steward's line ("about 21 a month at 23 credits each") as its tooltip.
+- **Pooled allowances** show a "Pooled" badge.
+
+Passing `used`, `limit`, `text`, `notes` and `level: [label, kind, tip]` yourself still works.
+

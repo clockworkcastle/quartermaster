@@ -195,3 +195,7 @@ exact items it keeps, the items move into Steward (an itemised plan) and the ans
 reason for a call that isn't due), so any app using Steward has them, with or without this template; the template's
 `ActionBreakdown` and `BreakdownAnswer` are gone. The template keeps `/api/allowances/breakdown` (Steward's answer),
 the pop-up and the clickable rows.
+**The usage box from Steward (6 Dec 2026):** the usage box draws Steward's answers itself (the bar's line, its
+warnings, the usage level from `/api/allowances/level`, a Pooled badge), so apps say only what their work costs and
+their bands; the betting app's own bar lines and `usageLevel` went.
+

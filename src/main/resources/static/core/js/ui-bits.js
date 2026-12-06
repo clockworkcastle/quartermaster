@@ -66,17 +66,25 @@
    * An API's usage box (as the betting app's Settings › APIs): a bordered box with the API's name (and an ⓘ for more
    * about it), a Low / Medium / High Usage badge on the right, what each thing costs (one line each, [text, bold]), and
    * at the bottom its usage bar ("40 of 100 calls used · 60 left · resets 00:00", what that leaves on the right).
+   * From Steward: u.now and u.level (fromSteward, below). Or by hand:
    * u: {api, info: onClick for the ⓘ, level: [label, kind, tip], costs: [[text, bold, {action, title}]] (naming an
    * action makes the text a link to its calls, UI.breakdown), used, limit, text, right: [text, tip],
    * next (what's about to be used: a lighter piece on the bar), notes (muted lines under it)}.
    * Put two side by side with UI.usages([...]).
    */
   function usage(u) {
+    u = fromSteward(u);
     var d = el('div', 'border rounded px-2 py-1 h-100 d-flex flex-column ui-usage');
     var head = el('div', 'd-flex align-items-baseline gap-2 mb-1');
     var title = el('span', 'fw-semibold me-auto text-body', u.api);
     if (u.info) title.appendChild(iconButton('info', 'About ' + u.api, u.info));
     head.appendChild(title);
+    if (u.pooled) {
+      var pool = badge('Pooled', 'muted');
+      pool.classList.add('flex-shrink-0');
+      pool.title = 'One key shared by everyone, with your share shown separately.';
+      head.appendChild(pool);
+    }
     if (u.level) {
       var b = badge(u.level[0], u.level[1]);
       b.classList.add('flex-shrink-0');
@@ -102,6 +110,31 @@
     (u.notes || []).forEach(function (n) { if (n) bar.appendChild(el('div', 'small text-muted', n)); });
     d.appendChild(bar);
     return d;
+  }
+  var LEVELS = { LOW: ['Low Usage', 'success'], MEDIUM: ['Medium Usage', 'warning'], HIGH: ['High Usage', 'danger'] };
+  /**
+   * A usage box from Steward's answers: u.now (an allowance as /api/allowances answers it) gives the bar, its line
+   * ("60 of 1,000 calls used · 940 left · resets 00:00", or "… · resets on 1 Jan" when the reset is over a day away)
+   * and Steward's warnings under it, and the Pooled badge; u.level (/api/allowances/level's answer) the Low / Medium /
+   * High badge with Steward's line as its tooltip. Fields given as before still work.
+   */
+  function fromSteward(u) {
+    var out = Object.assign({}, u), n = u.now;
+    if (n && n.limit > 0) {
+      var num = function (x) { return Math.round(x).toLocaleString('en-GB'); };
+      var reset = n.resetsAt ? new Date(n.resetsAt) : null, soon = reset && reset.getTime() - Date.now() <= 26 * 3600000;
+      out.used = n.limit - n.left;
+      out.limit = n.limit;
+      out.text = num(n.limit - n.left) + ' of ' + num(n.limit) + ' ' + (n.unit || 'calls') + ' used · ' + num(n.left) + ' left'
+        + (!reset || isNaN(reset) ? '' : soon ? ' · resets ' + reset.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+          : ' · resets on ' + reset.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+      out.notes = (u.notes || []).concat((n.warnings || []).map(function (w) { return w.text; }));
+      out.pooled = n.mode === 'POOLED';
+    }
+    if (u.level && !Array.isArray(u.level) && u.level.kind) {
+      out.level = (LEVELS[u.level.kind] || [u.level.kind, 'muted']).concat([u.level.text]);
+    }
+    return out;
   }
   /** Usage boxes side by side while there's room for them (under each other in a narrow card), the same height. */
   function usages(list) {

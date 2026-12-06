@@ -6,7 +6,7 @@ and the reset: a time for a daily allowance, a date for a monthly one) and Stewa
 level answer, it SHALL show Low / Medium / High Usage in green / amber / red with Steward's line as the tooltip; a
 pooled allowance SHALL show a "Pooled" badge.
 
-Checked by: no test yet
+Checked by: `ui.test.js`
 
 #### Scenario: A daily allowance
 - **WHEN** GOAL API (1,000 a day) has spent 60, resets at 00:00 UTC, and warns "At this rate it runs out around 16:40, 7 hours before it resets."

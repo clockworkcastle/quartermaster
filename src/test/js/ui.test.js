@@ -1022,3 +1022,38 @@ test('UI.usage: a cost row naming its action is a link that opens its breakdown'
   await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
   assert.strictEqual(w.document.querySelectorAll('.modal').pop().querySelector('.modal-title').textContent, 'Squads Refresh');
 });
+
+// usage-box-from-steward: the usage box draws Steward's answers
+test('UI.usage({now}): the bar, its line and Steward\'s warnings from /api/allowances', () => {
+  const w = load(['ui.js']);
+  const reset = new Date(Date.now() + 3 * 3600000);
+  const box = w.UI.usage({ api: 'GOAL API Usage', now: { resource: 'goal-api', unit: 'calls', limit: 1000, spent: 60, left: 940,
+    resetsAt: reset.toISOString(), mode: 'INDIVIDUAL',
+    warnings: [{ text: 'At this rate it runs out around 16:40, 7 hours before it resets.', certain: false }] } });
+  const hhmm = reset.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  assert.ok(box.textContent.includes('60 of 1,000 calls used · 940 left · resets ' + hhmm));
+  assert.ok(box.textContent.includes('At this rate it runs out around 16:40, 7 hours before it resets.'));
+  assert.ok(!box.textContent.includes('Pooled'), 'individual: no badge');
+});
+
+test('UI.usage({now}): a monthly reset says its date; a pooled allowance says Pooled', () => {
+  const w = load(['ui.js']);
+  const reset = new Date(Date.now() + 20 * 86400000);
+  const box = w.UI.usage({ api: 'The Odds API Usage', now: { unit: 'credits', limit: 500, spent: 150, left: 350,
+    resetsAt: reset.toISOString(), mode: 'POOLED', warnings: [] } });
+  assert.ok(box.textContent.includes('150 of 500 credits used · 350 left · resets on '
+    + reset.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));
+  const pooled = box.querySelectorAll('.badge').filter(b => b.textContent === 'Pooled');
+  assert.equal(pooled.length, 1);
+  assert.match(pooled[0].title, /One key shared by everyone/);
+});
+
+test('UI.usage({level}): Steward\'s level as Low / Medium / High Usage, its line the tooltip', () => {
+  const w = load(['ui.js']);
+  const box = w.UI.usage({ api: 'The Odds API Usage', level: { kind: 'HIGH', times: 21, each: 23,
+    text: 'about 21 a month at 23 credits each' } });
+  const b = box.querySelectorAll('.badge')[0];
+  assert.equal(b.textContent, 'High Usage');
+  assert.match(b.className, /danger/);
+  assert.equal(b.title, 'about 21 a month at 23 credits each');
+});
