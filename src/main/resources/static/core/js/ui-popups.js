@@ -303,8 +303,9 @@
   }
 
   /**
-   * The calls one declared action would make (GET /api/allowances/breakdown, action-breakdowns): its priority, then
-   * the calls by group, the due ones numbered in What Fits' order, each "due now" or "saved: skipped now". No calls.
+   * The calls one declared action would make (GET /api/allowances/breakdown: Steward's breakdown answer): its
+   * priority, then the calls by group, the due ones numbered in What Fits' order, each "due now" or why not (the app's
+   * reason, else "saved: skipped now"). No calls.
    * opts: {action, title (default "<Action> Refresh"), answer (a breakdown answer already in hand: nothing asked)}.
    */
   var PRIORITIES = { ESSENTIAL: ['Essential priority', 'theme'], NORMAL: ['Normal priority', 'muted'], OPTIONAL: ['Optional priority', 'warning'] };
@@ -334,7 +335,8 @@
       var tr = el('tr', c.due ? '' : 'text-muted');
       tr.append(el('td', 'text-end pe-2', c.order != null ? c.order + '.' : '–'),
         fill(el('td', 'w-100'), [el('div', 'text-body', c.label), c.why ? el('div', 'small text-muted', c.why) : null]),
-        fill(el('td', 'text-nowrap'), badge(c.due ? 'due now' : 'saved: skipped now', c.due ? 'success' : 'muted')));
+        // not due: the app's reason (Steward's notDueBecause), else the usual one
+        fill(el('td', 'text-nowrap'), badge(c.due ? 'due now' : c.notDueBecause || 'saved: skipped now', c.due ? 'success' : 'muted')));
       t.appendChild(tr);
     });
     return body;

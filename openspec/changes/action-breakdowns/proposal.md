@@ -8,7 +8,8 @@ made, how important it is and which would be cut first, so they can see how they
 
 ## What Changes
 
-- **`ActionBreakdown` bean (app extension):** an app may declare, for one of its Steward actions, the list of calls that
+- **Steward `Breakdown` bean (app extension; moved into Steward 0.4 the same day, it was first Quartermaster's
+  `ActionBreakdown`):** an app may declare, for one of its Steward actions, the list of calls that
   action would make, in order: each with a label, what it's for, an optional group and whether it's due now. The app
   works the list out from its own data; the template never needs to know the domain.
 - **`GET /api/allowances/breakdown?action=`:** the template's answer for one action: the API, the action's priority (its
@@ -32,13 +33,13 @@ made, how important it is and which would be cut first, so they can see how they
 (none)
 
 ### Modified Capabilities
-- `app-extension`: `ActionBreakdown` beans join the beans the template finds by type.
+- `app-extension`: Steward `Breakdown` beans join the beans the template finds by type.
 - `rest-api`: the breakdown endpoint.
 - `ui-kit`: `UI.breakdown`, and usage-box rows that open it.
 
 ## Impact
 
-- New: `service/Breakdowns`, `ActionBreakdown` (extension interface), `model/BreakdownAnswer`, the endpoint on
+- New: `service/Breakdowns` (Steward's `Breakdown` beans, Steward's answer), the endpoint on
   `AllowancesController`; `docs/openapi.yaml` regenerated.
 - Kit: `ui-popups.js` (308 lines) gains `breakdown`; `ui-bits.js` (271) usage rows; gallery example; `ui.js` index.
 - Docs: `docs/api-allowance.md` section; a decision in `docs/decisions.md`.

@@ -989,7 +989,7 @@ test('pop-ups load as cards do: the bar under the title (no spinner) until load\
 // action-breakdowns: the calls an action would make (GET /api/allowances/breakdown)
 const BREAKDOWN = { action: 'squads', api: 'scores-api', priority: 'NORMAL', due: 2, total: 3, calls: [
   { order: 1, label: 'Peterborough United · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: true },
-  { order: null, label: 'Brentford · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: false },
+  { order: null, label: 'Brentford · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: false, notDueBecause: 'saved after their last game' },
   { order: 2, label: 'Oxford United · squad', why: 'players and their season stats', group: 'Wed 9 Dec', due: true }] };
 
 test('UI.breakdown: the priority, the calls by group, the due ones numbered, each due now or skipped', async () => {
@@ -1002,8 +1002,12 @@ test('UI.breakdown: the priority, the calls by group, the due ones numbered, eac
   assert.match(text, /Normal priority/);
   assert.match(text, /2 of 3 due now/);
   assert.match(text, /1\.Peterborough United · squad/);
-  assert.match(text, /–Brentford · squad.*saved: skipped now/);
+  assert.match(text, /–Brentford · squad.*saved after their last game/, 'not due: the app\'s reason');
   assert.match(text, /2\.Oxford United · squad.*due now/);
+  const plain = JSON.parse(JSON.stringify(BREAKDOWN)); delete plain.calls[1].notDueBecause;
+  w.UI.breakdown({ action: 'squads', answer: plain });
+  await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
+  assert.match(w.document.querySelectorAll('.modal').pop().querySelector('.modal-body').textContent, /saved: skipped now/, 'no reason: the usual words');
   assert.ok(text.indexOf('Tue 8 Dec') < text.indexOf('Wed 9 Dec'), 'grouped in order');
 });
 

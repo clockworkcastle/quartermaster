@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.github.clockworkcastle.quartermaster.api.ApiAnswer;
 import io.github.clockworkcastle.quartermaster.api.Items;
-import io.github.clockworkcastle.quartermaster.model.BreakdownAnswer;
 import io.github.clockworkcastle.quartermaster.model.OfferAnswer;
 import io.github.clockworkcastle.quartermaster.service.Breakdowns;
 import io.github.clockworkcastle.quartermaster.service.Offers;
+import io.github.clockworkcastle.steward.Breakdown;
 import io.github.clockworkcastle.steward.Steward;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -55,11 +55,11 @@ public class AllowancesController {
         return ApiAnswer.of(offers.plan(parts));
     }
 
-    @Operation(summary = "The calls one declared action would make", description = "The app's list (each call, what "
-            + "it's for, whether it's due now), with the action's priority and What Fits' order. No calls; an action not "
+    @Operation(summary = "The calls one declared action would make", description = "Steward's answer for the app's list "
+            + "(each call, what it's for, whether it's due now and why not), with the action's priority and What Fits' order. No calls; an action not "
             + "declared is a 400, one with no breakdown a 404.")
     @GetMapping("/api/allowances/breakdown")
-    public ApiAnswer<BreakdownAnswer> breakdown(@RequestParam String action) {
+    public ApiAnswer<Breakdown.Answer> breakdown(@RequestParam String action) {
         return ApiAnswer.of(breakdowns.breakdown(action));
     }
 }

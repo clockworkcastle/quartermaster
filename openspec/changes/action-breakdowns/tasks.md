@@ -15,3 +15,8 @@
 
 - [x] 3.1 `docs/api-allowance.md` section; `docs/decisions.md` entry (breakdowns are the app's list, the template's answer and pop-up; exit to Steward)
 - [x] 3.2 Update "Checked by" lines; `.\run test` green; `openspec validate action-breakdowns --strict`
+
+## 4. Into Steward 0.4
+
+- [x] 4.1 Steward 0.4.0 (`Breakdown`, its answer, `notDueBecause`); `ActionBreakdown` and `BreakdownAnswer` removed; `Breakdowns` answers Steward's `Breakdown` beans
+- [x] 4.2 The pop-up shows the app's reason for a call that isn't due; `ui.test.js`; `BreakdownsTest`; docs and D24 note

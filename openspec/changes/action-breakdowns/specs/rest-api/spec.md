@@ -1,9 +1,8 @@
 ## ADDED Requirements
 
 ### Requirement: Breakdown of an action's calls
-`GET /api/allowances/breakdown?action=` SHALL answer an app's list of the calls a declared action would make: the API,
-the action's priority, and each call's label, what it's for, its group and whether it's due now, the due ones numbered
-in order (What Fits' order), with how many are due and how many in all. It SHALL make no API calls. An action not
+`GET /api/allowances/breakdown?action=` SHALL answer Steward's breakdown of a declared action's calls (Steward 0.4's
+answer: priority, unit, each call due or not and why not, the due ones numbered in What Fits' order, and their cost). It SHALL make no API calls. An action not
 declared SHALL be a 400 and one with no breakdown a 404 ProblemDetail.
 
 Checked by: `BreakdownsTest`, `AllowancesControllerTest`, `ApiDocsTest`

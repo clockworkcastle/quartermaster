@@ -55,23 +55,23 @@ App.sendJson('/api/allowances/offer', [{ action: 'timetables', units: 75 }, { ac
 
 ## What a piece of work calls: breakdowns
 
-An app can say which calls one of its declared actions would make, so the person can click a cost and see them. Declare
-an `ActionBreakdown` bean for the action; the template adds its priority and What Fits' order:
+An app can say which calls one of its declared actions would make, so the person can click a cost and see them.
+Declare a Steward `Breakdown` bean for the action (Steward 0.4: [What work calls](https://github.com/clockworkcastle/steward#what-work-calls));
+Steward answers its priority, unit, How many are due and What Fits' order, and the template shows it:
 
 ```java
 @Bean
-ActionBreakdown timetables(Timetables t) {
-    return new ActionBreakdown() {
-        public String action() { return "timetables"; }
-        public List<Call> calls() {   // in the order the work makes them, worked out from what's saved
-            return t.routes().stream().map(r -> new Call(r.name() + " · timetable", "departure times", r.area(), r.isStale())).toList();
-        }
-    };
+Breakdown timetables(Timetables t) {
+    return Breakdown.of(TIMETABLES, () -> t.routes().stream()   // in the order the work makes them, from what's saved
+            .map(r -> new Breakdown.Call(r.name() + " · timetable", "departure times", r.area(), r.isStale(),
+                    r.isStale() ? null : "saved today"))
+            .toList());
 }
 ```
 
-- **`GET /api/allowances/breakdown?action=`**: the API, the action's priority, how many are due of how many, and each
-  call (its label, what it's for, its group, whether it's due), the due ones numbered in What Fits' order. No calls; an
-  action not declared is a 400, one with no breakdown a 404.
-- **`UI.breakdown({action, title})`**: the pop-up. A usage box row naming its action, `[text, bold, {action}]`, is a
-  link that opens it.
+- **`GET /api/allowances/breakdown?action=`**: Steward's answer: the API, the action's priority, the unit, how many
+  are due of how many, the due ones' cost ("up to 2 calls"), and each call (its label, what it's for, its group,
+  whether it's due and why not), the due ones numbered in What Fits' order. No calls; an action not declared is a
+  400, one with no breakdown a 404. (Steward's own `/actuator/steward/{api}/{action}` answers the same, when exposed.)
+- **`UI.breakdown({action, title})`**: the pop-up; a call that isn't due shows the app's reason, else "saved: skipped
+  now". A usage box row naming its action, `[text, bold, {action}]`, is a link that opens it.

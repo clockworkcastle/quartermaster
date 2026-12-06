@@ -13,7 +13,7 @@ endpoint and a kit pop-up, opened from usage-box rows. **Non-Goals:** past calls
 
 ## Decisions
 
-- **Extension point:** `public interface ActionBreakdown { String action(); List<Call> calls(); record Call(String
+- **Extension point (first version; now Steward 0.4's `Breakdown`, with a reason for a call not due):** `public interface ActionBreakdown { String action(); List<Call> calls(); record Call(String
   label, String why, String group, boolean due) {} }` in the template's extension package. The app returns calls in the
   order its work makes them (the order What Fits cuts). Two breakdowns for one action → startup `IllegalStateException`,
   like duplicate actions.

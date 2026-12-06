@@ -191,3 +191,7 @@ with the action's priority and What Fits' order (`/api/allowances/breakdown`) an
 from usage-box rows). **Why:** a cost the person can't see inside is hard to trust; only the app knows which calls its
 work makes, but the answer and pop-up are the same for every app. **Exit:** if a second app needs What Fits to name the
 exact items it keeps, the items move into Steward (an itemised plan) and the answer keeps its shape.
+**Moved into Steward (6 Dec 2026, the same day):** the list and its answer are Steward 0.4's `Breakdown` (with a
+reason for a call that isn't due), so any app using Steward has them, with or without this template; the template's
+`ActionBreakdown` and `BreakdownAnswer` are gone. The template keeps `/api/allowances/breakdown` (Steward's answer),
+the pop-up and the clickable rows.

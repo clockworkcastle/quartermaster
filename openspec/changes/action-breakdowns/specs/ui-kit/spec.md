@@ -2,7 +2,7 @@
 
 ### Requirement: The breakdown pop-up
 `UI.breakdown({action, title})` SHALL show the breakdown answer as a pop-up: the action's priority as a badge, the calls
-by group, the due ones numbered, each marked "due now" or "saved: skipped now". A usage-box cost row that names an
+by group, the due ones numbered, each marked "due now" or with why it isn't (the app's reason, else "saved: skipped now"). A usage-box cost row that names an
 action SHALL be a link that opens it.
 
 Checked by: `ui.test.js`, `templates.test.js`

@@ -1,6 +1,5 @@
 package io.github.clockworkcastle.quartermaster.service;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,44 +11,43 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.stereotype.Service;
 import org.springframework.web.ErrorResponseException;
 
-import io.github.clockworkcastle.quartermaster.model.ActionBreakdown;
-import io.github.clockworkcastle.quartermaster.model.BreakdownAnswer;
-import io.github.clockworkcastle.steward.Action;
+import io.github.clockworkcastle.steward.Breakdown;
+import io.github.clockworkcastle.steward.Steward;
 
-/** The app's ActionBreakdown beans by action, answered with the action's priority and What Fits' order. No calls. */
+/**
+ * The app's Steward {@code Breakdown} beans by action name (action-breakdowns): Steward's answer for one, for
+ * {@code /api/allowances/breakdown} and the kit's breakdown pop-up. No calls.
+ */
 @Service
 public class Breakdowns {
 
+    private final Steward steward;
     private final Offers offers;
-    private final Map<String, ActionBreakdown> breakdowns = new LinkedHashMap<>();
+    private final Map<String, Breakdown> breakdowns = new LinkedHashMap<>();
 
     @Autowired
-    public Breakdowns(Offers offers, ObjectProvider<ActionBreakdown> declared) {
-        this(offers, declared.orderedStream().toList());
+    public Breakdowns(Steward steward, Offers offers, ObjectProvider<Breakdown> declared) {
+        this(steward, offers, declared.orderedStream().toList());
     }
 
-    public Breakdowns(Offers offers, List<ActionBreakdown> declared) {
+    public Breakdowns(Steward steward, Offers offers, List<Breakdown> declared) {
+        this.steward = steward;
         this.offers = offers;
-        for (ActionBreakdown b : declared) {
-            if (breakdowns.putIfAbsent(b.action(), b) != null) {
-                throw new IllegalStateException("Two breakdowns for \"" + b.action() + "\": one each");
+        for (Breakdown b : declared) {
+            if (breakdowns.putIfAbsent(b.action().name(), b) != null) {
+                throw new IllegalStateException("Two breakdowns for \"" + b.action().name() + "\": one each");
             }
         }
     }
 
-    /** The calls this declared action would make: 400 if it isn't declared, 404 if it has no breakdown. */
-    public BreakdownAnswer breakdown(String name) {
-        Action action = offers.action(name);
-        ActionBreakdown b = breakdowns.get(name);
+    /** Steward's answer for this declared action's breakdown: 400 if it isn't declared, 404 if it has none. */
+    public Breakdown.Answer breakdown(String name) {
+        offers.action(name);
+        Breakdown b = breakdowns.get(name);
         if (b == null) {
             throw new ErrorResponseException(HttpStatus.NOT_FOUND,
                     ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "\"" + name + "\" has no breakdown"), null);
         }
-        List<BreakdownAnswer.Item> items = new ArrayList<>();
-        int due = 0;
-        for (ActionBreakdown.Call c : b.calls()) {
-            items.add(new BreakdownAnswer.Item(c.due() ? ++due : null, c.label(), c.why(), c.group(), c.due()));
-        }
-        return new BreakdownAnswer(name, action.resource(), action.priority().name(), due, items.size(), List.copyOf(items));
+        return b.answer(steward);
     }
 }
