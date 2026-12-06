@@ -1,10 +1,10 @@
-# Rebuilding Quartermaster from its specs
+# Rebuilding Quartermaster From Its Specs
 
 How someone (or an AI) could rebuild the template, or check a rewrite, from what's written down here. The specs
 say **what must stay true**; the docs say **how it's done today**; the tests **prove it**. Layout, colours and exact
 wording are deliberately left open: a rebuild may look different and still be right.
 
-## What to read, in order
+## What To Read, In Order
 
 | Step | Read | It tells you |
 |---|---|---|
@@ -15,7 +15,7 @@ wording are deliberately left open: a rebuild may look different and still be ri
 | 5 | [extending.md](extending.md) | The contract with apps: the beans and slots they plug in |
 | 6 | [testing.md](testing.md) | How to run and write the tests |
 
-## The order to build in
+## The Order To Build In
 
 Each step should pass its specs' tests before the next starts.
 
@@ -28,7 +28,7 @@ Each step should pass its specs' tests before the next starts.
 7. **debug-tools:** tracing and the gallery, and their absence when deployed.
 8. **app-extension:** the parent POM and the beans an app adds; then build the betting app on it as the real test.
 
-## What must not change in a rebuild
+## What Must Not Change In A Rebuild
 
 These look like details, but existing apps and databases rely on them:
 
@@ -37,7 +37,7 @@ These look like details, but existing apps and databases rely on them:
 - API keys stored as `key/<name>`; the storage location in the per-user registry under the app's publisher
 - the bean types and slot names in the specs, and `Store.DataCleared`
 
-## How you know it's done
+## How You Know It's Done
 
 - `.\run test` (or `mvn install` here, then the app) passes: Java and JavaScript tests.
 - `SpecChecksTest` passes: every test a spec names exists.

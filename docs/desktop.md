@@ -1,8 +1,8 @@
-# Desktop mode and packaging
+# Desktop Mode And Packaging
 
 [← Contents](../README.md)
 
-## Desktop mode
+## Desktop Mode
 
 Started from its jar (double-clicked) or from the `.exe` made from it, an app runs as a desktop program
 (`DesktopMode`):
@@ -46,7 +46,7 @@ The app's pom sets:
 
 Make `app.upgradeUuid` once and never change it, or Windows will treat each new installer as a different app.
 
-## Upgrades and data
+## Upgrades And Data
 
 Installing a new version keeps the user's data, because the database lives where they chose, not inside the
 install folder. On the first start after an upgrade, pending migrations run, with a copy of the file made first.

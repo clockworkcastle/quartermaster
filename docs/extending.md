@@ -1,4 +1,4 @@
-# Extending: the app's own pieces
+# Extending: The App's Own Pieces
 
 [← Contents](../README.md)
 
@@ -17,7 +17,7 @@ beans in `BettingUi` and its API keys in `BettingApis`).
 | Its own pieces on the template's pages | [`UiSlot`](ui.md#slots-the-apps-pieces-on-the-templates-pages) |
 | Its tables | Flyway files: see [Storage](storage.md) |
 
-## A page in the top bar: `NavItem`
+## A Page In The Top Bar: `NavItem`
 
 ```java
 @Bean
@@ -26,7 +26,7 @@ NavItem notesNav() {
 }
 ```
 
-## A setting in one line: `AppSetting`
+## A Setting In One Line: `AppSetting`
 
 The template saves it, includes it in `GET /api/settings`, saves changes (`POST /api/settings/app/{key}`), resets it,
 and draws its control in Settings → General and in Setup's first step.
@@ -92,7 +92,7 @@ Options:
 - `.placed()` takes it out of the General card and draws it wherever the app's own page has
   `<div id="setting-refresh"></div>` (and its note in `setting-refresh-note`).
 
-## An API the app needs a key for
+## An API The App Needs A Key For
 
 Declare an `ApiKey`. Setup gets an API Keys step and Settings an API Keys card. The app counts as set up once every
 key is saved.
@@ -129,7 +129,7 @@ String key = apiKeys.key("weather-api");
 
 Keys are kept in the local database only. They never go in `application.yaml`, a `.env` file or git.
 
-## Other settings: `SettingsDefaults` and `SettingsValues`
+## Other Settings: `SettingsDefaults` And `SettingsValues`
 
 For settings that need more than a toggle or a choice, the app saves and reads them with `Settings`, and declares
 their defaults:
@@ -157,7 +157,7 @@ SettingsValues notesValues(Settings settings) {
 }
 ```
 
-## Something needed before it's set up: `ReadyCheck`
+## Something Needed Before It's Set Up: `ReadyCheck`
 
 Until every check passes, the app's pages go to Setup:
 

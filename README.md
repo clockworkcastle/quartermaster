@@ -20,7 +20,7 @@ settings). An app gets these ready made, and kept up to date in one place:
 - **Desktop mode**: double-click the jar and it opens the browser, with an icon by the clock. It can be packaged as a
   Windows .exe or .msi.
 
-## Quick start
+## Quick Start
 
 ```
 mvn spring-boot:run        # the template on its own: http://localhost:8600

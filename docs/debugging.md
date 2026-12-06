@@ -1,8 +1,8 @@
-# Debugging and tracing
+# Debugging And Tracing
 
 [← Contents](../README.md)
 
-## The switches
+## The Switches
 
 ```yaml
 local-app:
@@ -19,7 +19,7 @@ local-app:
 Both are config only, with no switch in the UI. With the tools on, Settings → Debugging shows whether tracing is on,
 and has the Template Overlay and a link to the API docs.
 
-## What a trace holds
+## What A Trace Holds
 
 Each request and each background job is one trace:
 
@@ -30,7 +30,7 @@ Each request and each background job is one trace:
 
 Traces never hold SQL, values, request bodies, headers, query strings or keys: only names and times.
 
-## Seeing it in the browser
+## Seeing It In The Browser
 
 A request's trace goes out in the standard `Server-Timing` header:
 
@@ -49,7 +49,7 @@ A background job has no browser to send this to, so its trace is one log line:
 Trace: [Notes sync] · 1200 ms · NoteRepository.save ×12 (3.1 ms) · external: Weather API /v1/forecast (290 ms)
 ```
 
-## Tracing an app's own work
+## Tracing An App's Own Work
 
 **Requests** and **`@Scheduled` methods** are traced by Spring itself, so nothing is needed for those.
 
@@ -104,24 +104,24 @@ executor.submit(ApiCalls.carry(() -> fetchOne(id)));
 
 With the tools off, all of these simply run the work and record nothing.
 
-## API docs: Swagger UI
+## API Docs: Swagger UI
 
 Swagger UI is at **`/swagger-ui.html`** and the OpenAPI document at `/v3/api-docs`. Only the `/api/...` URLs are
 listed. See [REST API and errors](api.md) for how to document an app's endpoints.
 
-## The log
+## The Log
 
 - From an IDE or `mvn spring-boot:run`, the log goes to the console.
 - In desktop mode, it goes to `~/.<publisher>/<app>/app.log`. Settings shows its path.
 
 Log names and times. Never log keys, SQL values or response bodies.
 
-## "Restart needed"
+## "Restart Needed"
 
 While you're developing, the pages check `GET /api/app/status` and show **Restart needed** once Java code,
 `application.yaml` or `pom.xml` changes. Templates and static files reload on their own.
 
-## Grafana (later)
+## Grafana (Later)
 
 The trace is built on Micrometer Observation, Spring's standard. If the app is ever deployed, the same observations
 can be sent to Grafana Cloud (or any OpenTelemetry backend) by adding an exporter, without changing the app's code.

@@ -1,10 +1,10 @@
-# Getting started
+# Getting Started
 
 [← Contents](../README.md)
 
 You need Java 25 and Maven.
 
-## Try the template on its own
+## Try The Template On Its Own
 
 ```
 mvn spring-boot:run
@@ -19,9 +19,9 @@ Open http://localhost:8600. It's a blank app with:
 Each piece is shown live, with its code to copy. Every app built on the template has these pages too. They aren't in
 the app's menu: open them from Settings → Debugging → Template Overlay. They're debug tools, so a deployed app (`local-app.debug.tools: false`) doesn't have them.
 
-## Build an app on it
+## Build An App On It
 
-### 1. Get the jar
+### 1. Get The Jar
 
 **On this computer:**
 
@@ -37,7 +37,7 @@ If the template and your apps sit side by side under one folder with an aggregat
 
 **From GitHub:** use JitPack (public repos) or GitHub Packages.
 
-### 2. Make it the app's parent (pom.xml)
+### 2. Make It The App's Parent (pom.xml)
 
 ```xml
 <parent>
@@ -59,7 +59,7 @@ builds the app. Its packaging profiles are in [Desktop mode and packaging](deskt
 
 (Or add `quartermaster` as an ordinary dependency and build it yourself.)
 
-### 3. Start the app with it
+### 3. Start The App With It
 
 ```java
 package com.example.notes;
@@ -79,7 +79,7 @@ public class NotesApplication {
 app is started from its jar. Having the template's jar on the classpath is enough to switch it on, through Spring
 Boot auto-configuration (`LocalAppAutoConfiguration`).
 
-### 4. Say who the app is (application.yaml)
+### 4. Say Who The App Is (application.yaml)
 
 ```yaml
 local-app:
@@ -92,7 +92,7 @@ server:
 
 Every setting is in [Configuration](configuration.md).
 
-### 5. Add the app's own pieces
+### 5. Add The App's Own Pieces
 
 A page of its own:
 

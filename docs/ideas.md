@@ -1,8 +1,8 @@
-# Ideas for later
+# Ideas For Later
 
 Not planned yet: noted so they aren't lost. Each becomes an OpenSpec change when it's wanted.
 
-## The usage box draws what Steward answers
+## The Usage Box Draws What Steward Answers
 
 Steward gives values (see its `docs/ideas.md`: "Two ways an app uses a key"); the template picks the words, colours
 and layout, the same for every app.

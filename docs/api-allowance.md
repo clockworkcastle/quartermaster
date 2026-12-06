@@ -1,4 +1,4 @@
-# API allowances (Steward)
+# API Allowances (Steward)
 
 [← Contents](../README.md)
 
@@ -26,7 +26,7 @@ class TrainsAllowance implements Allowance {    // io.github.clockworkcastle.ste
 }
 ```
 
-## Before work that costs: offers, the pop-up and cost badges
+## Before Work That Costs: Offers, The Pop-up And Cost Badges
 
 An app declares each piece of work that spends calls as a Steward `Action` bean (each with its own name). Before the
 work runs, the page asks for Steward's offer and shows it; Steward checks the chosen work again when it runs.
@@ -53,7 +53,7 @@ App.sendJson('/api/allowances/offer', [{ action: 'timetables', units: 75 }, { ac
   `data-action="timetables"` (and `data-units="75"`). An app may declare its own setting under the bean name
   `showApiCostsSetting`; otherwise the template's is used.
 
-## What a piece of work calls: breakdowns
+## What A Piece Of Work Calls: Breakdowns
 
 An app can say which calls one of its declared actions would make, so the person can click a cost and see them.
 Declare a Steward `Breakdown` bean for the action (Steward 0.4: [What work calls](https://github.com/clockworkcastle/steward#what-work-calls));
@@ -76,7 +76,7 @@ Breakdown timetables(Timetables t) {
 - **`UI.breakdown({action, title})`**: the pop-up; a call that isn't due shows the app's reason, else "saved: skipped
   now". A usage box row naming its action, `[text, bold, {action}]`, is a link that opens it.
 
-## The usage box, from Steward
+## The Usage Box, From Steward
 
 Give the kit's usage box an allowance as `/api/allowances` answers it, and Steward's usage level for a run of your
 work; the box draws the rest, the same in every app:

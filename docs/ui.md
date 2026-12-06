@@ -1,4 +1,4 @@
-# UI: pages, slots and the kit
+# UI: Pages, Slots And The Kit
 
 [← Contents](../README.md)
 
@@ -9,7 +9,7 @@ To see every piece live, with its code to copy, run the template (`mvn spring-bo
 **Components** (`/ui/components`) and **Templates** (`/ui/templates`). Like the Template Overlay, they're debug
 tools: with `local-app.debug.tools: false` they aren't there.
 
-## An app's page
+## An App's Page
 
 ```html
 <!DOCTYPE html>
@@ -46,7 +46,7 @@ Where things go in an app:
 
 The template's own files live in `templates/core/` and `static/core/`, so the names never clash.
 
-## Slots: the app's pieces on the template's pages
+## Slots: The App's Pieces On The Template's Pages
 
 A `UiSlot` bean puts a Thymeleaf fragment of the app's into a named place on one of the template's pages:
 
@@ -83,7 +83,7 @@ The app's script on Setup and Settings (in `pageEnd`) uses `window.Settings`:
 Settings.onLoad(s => Settings.onOff('sync', s.sync, on => App.sendJson('/api/notes/sync?on=' + on)));
 ```
 
-## The JavaScript kit
+## The JavaScript Kit
 
 | File | What's in it |
 |---|---|
@@ -110,7 +110,7 @@ The kit by kind:
 - **Bits:** `UI.badge`, `UI.chip`, `UI.progressBar`, `UI.stat`, `UI.figures`, `UI.empty`, `UI.loading`,
   `UI.tooltip`, `UI.icon`, `UI.plural`.
 
-## Themes and modes
+## Themes And Modes
 
 There are seven colour themes, each with light, dark and auto (auto follows the computer). The user picks in
 Settings → General, and an app can change the default (`settings.defaults.theme`). Styles use the theme's CSS
@@ -127,7 +127,7 @@ Settings → Debugging → Template Overlay outlines each part of the page and n
 Click a name to open its example on the Templates or Components page. Every kit piece names itself (`data-ui`), and
 `UI.mark(node, name)` names an app's own piece.
 
-## Wording conventions
+## Wording Conventions
 
 - Keep labels short and consistent.
 - Capitalise button labels ("Clear Data").

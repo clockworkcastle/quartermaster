@@ -1,8 +1,8 @@
-# Storage: database, migrations, repositories
+# Storage: Database, Migrations, Repositories
 
 [← Contents](../README.md)
 
-## The database
+## The Database
 
 Everything an app saves goes in **one SQLite file**. The user picks where in Setup or Settings → Storage. Until
 then, data is kept in memory and copied into the file once it's chosen.
@@ -27,7 +27,7 @@ Design points:
   notice.
 - **A backup before each upgrade.** If any migration is pending, the file is copied first.
 
-## Tables: Flyway migrations
+## Tables: Flyway Migrations
 
 An app's tables are numbered SQL files in `src/main/resources/db/migration`:
 
@@ -53,7 +53,7 @@ Rules:
   (`flyway_local_app_history`). The app's history table is `flyway_app_history`, so their numbers never clash.
 - The template's tables are made first: `settings`, `setting_values` and `refreshes` (and Steward's two).
 
-### Apps from before Flyway: `AppSchema`
+### Apps From Before Flyway: `AppSchema`
 
 Older apps declared their tables in an `AppSchema` bean, versioned with SQLite's `user_version`. That still works.
 It runs first, then Flyway carries on. To move an app to Flyway:
@@ -153,7 +153,7 @@ void cleared(Store.DataCleared e) {
 }
 ```
 
-## Small helpers
+## Small Helpers
 
 `Store` also records when something last finished (an API's calls left: Steward, `docs/api-allowance.md`):
 

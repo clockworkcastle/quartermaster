@@ -1,10 +1,10 @@
-# REST API and errors
+# REST API And Errors
 
 [← Contents](../README.md)
 
 The pages talk to the server through JSON endpoints under `/api`. Pages (HTML) aren't part of the API.
 
-## The template's endpoints
+## The Template's Endpoints
 
 | Method | Path | What it does |
 |---|---|---|
@@ -26,7 +26,7 @@ The pages talk to the server through JSON endpoints under `/api`. Pages (HTML) a
 With the debug tools on, open **Swagger UI** at `/swagger-ui.html` to see every endpoint, including the app's own,
 with its fields and examples, and to try them out. The raw OpenAPI document is at `/v3/api-docs`.
 
-## One format for every answer
+## One Format For Every Answer
 
 Every successful `/api` answer has the same top level (decision D21), in camelCase:
 
@@ -65,7 +65,7 @@ names), with errors in the newer standard Spring already produces; `meta` instea
 No API versioning while the pages and the API ship together; Spring Framework 7's built-in versioning when there are
 outside callers.
 
-## Answers are records
+## Answers Are Records
 
 Every answer's `data` is a record (or `Items` / `Page` of records), and never a `Map` or JSON put together by hand
 (Spring's Jackson writes it; Quartermaster's own `Json` was removed in 0.4.0). `GET /api/settings` is the one exception: its `data` is a map,
@@ -88,7 +88,7 @@ public record KeySaved(@JsonUnwrapped KeyStatus key, boolean ready) { }
 // {"name":"goal-api","label":"GOAL API",...,"ready":true}
 ```
 
-## Documenting a controller
+## Documenting A Controller
 
 Give each controller a `@Tag`, and each endpoint an `@Operation` with a summary, a description and example values:
 
