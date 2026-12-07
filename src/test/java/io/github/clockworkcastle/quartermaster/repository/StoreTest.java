@@ -57,7 +57,8 @@ class StoreTest {
         }
         try (Store s = new Store(tmp.resolve("b.db"))) {   // an app with no tables of its own
             assertThat(tables(s)).filteredOn(n -> !n.startsWith("flyway_"))
-                    .containsExactlyInAnyOrder("settings", "setting_values", "refreshes", "steward_allowance", "steward_run", "steward_share", "steward_period");
+                    .containsExactlyInAnyOrder("settings", "setting_values", "refreshes", "steward_allowance", "steward_run", "steward_share", "steward_period",
+                            "steward_fetch");
             assertThat(tables(s)).as("the template's migrations' history").contains("flyway_local_app_history");
         }
     }
@@ -118,8 +119,11 @@ class StoreTest {
             s.update("INSERT INTO tags VALUES (1, 'kept')");
             s.update("INSERT INTO settings VALUES ('theme', 'green')");
             s.markRefreshed("notes", Instant.now());
+            s.update("INSERT INTO steward_fetch (api, request, fetched_at) VALUES ('notes-api', 'NotesApi.notes()', '2026-12-07T10:00:00Z')");
 
             s.clearData();
+
+            assertThat(s.query("SELECT 1 FROM steward_fetch", rs -> 1)).as("cleared with the data it said was fetched").isEmpty();
 
             assertThat(s.query("SELECT text FROM notes", rs -> rs.getString(1))).isEmpty();
             assertThat(s.query("SELECT 1 FROM refreshes", rs -> 1)).isEmpty();
