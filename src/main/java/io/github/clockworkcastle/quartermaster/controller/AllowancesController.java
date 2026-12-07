@@ -37,7 +37,7 @@ public class AllowancesController {
     @Operation(summary = "Each API's allowance now", description = "Limit, spent, left, kept spare and when it resets. No calls.")
     @GetMapping("/api/allowances")
     public ApiAnswer<Items<Steward.Balance>> allowances() {
-        return ApiAnswer.of(Items.of(steward.balances()));
+        return ApiAnswer.of(Items.of(steward.all()));
     }
 
     @Operation(summary = "What one declared action would cost", description = "Steward's offer before it runs: whether to "
