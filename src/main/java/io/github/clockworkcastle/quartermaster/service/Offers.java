@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import io.github.clockworkcastle.quartermaster.model.OfferAnswer;
 import io.github.clockworkcastle.steward.Action;
+import io.github.clockworkcastle.steward.Job;
 import io.github.clockworkcastle.steward.Plan;
 import io.github.clockworkcastle.steward.Steward;
 
@@ -41,7 +42,8 @@ public class Offers {
     /** Steward's offer for one action and this many units (settings: what its learnt cost depends on, or null). */
     public OfferAnswer offer(String name, long units, String settings) {
         Action action = action(name);
-        return OfferAnswer.of(steward.offer(action, checked(units), settings), steward.balance(action.resource()));
+        return OfferAnswer.of(steward.plan().add(new Job(action, checked(units), settings)).confirmation(),
+                steward.balance(action.resource()));
     }
 
     /** Steward's offer for several actions on one API, as one plan. */
@@ -50,16 +52,16 @@ public class Offers {
             throw new IllegalArgumentException("A plan needs at least one part");
         }
         String resource = action(parts.get(0).action()).resource();
-        Plan plan = steward.plan(resource);
+        Plan plan = steward.plan();
         for (OfferAnswer.Part p : parts) {
             Action action = action(p.action());
             if (!action.resource().equals(resource)) {
                 throw new IllegalArgumentException("One plan is for one API: " + p.action() + " is " + action.resource()
                         + ", not " + resource);
             }
-            plan.add(action, checked(p.units()));
+            plan.add(action.times(checked(p.units())));
         }
-        return OfferAnswer.of(plan.offer(), steward.balance(resource));
+        return OfferAnswer.of(plan.confirmation(), steward.balance(resource));
     }
 
     /** A declared action by name: an IllegalArgumentException (400) if it isn't declared. */
