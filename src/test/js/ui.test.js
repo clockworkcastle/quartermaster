@@ -1050,7 +1050,7 @@ test('UI.usage({now}): a monthly reset says its date; a pooled allowance says Po
 
 test('UI.usage({level}): Steward\'s level as Low / Medium / High Usage, its line the tooltip', () => {
   const w = load(['ui.js']);
-  const box = w.UI.usage({ api: 'The Odds API Usage', level: { kind: 'HIGH', times: 21, each: 23,
+  const box = w.UI.usage({ api: 'The Odds API Usage', level: { kind: 'HIGH', howMany: 21, each: 23,
     text: 'about 21 a month at 23 credits each' } });
   const b = box.querySelectorAll('.badge')[0];
   assert.equal(b.textContent, 'High Usage');
