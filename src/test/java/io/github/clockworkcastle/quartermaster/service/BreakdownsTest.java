@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.ErrorResponseException;
 
-import io.github.clockworkcastle.steward.Breakdown;
+import io.github.clockworkcastle.steward.Calls;
 import io.github.clockworkcastle.steward.MemoryAllowanceStore;
 import io.github.clockworkcastle.steward.Priority;
 import io.github.clockworkcastle.steward.Steward;
@@ -20,17 +20,17 @@ class BreakdownsTest {
     final Steward steward = new Steward(List.of(OffersTest.SCORES), new MemoryAllowanceStore());
     final Offers offers = new Offers(steward, List.of(OffersTest.FIXTURES, OffersTest.SQUADS, OffersTest.HISTORY));
 
-    static Breakdown squads(Breakdown.Call... calls) {
-        return Breakdown.of(OffersTest.SQUADS, () -> List.of(calls));
+    static Calls squads(Calls.Call... calls) {
+        return Calls.of(OffersTest.SQUADS, () -> List.of(calls));
     }
 
     @Test
     void stewardsAnswerForTheActionsBreakdown() {
         var b = new Breakdowns(steward, offers, List.of(squads(
-                new Breakdown.Call("Brentford · squad", "players and their season stats", "Tue 8 Dec", false, "saved after their last game"),
-                new Breakdown.Call("Peterborough United · squad", "players and their season stats", "Tue 8 Dec", true),
-                new Breakdown.Call("Oxford United · squad", "players and their season stats", "Wed 9 Dec", true))));
-        Breakdown.Answer a = b.breakdown("squads");
+                new Calls.Call("Brentford · squad", "players and their season stats", "Tue 8 Dec", false, "saved after their last game"),
+                new Calls.Call("Peterborough United · squad", "players and their season stats", "Tue 8 Dec", true),
+                new Calls.Call("Oxford United · squad", "players and their season stats", "Wed 9 Dec", true))));
+        Calls.Answer a = b.breakdown("squads");
         assertThat(a.api()).isEqualTo("scores-api");
         assertThat(a.priority()).isEqualTo(Priority.NORMAL);
         assertThat(a.due()).isEqualTo(2);
@@ -57,7 +57,7 @@ class BreakdownsTest {
 
     @Test
     void anOptionalActionSaysSo() {
-        var history = Breakdown.of(OffersTest.HISTORY, List::of);
+        var history = Calls.of(OffersTest.HISTORY, List::of);
         assertThat(new Breakdowns(steward, offers, List.of(history)).breakdown("history").priority()).isEqualTo(Priority.OPTIONAL);
     }
 }

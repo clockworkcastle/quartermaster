@@ -13,7 +13,7 @@ import io.github.clockworkcastle.quartermaster.api.Items;
 import io.github.clockworkcastle.quartermaster.model.OfferAnswer;
 import io.github.clockworkcastle.quartermaster.service.Breakdowns;
 import io.github.clockworkcastle.quartermaster.service.Offers;
-import io.github.clockworkcastle.steward.Breakdown;
+import io.github.clockworkcastle.steward.Calls;
 import io.github.clockworkcastle.steward.Level;
 import io.github.clockworkcastle.steward.Steward;
 import io.swagger.v3.oas.annotations.Operation;
@@ -60,7 +60,7 @@ public class AllowancesController {
             + "(each call, what it's for, whether it's due now and why not), with the action's priority and What Fits' order. No calls; an action not "
             + "declared is a 400, one with no breakdown a 404.")
     @GetMapping("/api/allowances/breakdown")
-    public ApiAnswer<Breakdown.Answer> breakdown(@RequestParam String action) {
+    public ApiAnswer<Calls.Answer> breakdown(@RequestParam String action) {
         return ApiAnswer.of(breakdowns.breakdown(action));
     }
 
