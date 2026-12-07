@@ -123,9 +123,9 @@
     if (n && n.limit > 0) {
       var num = function (x) { return Math.round(x).toLocaleString('en-GB'); };
       var reset = n.resetsAt ? new Date(n.resetsAt) : null, soon = reset && reset.getTime() - Date.now() <= 26 * 3600000;
-      out.used = n.limit - n.left;
+      out.used = n.limit - n.remaining;
       out.limit = n.limit;
-      out.text = num(n.limit - n.left) + ' of ' + num(n.limit) + ' ' + (n.unit || 'calls') + ' used · ' + num(n.left) + ' left'
+      out.text = num(n.limit - n.remaining) + ' of ' + num(n.limit) + ' ' + (n.unit || 'calls') + ' used · ' + num(n.remaining) + ' remaining'
         + (!reset || isNaN(reset) ? '' : soon ? ' · resets ' + reset.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
           : ' · resets on ' + reset.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
       out.notes = (u.notes || []).concat((n.warnings || []).map(function (w) { return w.text; }));

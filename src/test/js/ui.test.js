@@ -287,10 +287,10 @@ test('UI.confirm: what it uses on top, a note by the buttons, and OK off until r
 });
 
 // Steward's offer (GET/POST /api/allowances/offer): 110 of 1,000 calls left, 50 kept spare
-const OFFER = { ask: true, why: '87 calls needed, 60 left',
+const OFFER = { ask: true, why: '87 calls needed, 60 remaining',
   choices: [{ kind: 'WHAT_FITS', units: 0, cost: 60, fits: true, text: '60 calls · squads 48 of the 75', parts: [] },
             { kind: 'NOT_NOW', units: 0, cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC', parts: [] }],
-  usage: { resource: 'scores-api', label: 'Scores API', unit: 'calls', limit: 1000, spent: 890, left: 110, reserve: 50 } };
+  usage: { resource: 'scores-api', label: 'Scores API', unit: 'calls', limit: 1000, spent: 890, remaining: 110, reserve: 50 } };
 
 test('UI.offer: the usage box, Steward\'s why and its choices; OK resolves the one picked', async () => {
   const w = load(['ui.js']);
@@ -298,7 +298,7 @@ test('UI.offer: the usage box, Steward\'s why and its choices; OK resolves the o
   const m = w.document.querySelectorAll('.modal').pop();
   assert.ok(m.querySelector('.ui-usage'), 'the API\'s usage box on top');
   assert.match(m.querySelector('.ui-usage').textContent, /Scores API/);
-  assert.match(m.textContent, /87 calls needed, 60 left/, 'Steward\'s why');
+  assert.match(m.textContent, /87 calls needed, 60 remaining/, 'Steward\'s why');
   const labels = m.querySelectorAll('input[type=radio]').map(r => r.closest('label').textContent);
   assert.deepEqual(labels, ['What Fits60 calls · squads 48 of the 75', 'Not Now' + 'Not now: starts again at 00:00 UTC']);
   assert.strictEqual(m.querySelectorAll('input[type=radio]')[0].checked, true, 'the first that runs something, picked');
@@ -332,7 +332,7 @@ test('UI.offer: Not Now and Cancel resolve null; an offer that doesn\'t ask reso
   picked = w.UI.offer({ title: 'Refresh', offer: OFFER });
   w.document.querySelectorAll('.modal').pop().dispatchEvent(new w.Event('hidden.bs.modal'));
   assert.strictEqual(await picked, null, 'Cancel');
-  const all = { ask: false, why: null, choices: [{ kind: 'ALL', units: 12, cost: 12, fits: true, text: '12 calls · 838 left', parts: [] }],
+  const all = { ask: false, why: null, choices: [{ kind: 'ALL', units: 12, cost: 12, fits: true, text: '12 calls · 838 remaining', parts: [] }],
     usage: OFFER.usage };
   w = load(['ui.js']);
   const at = await w.UI.offer({ title: 'Refresh', offer: all });
@@ -754,7 +754,7 @@ test('UI.usage: a box with the API ⓘ, its Low / Medium / High badge, what thin
   const grid = UI.usages([
     { api: 'Example API Usage', info: () => opened++, level: ['Low Usage', 'success', 'About 20 a day'],
       costs: [['2 calls per list refresh'], ['5 calls per live refresh', true]], used: 40, limit: 100,
-      text: '40 of 100 calls used · 60 left', right: ['12 more refreshes today', 'About 20 a day'] },
+      text: '40 of 100 calls used · 60 remaining', right: ['12 more refreshes today', 'About 20 a day'] },
     { api: 'New API Usage' }]);
   const [box, fresh] = grid.querySelectorAll('.ui-usage');
   assert.match(grid.className, /ui-usages/);
@@ -769,7 +769,7 @@ test('UI.usage: a box with the API ⓘ, its Low / Medium / High badge, what thin
   assert.deepStrictEqual(costs.map(td => td.textContent), ['2 calls per list refresh', '5 calls per live refresh']);
   assert.match(costs[1].className, /fw-semibold/);
   assert.strictEqual(box.querySelector('.progress-bar').style.width, '40%');
-  assert.match(box.textContent, /40 of 100 calls used · 60 left12 more refreshes today$/);
+  assert.match(box.textContent, /40 of 100 calls used · 60 remaining12 more refreshes today$/);
   assert.ok(!fresh.querySelector('.progress'), 'no bar before the first call');
   assert.match(fresh.textContent, /Usage shows after the first call\./);
 });
@@ -1027,11 +1027,11 @@ test('UI.usage: a cost row naming its action is a link that opens its breakdown'
 test('UI.usage({now}): the bar, its line and Steward\'s warnings from /api/allowances', () => {
   const w = load(['ui.js']);
   const reset = new Date(Date.now() + 3 * 3600000);
-  const box = w.UI.usage({ api: 'GOAL API Usage', now: { resource: 'goal-api', unit: 'calls', limit: 1000, spent: 60, left: 940,
+  const box = w.UI.usage({ api: 'GOAL API Usage', now: { resource: 'goal-api', unit: 'calls', limit: 1000, spent: 60, remaining: 940,
     resetsAt: reset.toISOString(), mode: 'INDIVIDUAL',
     warnings: [{ text: 'At this rate it runs out around 16:40, 7 hours before it resets.', certain: false }] } });
   const hhmm = reset.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  assert.ok(box.textContent.includes('60 of 1,000 calls used · 940 left · resets ' + hhmm));
+  assert.ok(box.textContent.includes('60 of 1,000 calls used · 940 remaining · resets ' + hhmm));
   assert.ok(box.textContent.includes('At this rate it runs out around 16:40, 7 hours before it resets.'));
   assert.ok(!box.textContent.includes('Pooled'), 'individual: no badge');
 });
@@ -1039,9 +1039,9 @@ test('UI.usage({now}): the bar, its line and Steward\'s warnings from /api/allow
 test('UI.usage({now}): a monthly reset says its date; a pooled allowance says Pooled', () => {
   const w = load(['ui.js']);
   const reset = new Date(Date.now() + 20 * 86400000);
-  const box = w.UI.usage({ api: 'The Odds API Usage', now: { unit: 'credits', limit: 500, spent: 150, left: 350,
+  const box = w.UI.usage({ api: 'The Odds API Usage', now: { unit: 'credits', limit: 500, spent: 150, remaining: 350,
     resetsAt: reset.toISOString(), mode: 'POOLED', warnings: [] } });
-  assert.ok(box.textContent.includes('150 of 500 credits used · 350 left · resets on '
+  assert.ok(box.textContent.includes('150 of 500 credits used · 350 remaining · resets on '
     + reset.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));
   const pooled = box.querySelectorAll('.badge').filter(b => b.textContent === 'Pooled');
   assert.equal(pooled.length, 1);

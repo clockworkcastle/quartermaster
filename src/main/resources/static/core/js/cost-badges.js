@@ -7,7 +7,7 @@
 (function () {
   var asked = {};
 
-  /** The offer's cost line, short: All's "12 calls · 838 left" -> "12 calls"; when it doesn't fit, the why's amount. */
+  /** The offer's cost line, short: All's "12 calls · 838 remaining" -> "12 calls"; when it doesn't fit, the why's amount. */
   function badgeText(o) {
     var all = (o.choices || []).filter(function (c) { return c.kind === 'ALL'; })[0];
     var t = all ? all.text : (o.why || '').split(' needed')[0];

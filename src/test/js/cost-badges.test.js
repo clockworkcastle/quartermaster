@@ -12,9 +12,9 @@ const page = on => load(['app.js', 'ui.js', 'cost-badges.js'], {
         '<button id="priced" data-cost-text="~72 calls">Follow</button>',
   before: w => { w.SHOW_API_COSTS = on; },
   routes: {
-    '/api/allowances/offer?action=highlights&units=1': offer('1 call · 838 left'),
-    '/api/allowances/offer?action=squads&units=75': offer('up to 75 calls · 838 left'),
-    '/api/allowances/offer?action=live&units=1': offer('about 72 calls · 838 left')
+    '/api/allowances/offer?action=highlights&units=1': offer('1 call · 838 remaining'),
+    '/api/allowances/offer?action=squads&units=75': offer('up to 75 calls · 838 remaining'),
+    '/api/allowances/offer?action=live&units=1': offer('about 72 calls · 838 remaining')
   } });
 const badge = (w, id) => { const b = w.document.getElementById(id).querySelector('[data-api-cost]'); return b ? b.textContent : null; };
 

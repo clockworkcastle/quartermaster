@@ -285,8 +285,8 @@
     var u = o.usage || {}, unit = u.unit || 'calls';
     var runs = choices.filter(function (c) { return c.kind !== 'NOT_NOW' && c.fits; });
     var picked = runs[0] || choices[0] || null;
-    var top = UI.usage({ api: u.label || u.resource, used: u.limit - u.left, limit: u.limit,
-      text: (u.limit - u.left) + ' of ' + u.limit + ' ' + unit + ' used · ' + u.left + ' left',
+    var top = UI.usage({ api: u.label || u.resource, used: u.limit - u.remaining, limit: u.limit,
+      text: (u.limit - u.remaining) + ' of ' + u.limit + ' ' + unit + ' used · ' + u.remaining + ' remaining',
       next: picked && picked.kind !== 'NOT_NOW' ? picked.cost : 0 });
     var list = el('div', 'mt-2'), body = list;
     if (opts.extra) { body = el('div'); body.append(opts.extra, list); }

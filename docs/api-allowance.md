@@ -12,7 +12,7 @@ What Quartermaster adds:
 - **Its tables** made by Quartermaster's own migrations (`db/local-app/V2__steward.sql` and `V3__steward_runs.sql`,
   kept the same as Steward's schema by `StewardTableTest`), and kept by Clear Data.
 - **`GET /api/allowances`**: every allowance now (limit, spent, left, kept spare, when it resets), for the Settings page.
-- **`Meta.Usage.of(u.spent(), u.left(), u.resetsAt())`** with `u = steward.usage(resource, spent)`: an answer's `meta.usage` (D21).
+- **`Meta.Usage.of(u.spent(), u.remaining(), u.resetsAt())`** with `u = steward.usage(resource, spent)`: an answer's `meta.usage` (D21).
 
 An app declares its allowances as beans:
 
@@ -90,7 +90,7 @@ App.getJson('/api/allowances').then(function (a) {
 });
 ```
 
-- **The bar and its line** ("150 of 500 credits used · 350 left · resets on 1 Jan"; a reset within a day shows its
+- **The bar and its line** ("150 of 500 credits used · 350 remaining · resets on 1 Jan"; a reset within a day shows its
   time, "resets 00:00"), and **Steward's warnings** under it, including "At this rate it runs out around 24 Dec …" and
   "Ran out on 4 of the last 7 days …" (Steward 0.6).
 - **The level:** `GET /api/allowances/level?resource=&each=&low=&medium=` (runs per period: `low` or more is low,

@@ -19,7 +19,7 @@
   /** What each row is for: a short line above it (as in Pop-ups). */
   var NOTES = {
     'Table': 'Rows and columns: sort, search, totals, pages.', 'Chart': 'Bars, a line or a pie, with hover.',
-    'Timeline': 'What\'s happened, newest first.', 'Usage': 'An API\'s allowance, and what\'s left.',
+    'Timeline': 'What\'s happened, newest first.', 'Usage': 'An API\'s allowance, and what\'s remaining.',
     'Blocks': 'Info, success, warning or danger: a title and its points.', 'Boxes': 'Plain boxes side by side, a title and points.',
     'Rows': 'A name, its control and a note under it (as in Settings).', 'Tiles in a Grid': 'Boxes side by side, as many to a row as fit.',
     'Carousel': 'One at a time, the next every few seconds.', 'Form': 'Its fields checked on Save, then saved.',
@@ -268,7 +268,7 @@
     }],
     ['Usage', function () {
       return UI.usage({ api: 'Title', level: ['Low', 'success', 'Text content.'], costs: [['Text content.']],
-        used: 40, limit: 100, text: '40 of 100 used · 60 left', right: ['Text content.', 'Subtitle'] });
+        used: 40, limit: 100, text: '40 of 100 used · 60 remaining', right: ['Text content.', 'Subtitle'] });
     }]
   ]);
   if (on('components')) rowsSection('Badges and Chips', [
@@ -364,10 +364,10 @@
         .then(function (yes) { notify(yes ? 'Confirmed.' : 'Cancelled.', yes ? 'success' : 'info'); });
     }],
     ['Offer', function () {   // Steward's offer before work that costs (made up here: no API asked)
-      UI.offer({ title: 'Title', ok: 'Confirm', offer: { ask: true, why: '87 calls needed, 60 left',
+      UI.offer({ title: 'Title', ok: 'Confirm', offer: { ask: true, why: '87 calls needed, 60 remaining',
         choices: [{ kind: 'WHAT_FITS', cost: 60, fits: true, text: '60 calls · Item 48 of the 75' },
                   { kind: 'NOT_NOW', cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC' }],
-        usage: { label: 'API', unit: 'calls', limit: 1000, left: 110 } } })
+        usage: { label: 'API', unit: 'calls', limit: 1000, remaining: 110 } } })
         .then(function (c) { notify(c ? 'Picked ' + c.text + '.' : 'Not now.', c ? 'success' : 'info'); });
     }],
     ['Breakdown', function () {   // the calls an action would make (made up here: nothing asked)
@@ -498,9 +498,9 @@
     ['Updated & Source', function () { return Footers.updated('Updated 2 minutes ago', ['Source', 'https://getbootstrap.com']); }],
     ['Usage', function () { return Footers.usage([
       { api: 'Title', info: about, level: ['Low', 'success', 'Text content.'], costs: [['Text content.']],
-        used: 40, limit: 100, text: '40 of 100 used · 60 left', right: ['Text content.', 'Subtitle'] },
+        used: 40, limit: 100, text: '40 of 100 used · 60 remaining', right: ['Text content.', 'Subtitle'] },
       { api: 'Title', info: about, level: ['High', 'danger', 'Text content.'], costs: [['Text content.']],
-        used: 94, limit: 100, text: '94 of 100 used · 6 left', right: ['Text content.', 'Subtitle'] }]); }],
+        used: 94, limit: 100, text: '94 of 100 used · 6 remaining', right: ['Text content.', 'Subtitle'] }]); }],
     ['Pagination', function () { return Footers.pagination(UI.table({ pageSize: 3,
       columns: [{ key: 'name', label: 'Name' }], rows: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return { name: 'Item ' + n }; }) })); }],
     ['Info & Danger Zones', function () { return Footers.side([

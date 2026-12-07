@@ -41,7 +41,7 @@ public class Offers {
     /** Steward's offer for one action and this many units (settings: what its learnt cost depends on, or null). */
     public OfferAnswer offer(String name, long units, String settings) {
         Action action = action(name);
-        return OfferAnswer.of(steward.offer(action, checked(units), settings), steward.now(action.resource()));
+        return OfferAnswer.of(steward.offer(action, checked(units), settings), steward.balance(action.resource()));
     }
 
     /** Steward's offer for several actions on one API, as one plan. */
@@ -59,7 +59,7 @@ public class Offers {
             }
             plan.add(action, checked(p.units()));
         }
-        return OfferAnswer.of(plan.offer(), steward.now(resource));
+        return OfferAnswer.of(plan.offer(), steward.balance(resource));
     }
 
     /** A declared action by name: an IllegalArgumentException (400) if it isn't declared. */

@@ -24,8 +24,8 @@ Checked by: `ApiAnswerTest`, `PagesTest`
 - **THEN** the answer is `{"data": {"items": [...50...], "totalItems": 240, "itemsPerPage": 50, "pageIndex": 2, "totalPages": 5}}` with no `meta`
 
 #### Scenario: Where it came from
-- **WHEN** an answer's data was fetched from an API at 09:00 and spent 2 calls with 478 left
-- **THEN** `meta` is `{"asOf": "2026-12-03T09:00:00Z", "source": "...", "usage": {"spent": 2, "left": 478}}`
+- **WHEN** an answer's data was fetched from an API at 09:00 and spent 2 calls with 478 remaining
+- **THEN** `meta` is `{"asOf": "2026-12-03T09:00:00Z", "source": "...", "usage": {"spent": 2, "remaining": 478}}`
 
 ### Requirement: The kit unwraps
 `App.getJson` and `App.sendJson` SHALL resolve to `data` for an answer marked `Api-Answer: 1` (and to the body for one that isn't), and `App.getAnswer` SHALL resolve to `{data, meta}`.
@@ -63,11 +63,11 @@ no API calls; an action not declared SHALL be a 400 ProblemDetail.
 Checked by: `OffersTest`, `AllowancesControllerTest`, `ApiDocsTest`
 
 #### Scenario: Fits
-- **WHEN** "squads" (up to 1 call each, normal) is asked for 12 units with 900 of 1,000 left and 50 spare
-- **THEN** `ask` is false and the one choice is All: "up to 12 calls · 850 left", fits
+- **WHEN** "squads" (up to 1 call each, normal) is asked for 12 units with 900 of 1,000 remaining and 50 spare
+- **THEN** `ask` is false and the one choice is All: "up to 12 calls · 850 remaining", fits
 
 #### Scenario: Doesn't fit
-- **WHEN** a plan of 6 fixtures, 6 results and 75 squads is asked with 110 left and 50 spare
+- **WHEN** a plan of 6 fixtures, 6 results and 75 squads is asked with 110 remaining and 50 spare
 - **THEN** `ask` is true, All isn't offered, and What Fits is "60 calls · squads 48 of the 75"
 
 #### Scenario: Unknown action

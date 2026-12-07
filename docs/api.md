@@ -33,7 +33,7 @@ Every successful `/api` answer has the same top level (decision D21), in camelCa
 ```json
 { "data": { "city": "Leeds", "highC": 9, "lowC": 3 },
   "meta": { "asOf": "2026-12-03T09:00:00Z", "source": "Example Weather API",
-            "usage": { "spent": 2, "left": 478, "resetsAt": "2027-01-01T00:00:00Z" },
+            "usage": { "spent": 2, "remaining": 478, "resetsAt": "2027-01-01T00:00:00Z" },
             "warnings": ["Stopped: no credits left this month"] } }
 ```
 

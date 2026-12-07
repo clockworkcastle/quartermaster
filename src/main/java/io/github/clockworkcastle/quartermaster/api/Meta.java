@@ -11,7 +11,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * What's known about an answer's data, each part only when it applies: when it was fetched ({@code asOf}), where from
- * ({@code source}), the calls it spent and has left ({@code usage}), and why it's only part of what was asked
+ * ({@code source}), the calls it spent and has remaining ({@code usage}), and why it's only part of what was asked
  * ({@code warnings}).
  * <pre>
  * Meta.none().asOf(fetchedAt).source("The Odds API").usage(Usage.of(2, 478L, null)).warn("Stopped: no credits left")
@@ -26,14 +26,14 @@ public record Meta(
         @Schema(description = "Why it's only part of what was asked", example = "[\"Stopped: no credits left this month\"]")
         List<String> warnings) {
 
-    /** Calls (or credits) this answer spent, how many are left, and when the allowance resets. */
-    @Schema(description = "Calls spent and left")
+    /** Calls (or credits) this answer spent, how many remain, and when the allowance resets. */
+    @Schema(description = "Calls spent and remaining")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record Usage(@Schema(example = "2") Integer spent, @Schema(example = "478") Long left,
+    public record Usage(@Schema(example = "2") Integer spent, @Schema(example = "478") Long remaining,
                         @Schema(description = "ISO-8601 UTC", example = "2027-01-01T00:00:00Z") String resetsAt) {
 
-        public static Usage of(Integer spent, Long left, Instant resetsAt) {
-            return new Usage(spent, left, resetsAt == null ? null : resetsAt.toString());
+        public static Usage of(Integer spent, Long remaining, Instant resetsAt) {
+            return new Usage(spent, remaining, resetsAt == null ? null : resetsAt.toString());
         }
     }
 

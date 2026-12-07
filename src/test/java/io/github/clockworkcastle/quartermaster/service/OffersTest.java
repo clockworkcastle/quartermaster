@@ -50,9 +50,9 @@ class OffersTest {
             assertThat(c.kind()).isEqualTo("ALL");
             assertThat(c.cost()).isEqualTo(12);
             assertThat(c.fits()).isTrue();
-            assertThat(c.text()).isEqualTo("up to 12 calls · 850 left");   // squads are "up to"; 50 kept spare
+            assertThat(c.text()).isEqualTo("up to 12 calls · 850 remaining");   // squads are "up to"; 50 kept spare
         });
-        assertThat(a.usage().left()).isEqualTo(900);
+        assertThat(a.usage().remaining()).isEqualTo(900);
     }
 
     @Test
@@ -80,7 +80,7 @@ class OffersTest {
         steward.said("scores-api", 900L, 1000L, null);
         offers.offer("squads", 75, null);
         offers.plan(List.of(new OfferAnswer.Part("fixtures", 6)));
-        assertThat(steward.now("scores-api").left()).isEqualTo(900);
+        assertThat(steward.balance("scores-api").remaining()).isEqualTo(900);
     }
 
     @Test
