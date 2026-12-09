@@ -73,9 +73,8 @@ io.github.clockworkcastle.quartermaster
    `git -c user.name=freid001 -c user.email=freid001@users.noreply.github.com commit`.
    Never use a work identity.
 4. **Push only when asked.**
-5. Update `docs/` when behaviour changes, following the family's writing guide
-   (https://clockworkcastle.github.io/writing-docs/: start, guide, reference; each guide section: when you need it,
-   the shortest code, then the details). Add to `docs/decisions.md` when something is decided. Change the capability's
+5. Update `docs/` when behaviour changes, following the family's docs spec (`openspec/specs/docs/spec.md` in
+   clockworkcastle.github.io: https://github.com/clockworkcastle/clockworkcastle.github.io/blob/main/openspec/specs/docs/spec.md). Add to `docs/decisions.md` when something is decided. Change the capability's
    spec in `openspec/specs/` when a requirement changes, in the same commit as the code. A new feature starts as an
    OpenSpec change.
 6. Don't call external APIs unless asked (they cost the user's allowance).
