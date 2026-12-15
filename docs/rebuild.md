@@ -11,8 +11,8 @@ wording are deliberately left open: a rebuild may look different and still be ri
 | 1 | [decisions.md](decisions.md) | Why it's built this way, and what was rejected (don't re-litigate these) |
 | 2 | [openspec/specs](../openspec/specs) | Every requirement, with WHEN/THEN scenarios and the test that checks it |
 | 3 | [architecture.md](architecture.md) | The package layout by role and how a request flows |
-| 4 | [storage.md](storage.md), [api.md](api.md), [ui.md](ui.md) | The three layers in detail |
-| 5 | [extending.md](extending.md) | The contract with apps: the beans and slots they plug in |
+| 4 | [storage.md](configuration/storage.md), [api.md](usage/rest-api.md), [ui.md](usage/pages-and-the-kit.md) | The three layers in detail |
+| 5 | [extending.md](usage/app-pieces.md) | The contract with apps: the beans and slots they plug in |
 | 6 | [testing.md](testing.md) | How to run and write the tests |
 
 ## The Order To Build In

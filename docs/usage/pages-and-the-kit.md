@@ -1,6 +1,4 @@
-# UI: Pages, Slots And The Kit
-
-[← Contents](../README.md)
+# Pages And The Kit
 
 Pages are drawn on the server with Thymeleaf and styled with Bootstrap. A small JavaScript kit, served with every
 page, builds the interactive parts. There's no build step and no npm.
@@ -25,6 +23,8 @@ tools: with `local-app.debug.tools: false` they aren't there.
 </html>
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 ```js
 // static/js/pages/notes.js
 App.getJson('/api/notes?limit=20').then(list => {
@@ -35,6 +35,8 @@ App.getJson('/api/notes?limit=20').then(list => {
   document.getElementById('notes').append(UI.card({ title: 'Recent Notes', body: [table] }));
 }).catch(e => notify(e.message, 'danger'));
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 Where things go in an app:
 
@@ -55,6 +57,8 @@ A `UiSlot` bean puts a Thymeleaf fragment of the app's into a named place on one
 @Bean UiSlot profileStep() { return new UiSlot("setupSteps", "notes/setup", "profile", 10, "Profile"); }
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 The arguments are: slot, template, fragment, order, and an optional title (Setup steps only).
 
 ```html
@@ -64,6 +68,8 @@ The arguments are: slot, template, fragment, order, and an optional title (Setup
   <td><div id="setting-sync"></div></td>
 </tr>
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 | Slot | Where |
 |---|---|
@@ -82,6 +88,8 @@ The app's script on Setup and Settings (in `pageEnd`) uses `window.Settings`:
 ```js
 Settings.onLoad(s => Settings.onOff('sync', s.sync, on => App.sendJson('/api/notes/sync?on=' + on)));
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 ## The JavaScript Kit
 

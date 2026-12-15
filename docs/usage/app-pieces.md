@@ -1,6 +1,4 @@
-# Extending: The App's Own Pieces
-
-[← Contents](../README.md)
+# Your App's Pieces
 
 An app adds to the template by declaring **beans**. The template finds them by type, so the app never edits the
 template's code. Put them in a `@Configuration` class in the app's `config` package (the betting app keeps its UI
@@ -14,8 +12,8 @@ beans in `BettingUi` and its API keys in `BettingApis`).
 | Other settings, with defaults | [`SettingsDefaults`](#other-settings-settingsdefaults-and-settingsvalues) |
 | Extra values in `GET /api/settings` | [`SettingsValues`](#other-settings-settingsdefaults-and-settingsvalues) |
 | Something needed before it's set up | [`ReadyCheck`](#something-needed-before-its-set-up-readycheck) |
-| Its own pieces on the template's pages | [`UiSlot`](ui.md#slots-the-apps-pieces-on-the-templates-pages) |
-| Its tables | Flyway files: see [Storage](storage.md) |
+| Its own pieces on the template's pages | [`UiSlot`](pages-and-the-kit.md#slots-the-apps-pieces-on-the-templates-pages) |
+| Its tables | Flyway files: see [Storage](../configuration/storage.md) |
 
 ## A Page In The Top Bar: `NavItem`
 
@@ -25,6 +23,8 @@ NavItem notesNav() {
     return new NavItem("Notes", "/notes", 10);   // label, link, order (smaller is further left)
 }
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 ## A Setting In One Line: `AppSetting`
 
@@ -141,6 +141,8 @@ SettingsDefaults notesDefaults() {
 }
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 ```java
 settings.get("page-size");             // "25" until changed
 settings.save("sort", "oldest");
@@ -157,6 +159,8 @@ SettingsValues notesValues(Settings settings) {
 }
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 ## Something Needed Before It's Set Up: `ReadyCheck`
 
 Until every check passes, the app's pages go to Setup:
@@ -168,4 +172,4 @@ ReadyCheck profileChosen(Settings settings) {
 }
 ```
 
-Pair it with a Setup step (a `UiSlot` in `setupSteps`) where the user does what's missing. See [UI](ui.md).
+Pair it with a Setup step (a `UiSlot` in `setupSteps`) where the user does what's missing. See [Pages And The Kit](pages-and-the-kit.md).

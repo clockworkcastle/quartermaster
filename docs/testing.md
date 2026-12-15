@@ -1,7 +1,5 @@
 # Testing
 
-[← Contents](../README.md)
-
 Every change comes with a test that would have caught the problem.
 
 ## Running Them
@@ -43,6 +41,8 @@ class NoteRepositoryTest {
 }
 ```
 
+<sub>Example: [Notes](../README.md#example)</sub>
+
 An app usually has a helper like this of its own (the betting app's `support/TempStore`). To point a test at
 migrations somewhere else, use `new Store(file, schema, "classpath:db/test-app")`.
 
@@ -68,6 +68,8 @@ class NotesApiTest {
     }
 }
 ```
+
+<sub>Example: [Notes](../README.md#example)</sub>
 
 ### External APIs
 
@@ -99,6 +101,8 @@ test('the notes page lists the newest first', () => {
   // ...drive it and assert on page.document
 });
 ```
+
+<sub>Example: [Notes](../README.md#example)</sub>
 
 An app's tests use the template's loader the same way. Keep a `regressions.test.js` for things that were fixed and
 must stay fixed. Each test names what it protects.

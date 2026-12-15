@@ -1,6 +1,4 @@
-# Storage: Database, Migrations, Repositories
-
-[← Contents](../README.md)
+# Storage
 
 ## The Database
 
@@ -45,6 +43,8 @@ CREATE INDEX notes_by_date ON notes (saved_at);
 -- V2__note_tags.sql
 ALTER TABLE notes ADD COLUMN tags TEXT;
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 Rules:
 
@@ -100,6 +100,8 @@ public class NoteRepository {
 }
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 ```java
 public record Note(long id, String title, String body, String savedAt) {
 }
@@ -110,7 +112,7 @@ With no extra code, every `@Repository` gets these from `RepositorySupport`:
 - **The connection is kept for the whole call.** A repository that calls another, or a query run while reading
   another's rows, doesn't wait on itself.
 - **Each call is traced by its name,** e.g. `NoteRepository.recent (0.4 ms)`. The SQL and its values are never
-  traced. See [Debugging](debugging.md).
+  traced. See [Troubleshooting](../troubleshooting.md).
 
 The template's own `SettingsRepository` is a working example.
 
@@ -126,6 +128,8 @@ store.transaction(() -> {
     tags.replace(note.id(), note.tags());
 });
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 Settings has the same thing for settings that go together: `settings.transaction(() -> { ... })`.
 
@@ -162,6 +166,8 @@ store.markRefreshed("notes-sync", Instant.now());
 store.refreshedAt("notes-sync");          // Optional<Instant>
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 **Booleans and times:** SQLite has no boolean or time types, so `Sql.values(...)` stores them one way, the way
 `Store` keeps its own: `true` / `false` as `1` / `0`, an `Instant` as ISO-8601 text in UTC. `Sql.map` turns a row
 reader into a `RowMapper`, and `Sql.first` gives a query's first row, if any:
@@ -171,5 +177,7 @@ db.sql("UPDATE notes SET pinned = ?, saved_at = ? WHERE id = ?").params(Sql.valu
 Optional<String> title = Sql.first(db.sql("SELECT title FROM notes WHERE id = ?").params(Sql.values(id))
         .query(Sql.map(rs -> rs.getString(1))).list());
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 The older `store.update / query / first` helpers are **internal since 0.2.0** (they were deprecated in 0.1.0): `Store` uses them for its own tables only. An app runs all its SQL in repositories with `JdbcClient`.

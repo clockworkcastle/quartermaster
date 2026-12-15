@@ -1,6 +1,5 @@
 # Decisions
 
-[← Contents](../README.md)
 
 Why the template is the way it is. Each entry is short: what was decided, why, and what was rejected. Add one when
 something is decided. Don't rewrite old ones: if a decision changes, add a new entry that replaces it and mark the old

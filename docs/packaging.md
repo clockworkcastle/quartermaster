@@ -1,6 +1,4 @@
-# Desktop Mode And Packaging
-
-[← Contents](../README.md)
+# Desktop And Packaging
 
 ## Desktop Mode
 

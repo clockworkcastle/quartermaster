@@ -1,6 +1,4 @@
-# REST API And Errors
-
-[← Contents](../README.md)
+# REST API
 
 The pages talk to the server through JSON endpoints under `/api`. Pages (HTML) aren't part of the API.
 
@@ -117,6 +115,8 @@ public class NotesApiController {
 }
 ```
 
+<sub>Example: [Notes](../../README.md#example)</sub>
+
 ## Errors: ProblemDetail
 
 Errors use the standard format (RFC 9457, `application/problem+json`):
@@ -125,6 +125,8 @@ Errors use the standard format (RFC 9457, `application/problem+json`):
 {"type": "about:blank", "title": "Bad Request", "status": 400,
  "detail": "Invalid id: ../x", "instance": "/api/notes/../x"}
 ```
+
+<sub>Example: [Notes](../../README.md#example)</sub>
 
 `ApiErrors` maps exceptions to responses, so controllers only throw:
 

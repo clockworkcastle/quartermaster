@@ -1,6 +1,4 @@
-# API Allowances (Steward)
-
-[← Contents](../README.md)
+# API Allowances
 
 Apps keep within their outside APIs' allowances with **Steward**, a library of its own
 ([clockworkcastle/steward](https://github.com/clockworkcastle/steward), `io.github.clockworkcastle:steward`), which

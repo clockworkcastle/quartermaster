@@ -1,6 +1,4 @@
-# Debugging And Tracing
-
-[← Contents](../README.md)
+# Troubleshooting
 
 ## The Switches
 
@@ -53,7 +51,7 @@ Trace: [Notes sync] · 1200 ms · NoteRepository.save ×12 (3.1 ms) · external:
 
 **Requests** and **`@Scheduled` methods** are traced by Spring itself, so nothing is needed for those.
 
-**Repository calls** are traced automatically for every `@Repository` (see [Storage](storage.md)).
+**Repository calls** are traced automatically for every `@Repository` (see [Storage](configuration/storage.md)).
 
 **External API calls** made with a `RestClient` built from Spring's `RestClient.Builder` are observed by Spring
 itself (`http.client.requests`), so they're traced with nothing to add, under their host. To give the service a
@@ -96,6 +94,8 @@ ApiCalls.record("Weather API", request.uri(), status, (System.nanoTime() - t0) /
 ApiCalls.job("Notes sync", () -> sync.run());
 ```
 
+<sub>Example: [Notes](../README.md#example)</sub>
+
 Work handed to another thread stays in the same trace:
 
 ```java
@@ -107,7 +107,7 @@ With the tools off, all of these simply run the work and record nothing.
 ## API Docs: Swagger UI
 
 Swagger UI is at **`/swagger-ui.html`** and the OpenAPI document at `/v3/api-docs`. Only the `/api/...` URLs are
-listed. See [REST API and errors](api.md) for how to document an app's endpoints.
+listed. See [REST API](usage/rest-api.md) for how to document an app's endpoints.
 
 ## The Log
 
