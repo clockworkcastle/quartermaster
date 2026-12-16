@@ -9,7 +9,11 @@ What Quartermaster adds:
 
 - **Its tables** made by Quartermaster's own migrations (`db/local-app/V2__steward.sql` and `V3__steward_runs.sql`,
   kept the same as Steward's schema by `StewardTableTest`), and kept by Clear Data.
-- **`GET /api/allowances`**: every allowance now (limit, spent, left, kept spare, when it resets), for the Settings page.
+- **Steward's web API at `/api/steward`** ([Steward: Web API](https://clockworkcastle.github.io/steward/usage/web-api/)):
+  Steward serves it; the template only sets where (`steward.web.base-path`, which your app can change) and groups it
+  as "Steward" in the API docs. Its answers are Steward's own JSON, not `ApiAnswer`; `App.getJson` hands them over as
+  they are.
+- **`GET /api/steward/allowances`**: every allowance now (limit, spent, left, kept spare, when it resets), for the Settings page.
 - **`Meta.Usage.of(u.spent(), u.remaining(), u.resetsAt())`** with `u = steward.usage(resource, spent)`: an answer's `meta.usage` (D21).
 
 An app declares its allowances as beans:
@@ -36,13 +40,13 @@ work runs, the page asks for Steward's offer and shows it; Steward checks the ch
 
 ```js
 // one action, or several on one API as a plan
-App.getJson('/api/allowances/offer?action=timetables&units=75')
-App.sendJson('/api/allowances/offer', [{ action: 'timetables', units: 75 }, { action: 'history', units: 6 }])
+App.getJson('/api/steward/actions/timetables/confirmation?units=75')
+App.sendJson('/api/steward/confirmation', [{ action: 'timetables', units: 75 }, { action: 'history', units: 6 }])
   .then(function (offer) { return UI.offer({ title: 'Refresh', offer: offer, ok: 'Refresh', always: true }); })
   .then(function (choice) { if (choice) run(choice.parts); });   // null: Not Now or Cancel
 ```
 
-- **`GET` / `POST /api/allowances/offer`**: whether to ask, why, the choices (All, What Fits, Important Only, Not Now),
+- **`GET /api/steward/actions/{action}/confirmation?units=`** and **`POST /api/steward/confirmation`**: whether to ask, why, the choices (All, What Fits, Important Only, Not Now),
   each with its cost, whether it fits and its line (number first), and the API's usage. No calls; an action not
   declared is a 400.
 - **`UI.offer({title, offer, ok, always})`**: the pop-up (usage box, Steward's why, the choices); resolves the choice
@@ -67,22 +71,22 @@ Breakdown timetables(Timetables t) {
 }
 ```
 
-- **`GET /api/allowances/breakdown?action=`**: Steward's answer: the API, the action's priority, the unit, how many
+- **`GET /api/steward/actions/{action}/calls`**: Steward's answer: the API, the action's priority, the unit, how many
   are due of how many, the due ones' cost ("up to 2 calls"), and each call (its label, what it's for, its group,
   whether it's due and why not), the due ones numbered in What Fits' order. No calls; an action not declared is a
-  400, one with no breakdown a 404. (Steward's own `/actuator/steward/{api}/{action}` answers the same, when exposed.)
+  400, one with no calls list a 404. (Steward's own `/actuator/steward/{api}/{action}` answers the same, when exposed.)
 - **`UI.breakdown({action, title})`**: the pop-up; a call that isn't due shows the app's reason, else "saved: skipped
   now". A usage box row naming its action, `[text, bold, {action}]`, is a link that opens it.
 
 ## The Usage Box, From Steward
 
-Give the kit's usage box an allowance as `/api/allowances` answers it, and Steward's usage level for a run of your
+Give the kit's usage box an allowance as `/api/steward/allowances` answers it, and Steward's usage level for a run of your
 work; the box draws the rest, the same in every app:
 
 ```js
-App.getJson('/api/allowances').then(function (a) {
-  var odds = a.items.find(function (n) { return n.resource === 'odds-api'; });
-  return App.getJson('/api/allowances/level?resource=odds-api&each=23&low=60&medium=25').then(function (level) {
+App.getJson('/api/steward/allowances').then(function (a) {
+  var odds = a.find(function (n) { return n.resource === 'odds-api'; });
+  return App.getJson('/api/steward/allowances/odds-api/level?each=23&low=60&medium=25').then(function (level) {
     box.replaceChildren(UI.usage({ api: 'The Odds API Usage', now: odds, level: level, costs: [['23 credits per match']] }));
   });
 });
@@ -91,7 +95,7 @@ App.getJson('/api/allowances').then(function (a) {
 - **The bar and its line** ("150 of 500 credits used · 350 remaining · resets on 1 Jan"; a reset within a day shows its
   time, "resets 00:00"), and **Steward's warnings** under it, including "At this rate it runs out around 24 Dec …" and
   "Ran out on 4 of the last 7 days …" (Steward 0.6).
-- **The level:** `GET /api/allowances/level?resource=&each=&low=&medium=` (runs per period: `low` or more is low,
+- **The level:** `GET /api/steward/allowances/{resource}/level?each=&low=&medium=` (runs per period: `low` or more is low,
   `medium` or more medium; no calls) gives Steward's `Level`; the box shows Low / Medium / High Usage in green / amber /
   red with Steward's line ("about 21 a month at 23 credits each") as its tooltip.
 - **Pooled allowances** show a "Pooled" badge.

@@ -32,7 +32,7 @@ Checked by: `StewardWebApiTest`
 `/api/steward/**` SHALL be listed in a "Steward" group and SHALL be the only `/api` URLs allowed to answer without an
 `ApiAnswer`.
 
-Checked by: `ApiDocsTest`
+Checked by: `StewardWebApiTest` (the group), `ApiDocsTest` (the template's own URLs)
 
 #### Scenario: Swagger UI
 - **WHEN** the API docs are read

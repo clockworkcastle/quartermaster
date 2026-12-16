@@ -54,47 +54,26 @@ Checked by: `app.test.js`
 - **WHEN** `App.sendJson` gets a 503 with detail "GOAL API is down"
 - **THEN** the promise rejects with that message, shown in a toast
 
-### Requirement: Offers before work that costs
-`GET /api/allowances/offer?action=&units=` SHALL answer Steward's offer for one declared action, and
-`POST /api/allowances/offer` with a list of `{action, units}` the offer for them as one plan: whether to ask, why, and
-each choice's kind, units, cost, whether it fits and its line (number first), with the API's usage now. It SHALL make
-no API calls; an action not declared SHALL be a 400 ProblemDetail.
+### Requirement: Steward's web API at /api/steward
+The template SHALL serve Steward's web API under `/api/steward` unless the app sets `steward.web.base-path`, and SHALL
+serve no allowance endpoints of its own.
 
-Checked by: `OffersTest`, `AllowancesControllerTest`, `ApiDocsTest`
+Checked by: `StewardWebApiTest`
 
-#### Scenario: Fits
-- **WHEN** "squads" (up to 1 call each, normal) is asked for 12 units with 900 of 1,000 remaining and 50 spare
-- **THEN** `ask` is false and the one choice is All: "up to 12 calls · 850 remaining", fits
+#### Scenario: Default
+- **WHEN** an app sets nothing and `GET /api/steward/allowances` is asked
+- **THEN** 200 with each allowance, and `GET /api/allowances` is a 404
 
-#### Scenario: Doesn't fit
-- **WHEN** a plan of 6 fixtures, 6 results and 75 squads is asked with 110 remaining and 50 spare
-- **THEN** `ask` is true, All isn't offered, and What Fits is "60 calls · squads 48 of the 75"
+#### Scenario: The app's own path
+- **WHEN** the app sets `steward.web.base-path: /steward`
+- **THEN** `GET /steward/allowances` answers
 
-#### Scenario: Unknown action
-- **WHEN** `action=nothing` is asked
-- **THEN** a 400 whose `detail` names it
+### Requirement: Steward's answers in the API docs
+`/api/steward/**` SHALL be listed in a "Steward" group and SHALL be the only `/api` URLs allowed to answer without an
+`ApiAnswer`.
 
-### Requirement: Breakdown of an action's calls
-`GET /api/allowances/breakdown?action=` SHALL answer Steward's breakdown of a declared action's calls (Steward 0.4's
-answer: priority, unit, each call due or not and why not, the due ones numbered in What Fits' order, and their cost). It SHALL make no API calls. An action not
-declared SHALL be a 400 and one with no breakdown a 404 ProblemDetail.
+Checked by: `StewardWebApiTest` (the group), `ApiDocsTest` (the template's own URLs)
 
-Checked by: `BreakdownsTest`, `AllowancesControllerTest`, `ApiDocsTest`
-
-#### Scenario: Squads
-- **WHEN** "squads" (normal priority) lists Peterborough (due), Brentford (not due) and Oxford (due), in that order
-- **THEN** the answer has priority "NORMAL", 2 due of 3, Peterborough numbered 1, Oxford 2 and Brentford unnumbered
-
-#### Scenario: No breakdown
-- **WHEN** "highlights" is declared but has no breakdown
-- **THEN** a 404 whose `detail` says so
-
-### Requirement: Usage level
-`GET /api/allowances/level?resource=&each=&low=&medium=` SHALL answer Steward's usage level for a run costing `each`
-against the bands (runs per period). It SHALL make no API calls; an unknown allowance or bad bands SHALL be a 400.
-
-Checked by: `AllowancesControllerTest`, `ApiDocsTest`
-
-#### Scenario: Odds
-- **WHEN** `resource=odds-api&each=23&low=60&medium=25` on 500 credits a month
-- **THEN** the answer is HIGH, 21 runs, "about 21 a month at 23 credits each"
+#### Scenario: Swagger UI
+- **WHEN** the API docs are read
+- **THEN** `/api/steward/allowances` is in the "Steward" group and every other `/api` URL answers an ApiAnswer

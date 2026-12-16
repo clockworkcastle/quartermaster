@@ -12,8 +12,8 @@ itself (its `web-api` change). The template should keep only what is its own: AP
 - **The kit reads Steward:** the usage box, offer pop-up, breakdown pop-up and cost badges call `/api/steward/…`.
   The answers have the same fields, so only the URLs change. `App.getJson` already hands over an answer that isn't an
   `ApiAnswer` as it is.
-- **API docs:** `ApiDocsTest` accepts Steward's endpoints under `/api/steward` without `ApiAnswer` (they're Steward's
-  format); springdoc lists them under a "Steward" group.
+- **API docs:** springdoc lists Steward's endpoints under a "Steward" group; `ApiDocsTest` still checks every one of
+  the template's own `/api` URLs answers an `ApiAnswer`.
 - **Stays in the template:** API keys (`ApiKey` beans, Settings, Setup), Show API Costs, the kit's drawing, and
   `ApiCalls` tracing.
 - **Docs:** `docs/usage/api-allowances.md` and `rest-api.md` point to Steward's endpoints; a decision records why.

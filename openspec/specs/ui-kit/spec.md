@@ -102,10 +102,10 @@ Checked by: `ui.test.js`, `templates.test.js`
 - **THEN** a pop-up titled "Squads Refresh" shows a "Normal priority" badge and the 3 calls, 2 numbered "due now"
 
 ### Requirement: The usage box draws Steward's answers
-Given an allowance as `/api/allowances` answers it, `UI.usage` SHALL draw its bar and line itself (used of limit, left,
-and the reset: a time for a daily allowance, a date for a monthly one) and Steward's warnings under it; given a usage
-level answer, it SHALL show Low / Medium / High Usage in green / amber / red with Steward's line as the tooltip; a
-pooled allowance SHALL show a "Pooled" badge.
+Given an allowance as `/api/steward/allowances` answers it, `UI.usage` SHALL draw its bar and line itself (used of
+limit, left, and the reset: a time for a daily allowance, a date for a monthly one) and Steward's warnings under it;
+given a usage level answer, it SHALL show Low / Medium / High Usage in green / amber / red with Steward's line as the
+tooltip; a pooled allowance SHALL show a "Pooled" badge.
 
 Checked by: `ui.test.js`
 

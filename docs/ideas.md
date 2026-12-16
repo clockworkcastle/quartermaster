@@ -9,7 +9,7 @@ and layout, the same for every app.
 
 - **The bar's line belongs here:** "60 of 1,000 calls used · 940 remaining · resets 00:00" is built today by the betting app
   (`settings-page.js`) from Steward's numbers (limit, spent, left, reset, unit). Every app needs the same line, so the
-  usage box should build it from `/api/allowances` itself; apps then format no usage text.
+  usage box should build it from `/api/steward/allowances` itself; apps then format no usage text.
 - **The usage level:** once Steward answers it (`HIGH`, "about 21 matches a month at 23 credits each"), the box draws
   "High Usage" and its colour; the app's own `usageLevel` goes.
 - **The mode:** the title stays "GOAL API Usage" in both modes; the mode is a small badge beside the level badge

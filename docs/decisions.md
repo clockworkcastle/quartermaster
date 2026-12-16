@@ -156,6 +156,8 @@ on both ends (the database keeps snake_case).
 after the fact with a body advice (the docs would lose the shapes); an envelope for errors.
 **Later:** API versioning when there are outside callers (Spring Framework 7 has it built in, e.g. `/api/v1/...`).
 
+One exception: Steward's web API under `/api/steward` answers in Steward's own JSON (D25).
+
 ### D22. Steward: Keep Apps Within Their API Allowances, Independent Of Quartermaster (4 Dec 2026)
 **Decided:** a `steward` package keeps each outside API's allowance (declared as an `Allowance` bean): it refuses a call
 before it would overspend, records what calls spent, takes the API's own count when an answer gives one, starts again
@@ -197,4 +199,14 @@ the pop-up and the clickable rows.
 **The usage box from Steward (6 Dec 2026):** the usage box draws Steward's answers itself (the bar's line, its
 warnings, the usage level from `/api/allowances/level`, a Pooled badge), so apps say only what their work costs and
 their bands; the betting app's own bar lines and `usageLevel` went.
+
+### D25. Steward Serves Its Own Web API; The Template Mounts It At /api/steward (16 Dec 2026)
+
+Offers, breakdowns and usage levels were Steward's logic copied into the template (`Offers`, `Breakdowns`,
+`OfferAnswer`, `AllowancesController`). Steward now answers them itself (`Actions`, plain Java) and serves them in any
+Spring Boot web app (its web API), so an app without Quartermaster gets the same. The template keeps what is its own
+(API keys, the UI, tracing), sets `steward.web.base-path` to `/api/steward` (an app can change it) and groups it as
+"Steward" in the API docs. Those answers are Steward's own JSON, the one exception to D21: wrapping them would mean a
+copy of each endpoint again, and `App.getJson` already hands over an answer that isn't an `ApiAnswer` as it is. An app
+that wants every answer in one format turns Steward's web API off and answers from `Actions` itself.
 

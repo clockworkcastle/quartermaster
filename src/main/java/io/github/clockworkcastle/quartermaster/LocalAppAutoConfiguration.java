@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.boot.autoconfigure.AutoConfigurationExcludeFilter;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
 
 import io.github.clockworkcastle.quartermaster.config.DebugProperties;
@@ -24,6 +25,8 @@ import io.github.clockworkcastle.quartermaster.repository.Store;
 @ComponentScan(basePackages = "io.github.clockworkcastle.quartermaster",
         excludeFilters = @ComponentScan.Filter(type = FilterType.CUSTOM, classes = AutoConfigurationExcludeFilter.class))
 @EnableConfigurationProperties(DebugProperties.class)
+// defaults for the libraries it brings (Steward's web API at /api/steward), however the app starts; the app's own win
+@PropertySource("classpath:local-app-defaults.properties")
 public class LocalAppAutoConfiguration {
 
     @Bean

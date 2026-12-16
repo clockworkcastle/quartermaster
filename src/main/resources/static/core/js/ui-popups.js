@@ -272,7 +272,7 @@
 
   var OFFER_KINDS = { ALL: 'All', WHAT_FITS: 'What Fits', IMPORTANT_ONLY: 'Important Only', NOT_NOW: 'Not Now' };
   /**
-   * Before work that costs: Steward's offer (GET or POST /api/allowances/offer) as a pop-up: the API's usage box with
+   * Before work that costs: Steward's offer (GET /api/steward/actions/{action}/confirmation, or POST /api/steward/confirmation) as a pop-up: the API's usage box with
    * the cost on its bar, Steward's why, and its choices (All, What Fits, Important Only, Not Now), each with its line.
    * Resolves with the choice picked, or null for Not Now or Cancel. An offer that doesn't ask resolves All at once,
    * with no pop-up, unless opts.always (for work the person wants to confirm every time).
@@ -303,7 +303,7 @@
   }
 
   /**
-   * The calls one declared action would make (GET /api/allowances/breakdown: Steward's breakdown answer): its
+   * The calls one declared action would make (GET /api/steward/actions/{action}/calls: Steward's answer): its
    * priority, then the calls by group, the due ones numbered in What Fits' order, each "due now" or why not (the app's
    * reason, else "saved: skipped now"). No calls.
    * opts: {action, title (default "<Action> Refresh"), answer (a breakdown answer already in hand: nothing asked)}.
@@ -312,7 +312,7 @@
   function breakdown(opts) {
     var title = opts.title || String(opts.action || '').replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) + ' Refresh';
     var ask = opts.answer ? Promise.resolve(opts.answer)
-      : App.getJson('/api/allowances/breakdown?action=' + encodeURIComponent(opts.action));
+      : App.getJson('/api/steward/actions/' + encodeURIComponent(opts.action) + '/calls');
     return modal({ ui: 'Pop-up: Breakdown', title: title, size: 'lg', load: function () { return ask.then(breakdownBody); } });
   }
   function breakdownBody(a) {

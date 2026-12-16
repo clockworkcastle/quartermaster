@@ -2,7 +2,7 @@
 // spends an API's calls, with Steward's cost for it, number first ("1 call", "75 calls (max)" for an "up to",
 // "~72 calls" for a learnt one). A button says what it runs: data-action (a Steward Action the app declares) and data-units (default
 // 1), or, for work Steward has already priced as a whole (a plan, a learnt match), its line in data-cost-text. The
-// cost is Steward's offer (GET /api/allowances/offer: no API calls), asked once per action and units on the
+// cost is Steward's offer (GET /api/steward/actions/{action}/confirmation: no API calls), asked once per action and units on the
 // page; CostBadges.refresh() asks again (after work has run). With the setting off nothing is asked or added.
 (function () {
   var asked = {};
@@ -18,7 +18,7 @@
   function costOf(action, units) {
     var key = action + '|' + units;
     if (!asked[key]) {
-      asked[key] = App.getJson('/api/allowances/offer?action=' + encodeURIComponent(action) + '&units=' + units)
+      asked[key] = App.getJson('/api/steward/actions/' + encodeURIComponent(action) + '/confirmation?units=' + units)
         .then(badgeText).catch(function () { return null; });   // not declared, or the server's away: no badge
     }
     return asked[key];
