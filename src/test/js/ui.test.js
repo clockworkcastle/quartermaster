@@ -286,7 +286,7 @@ test('UI.confirm: what it uses on top, a note by the buttons, and OK off until r
   void again;
 });
 
-// Steward's offer (GET /api/steward/actions/{action}/confirmation, POST /api/steward/confirmation): 110 of 1,000 calls left, 50 kept spare
+// Steward's offer (GET /api/allowances/actions/{action}/confirmation, POST /api/allowances/confirmation): 110 of 1,000 calls left, 50 kept spare
 const OFFER = { ask: true, why: '87 calls needed, 60 remaining',
   choices: [{ kind: 'WHAT_FITS', units: 0, cost: 60, fits: true, text: '60 calls · squads 48 of the 75', parts: [] },
             { kind: 'NOT_NOW', units: 0, cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC', parts: [] }],
@@ -986,7 +986,7 @@ test('pop-ups load as cards do: the bar under the title (no spinner) until load\
   assert.ok(grid.body.querySelector('.ui-stat .badge'), 'a badge as a value');
 });
 
-// action-breakdowns: the calls an action would make (GET /api/steward/actions/{action}/calls)
+// action-breakdowns: the calls an action would make (GET /api/allowances/actions/{action}/calls)
 const BREAKDOWN = { action: 'squads', api: 'scores-api', priority: 'NORMAL', due: 2, total: 3, calls: [
   { order: 1, label: 'Peterborough United · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: true },
   { order: null, label: 'Brentford · squad', why: 'players and their season stats', group: 'Tue 8 Dec', due: false, notDueBecause: 'saved after their last game' },
@@ -1024,7 +1024,7 @@ test('UI.usage: a cost row naming its action is a link that opens its breakdown'
 });
 
 // usage-box-from-steward: the usage box draws Steward's answers
-test('UI.usage({now}): the bar, its line and Steward\'s warnings from /api/steward/allowances', () => {
+test('UI.usage({now}): the bar, its line and Steward\'s warnings from /api/allowances', () => {
   const w = load(['ui.js']);
   const reset = new Date(Date.now() + 3 * 3600000);
   const box = w.UI.usage({ api: 'GOAL API Usage', now: { resource: 'goal-api', unit: 'calls', limit: 1000, spent: 60, remaining: 940,

@@ -1,5 +1,5 @@
 // Show API Costs (cost-badges.js): a button marked data-action (and data-units) gets a small badge with Steward's cost
-// for it (GET /api/steward/actions/{action}/confirmation), number first; with the setting off, nothing is asked or added.
+// for it (GET /api/allowances/actions/{action}/confirmation), number first; with the setting off, nothing is asked or added.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load, settle } = require('./load-scripts');
@@ -12,9 +12,9 @@ const page = on => load(['app.js', 'ui.js', 'cost-badges.js'], {
         '<button id="priced" data-cost-text="~72 calls">Follow</button>',
   before: w => { w.SHOW_API_COSTS = on; },
   routes: {
-    '/api/steward/actions/highlights/confirmation?units=1': offer('1 call · 838 remaining'),
-    '/api/steward/actions/squads/confirmation?units=75': offer('up to 75 calls · 838 remaining'),
-    '/api/steward/actions/live/confirmation?units=1': offer('about 72 calls · 838 remaining')
+    '/api/allowances/actions/highlights/confirmation?units=1': offer('1 call · 838 remaining'),
+    '/api/allowances/actions/squads/confirmation?units=75': offer('up to 75 calls · 838 remaining'),
+    '/api/allowances/actions/live/confirmation?units=1': offer('about 72 calls · 838 remaining')
   } });
 const badge = (w, id) => { const b = w.document.getElementById(id).querySelector('[data-api-cost]'); return b ? b.textContent : null; };
 

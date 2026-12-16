@@ -25,11 +25,11 @@ Checked by: `PagesTest`, `StewardWebApiTest` (Action and Calls beans)
 
 #### Scenario: Action
 - **WHEN** an app declares `Action.of("scores-api", "squads", Cost.each(1))` as a bean
-- **THEN** `/api/steward/actions/squads/confirmation?units=1` answers
+- **THEN** `/api/allowances/actions/squads/confirmation?units=1` answers
 
 #### Scenario: Breakdown
 - **WHEN** an app declares a Steward `Calls` for "squads"
-- **THEN** `/api/steward/actions/squads/calls` lists its calls
+- **THEN** `/api/allowances/actions/squads/calls` lists its calls
 
 ### Requirement: Tables and SQL
 An app's tables SHALL be Flyway files in `db/migration` and its SQL SHALL be in `@Repository` classes, which are traced and connected with no extra code.

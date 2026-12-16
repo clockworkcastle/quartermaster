@@ -29,8 +29,8 @@ import io.github.clockworkcastle.steward.Calls;
 import io.github.clockworkcastle.steward.Cost;
 
 /**
- * use-steward-web-api (outside the template's package, so its component scan leaves this app alone): the template serves Steward's web API at /api/steward (an app can move it), finds the app's
- * Action and Calls beans through Steward, lists it as "Steward" in the API docs, and has no allowance URLs of its own.
+ * use-steward-web-api (outside the template's package, so its component scan leaves this app alone): the template serves Steward's web API at /api/allowances (an app can move it), finds the app's
+ * Action and Calls beans through Steward, lists it as "Allowances" in the API docs, and has no allowance URLs of its own.
  */
 @SpringBootTest(classes = StewardWebApiTest.TestApp.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class StewardWebApiTest {
@@ -77,30 +77,31 @@ class StewardWebApiTest {
     }
 
     @Test
-    void stewardsWebApiIsAtApiSteward() throws Exception {
-        assertThat(get("/api/steward/allowances").body()).contains("\"resource\":\"notes-api\"");
-        assertThat(get("/api/steward/actions/sync/confirmation?units=3").body()).contains("\"text\":\"3 calls · 1000 remaining\"");
-        assertThat(get("/api/steward/actions/sync/calls").body()).contains("Shopping list");
-        assertThat(get("/api/steward/actions/share/calls").statusCode()).isEqualTo(404);
-        assertThat(get("/api/steward/actions/nothing/confirmation?units=1").statusCode()).isEqualTo(400);
+    void stewardsWebApiIsAtApiAllowances() throws Exception {
+        assertThat(get("/api/allowances").body()).contains("\"resource\":\"notes-api\"");
+        assertThat(get("/api/allowances/actions/sync/confirmation?units=3").body()).contains("\"text\":\"3 calls · 1000 remaining\"");
+        assertThat(get("/api/allowances/actions/sync/calls").body()).contains("Shopping list");
+        assertThat(get("/api/allowances/actions/share/calls").statusCode()).isEqualTo(404);
+        assertThat(get("/api/allowances/actions/nothing/confirmation?units=1").statusCode()).isEqualTo(400);
     }
 
     @Test
     void theTemplateHasNoAllowanceUrlsOfItsOwn() throws Exception {
-        assertThat(get("/api/allowances").statusCode()).isEqualTo(404);
-        assertThat(get("/steward/allowances").statusCode()).isEqualTo(404);
+        assertThat(get("/api/steward").statusCode()).isEqualTo(404);              // its old place
+        assertThat(get("/api/steward/allowances").statusCode()).isEqualTo(404);
+        assertThat(get("/allowances").statusCode()).isEqualTo(404);                // Steward's own default, not used here
     }
 
     @Test
-    void theApiDocsGroupItAsSteward() throws Exception {
+    void theApiDocsGroupItAsAllowances() throws Exception {
         String docs = get("/v3/api-docs").body();
-        assertThat(docs).contains("\"/api/steward/allowances\"").contains("\"name\":\"Steward\"").doesNotContain("steward-web-controller");
+        assertThat(docs).contains("\"/api/allowances\"").contains("\"name\":\"Allowances\"").doesNotContain("steward-web-controller");
     }
 
     @Test
     void anAppCanMoveIt() {   // the template's default is under the app's own settings
         new ApplicationContextRunner().withUserConfiguration(Defaults.class)
-                .run(c -> assertThat(c.getEnvironment().getProperty("steward.web.base-path")).isEqualTo("/api/steward"));
+                .run(c -> assertThat(c.getEnvironment().getProperty("steward.web.base-path")).isEqualTo("/api/allowances"));
         new ApplicationContextRunner().withUserConfiguration(Defaults.class).withPropertyValues("steward.web.base-path=/steward")
                 .run(c -> assertThat(c.getEnvironment().getProperty("steward.web.base-path")).isEqualTo("/steward"));
     }

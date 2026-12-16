@@ -25,22 +25,23 @@ public class ApiDocs {
                         + "(application/problem+json)."));
     }
 
-    /** Just the /api/... URLs: the pages (HTML) aren't an API. Steward's web API is grouped as "Steward". */
+    /** Just the /api/... URLs: the pages (HTML) aren't an API. Steward's web API is grouped as "Allowances". */
     @Bean
     public OpenApiCustomizer localAppApiOnly(org.springframework.core.env.Environment env) {
-        String steward = env.getProperty("steward.web.base-path", "/steward") + "/";
+        String base = env.getProperty("steward.web.base-path", "/allowances");
+        java.util.function.Predicate<String> isSteward = p -> p.equals(base) || p.startsWith(base + "/");
         return api -> {
             if (api.getPaths() != null) {
                 api.getPaths().keySet().removeIf(p -> !p.startsWith("/api/"));
                 api.getPaths().forEach((path, item) -> {
-                    if (path.startsWith(steward)) {
+                    if (isSteward.test(path)) {
                         item.readOperations().forEach(op -> op.setTags(java.util.List.of(STEWARD)));
                     }
                 });
                 if (api.getTags() != null) {
                     api.getTags().removeIf(t -> t.getName().startsWith("steward-web"));
                 }
-                if (api.getPaths().keySet().stream().anyMatch(p -> p.startsWith(steward))) {
+                if (api.getPaths().keySet().stream().anyMatch(isSteward)) {
                     api.addTagsItem(new io.swagger.v3.oas.models.tags.Tag().name(STEWARD).description(
                             "Steward's web API: each API's allowance, usage level, whether to ask before work that "
                             + "costs, and an action's calls. No calls out; answers in Steward's own format."));
@@ -49,5 +50,5 @@ public class ApiDocs {
         };
     }
 
-    static final String STEWARD = "Steward";
+    static final String STEWARD = "Allowances";
 }

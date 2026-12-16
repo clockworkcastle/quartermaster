@@ -25,7 +25,7 @@ import io.github.clockworkcastle.quartermaster.repository.Store;
 @ComponentScan(basePackages = "io.github.clockworkcastle.quartermaster",
         excludeFilters = @ComponentScan.Filter(type = FilterType.CUSTOM, classes = AutoConfigurationExcludeFilter.class))
 @EnableConfigurationProperties(DebugProperties.class)
-// defaults for the libraries it brings (Steward's web API at /api/steward), however the app starts; the app's own win
+// defaults for the libraries it brings (Steward's web API at /api/allowances), however the app starts; the app's own win
 @PropertySource("classpath:local-app-defaults.properties")
 public class LocalAppAutoConfiguration {
 

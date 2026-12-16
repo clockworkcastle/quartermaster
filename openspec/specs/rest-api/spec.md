@@ -54,26 +54,26 @@ Checked by: `app.test.js`
 - **WHEN** `App.sendJson` gets a 503 with detail "GOAL API is down"
 - **THEN** the promise rejects with that message, shown in a toast
 
-### Requirement: Steward's web API at /api/steward
-The template SHALL serve Steward's web API under `/api/steward` unless the app sets `steward.web.base-path`, and SHALL
+### Requirement: Steward's web API at /api/allowances
+The template SHALL serve Steward's web API under `/api/allowances` unless the app sets `steward.web.base-path`, and SHALL
 serve no allowance endpoints of its own.
 
 Checked by: `StewardWebApiTest`
 
 #### Scenario: Default
-- **WHEN** an app sets nothing and `GET /api/steward/allowances` is asked
-- **THEN** 200 with each allowance, and `GET /api/allowances` is a 404
+- **WHEN** an app sets nothing and `GET /api/allowances` is asked
+- **THEN** 200 with each allowance, and `GET /api/steward` (its old place) is a 404
 
 #### Scenario: The app's own path
 - **WHEN** the app sets `steward.web.base-path: /steward`
-- **THEN** `GET /steward/allowances` answers
+- **THEN** `GET /steward` answers
 
 ### Requirement: Steward's answers in the API docs
-`/api/steward/**` SHALL be listed in a "Steward" group and SHALL be the only `/api` URLs allowed to answer without an
+`/api/allowances/**` SHALL be listed in an "Allowances" group and SHALL be the only `/api` URLs allowed to answer without an
 `ApiAnswer`.
 
 Checked by: `StewardWebApiTest` (the group), `ApiDocsTest` (the template's own URLs)
 
 #### Scenario: Swagger UI
 - **WHEN** the API docs are read
-- **THEN** `/api/steward/allowances` is in the "Steward" group and every other `/api` URL answers an ApiAnswer
+- **THEN** `/api/allowances` is in the "Allowances" group and every other `/api` URL answers an ApiAnswer
