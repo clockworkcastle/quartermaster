@@ -213,3 +213,7 @@ that wants every answer in one format turns Steward's web API off and answers fr
 Same day: moved from `/api/steward` to `/api/allowances`, and Steward dropped its own `/allowances` part, so the
 base is the list itself (`/api/allowances`, `/api/allowances/{resource}`, `/api/allowances/actions/{action}/calls`).
 The address names what it is for, not the library behind it.
+
+D25 again (17 Dec): Show API Costs badges ask Steward's `/price` for what a button does (`data-action`, `data-field-*`,
+`data-units`), not `/confirmation` for a count the page worked out, so a page holds no prices.
+

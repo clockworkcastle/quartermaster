@@ -51,9 +51,10 @@ App.sendJson('/api/allowances/confirmation', [{ action: 'timetables', units: 75 
   declared is a 400.
 - **`UI.offer({title, offer, ok, always})`**: the pop-up (usage box, Steward's why, the choices); resolves the choice
   picked, or null. An offer that doesn't ask resolves All at once, unless `always`.
-- **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's cost on every button marked
-  `data-action="timetables"` (and `data-units="75"`). An app may declare its own setting under the bean name
-  `showApiCostsSetting`; otherwise the template's is used.
+- **Show API Costs** (Settings › General, off unless switched on): a badge with Steward's price on every button that
+  says what it does: `data-action="timetables"`, its action's fields as `data-field-*` (`data-field-line="victoria"`) and
+  a count as `data-units="75"`, priced by `/api/allowances/actions/{action}/price`. The page never says a cost. An app
+  may declare its own setting under the bean name `showApiCostsSetting`; otherwise the template's is used.
 
 ## What A Piece Of Work Calls: Breakdowns
 

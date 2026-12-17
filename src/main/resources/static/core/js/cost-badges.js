@@ -1,25 +1,35 @@
 // Show API Costs (Settings › General, off unless switched on; steward-offers): a small badge on each button that
-// spends an API's calls, with Steward's cost for it, number first ("1 call", "75 calls (max)" for an "up to",
-// "~72 calls" for a learnt one). A button says what it runs: data-action (a Steward Action the app declares) and data-units (default
-// 1), or, for work Steward has already priced as a whole (a plan, a learnt match), its line in data-cost-text. The
-// cost is Steward's offer (GET /api/allowances/actions/{action}/confirmation: no API calls), asked once per action and units on the
-// page; CostBadges.refresh() asks again (after work has run). With the setting off nothing is asked or added.
+// spends an API's calls, with Steward's price for it, number first ("1 call", "75 calls (max)" for an "up to"). A
+// button says what it does, never what it costs: data-action (a Steward action), its fields as data-field-<name>
+// attributes (data-field-commentary="true") and data-units for a count (default 1); or, for work Steward has already
+// priced as a whole (a plan, a learnt match), its line in data-cost-text. The price is Steward's
+// (GET /api/allowances/actions/{action}/price: no API calls), asked once per action and fields on the page;
+// CostBadges.refresh() asks again (after work has run). With the setting off nothing is asked or added.
 (function () {
   var asked = {};
 
-  /** The offer's cost line, short: All's "12 calls · 838 remaining" -> "12 calls"; when it doesn't fit, the why's amount. */
-  function badgeText(o) {
-    var all = (o.choices || []).filter(function (c) { return c.kind === 'ALL'; })[0];
-    var t = all ? all.text : (o.why || '').split(' needed')[0];
-    t = String(t || '').split(' · ')[0].replace(/^about /, '~');
-    return (/^up to /.test(t) ? t.slice(6) + ' (max)' : t) || null;   // number first: "75 calls (max)" 
+  /** Steward's price, short: "up to 75 calls" -> "75 calls (max)". */
+  function badgeText(p) {
+    var t = String((p && p.text) || '');
+    return (/^up to /.test(t) ? t.slice(6) + ' (max)' : t) || null;   // number first: "75 calls (max)"
   }
 
-  function costOf(action, units) {
-    var key = action + '|' + units;
+  /** What a button does, as /price's query: its data-field-* attributes, then data-units. */
+  function queryOf(btn) {
+    var q = [];
+    btn.getAttributeNames().forEach(function (name) {
+      if (name.indexOf('data-field-') === 0) q.push(encodeURIComponent(name.slice(11)) + '=' + encodeURIComponent(btn.getAttribute(name)));
+    });
+    var units = parseInt(btn.getAttribute('data-units'), 10);
+    if (!isNaN(units)) q.push('units=' + units);
+    return q.join('&');
+  }
+
+  function costOf(action, query) {
+    var key = action + '?' + query;
     if (!asked[key]) {
-      asked[key] = App.getJson('/api/allowances/actions/' + encodeURIComponent(action) + '/confirmation?units=' + units)
-        .then(badgeText).catch(function () { return null; });   // not declared, or the server's away: no badge
+      asked[key] = App.getJson('/api/allowances/actions/' + encodeURIComponent(action) + '/price' + (query ? '?' + query : ''))
+        .then(badgeText).catch(function () { return null; });   // not an action Steward knows, or the server's away: no badge
     }
     return asked[key];
   }
@@ -30,8 +40,8 @@
     var list = (root || document).querySelectorAll('[data-action], [data-cost-text]');
     for (var i = 0; i < list.length; i++) {
       (function (btn) {
-        var units = parseInt(btn.getAttribute('data-units'), 10), given = btn.getAttribute('data-cost-text');
-        var cost = given !== null ? Promise.resolve(given || null) : costOf(btn.getAttribute('data-action'), isNaN(units) ? 1 : units);
+        var given = btn.getAttribute('data-cost-text');
+        var cost = given !== null ? Promise.resolve(given || null) : costOf(btn.getAttribute('data-action'), queryOf(btn));
         cost.then(function (t) {
           var old = btn.querySelector('[data-api-cost]');
           if (old && old.textContent === t) return;
@@ -56,7 +66,8 @@
   // pages draw their buttons as they go: badge them once the page has settled after each change
   var observer = null, pending = false;
   function watch() {
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-action', 'data-units', 'data-cost-text'] });
+    // (all attributes: a data-field-* can change, and attributeFilter takes no prefix; marking again is cheap)
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
   }
   function later() {
     if (pending) return;

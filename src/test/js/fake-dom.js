@@ -78,6 +78,7 @@ class Element extends Node {
     if (k === 'checked') this.checked = true;
     if (k === 'disabled') this.disabled = true;
   }
+  getAttributeNames() { return Object.keys(this.attributes); }
   getAttribute(k) { return k === 'class' ? this.className : (k in this.attributes ? this.attributes[k] : null); }
   hasAttribute(k) { return k in this.attributes || (k === 'class' && !!this.className); }
   removeAttribute(k) { delete this.attributes[k]; }
