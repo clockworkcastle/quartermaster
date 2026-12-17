@@ -393,4 +393,6 @@ test('Settings: each API key has a Required or Optional badge by its name, with 
   assert.deepStrictEqual(need.map(b => b.textContent), ['Required', 'Optional']);
   assert.match(need[0].title, /needs this key/);
   assert.match(need[1].title, /works without it/);
+  assert.ok(need[0].className.includes('text-bg-warning'), 'Required: yellow');
+  assert.ok(need[1].className.includes('text-bg-light'), 'Optional: muted');
 });

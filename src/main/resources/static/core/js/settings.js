@@ -62,7 +62,7 @@ window.Settings = (function () {
   }
   /** Required or Optional by a key's name (optional-api-keys): whether the app needs it. */
   function requiredBadge(k) {
-    var optional = k.required === false, b = UI.badge(optional ? 'Optional' : 'Required', optional ? 'muted' : 'primary');
+    var optional = k.required === false, b = UI.badge(optional ? 'Optional' : 'Required', optional ? 'muted' : 'warning');   // Required: yellow
     b.classList.add('ms-2', 'api-key-need');
     b.title = optional ? 'The app works without it; what it adds is off until it\'s saved.' : 'The app needs this key.';
     return b;

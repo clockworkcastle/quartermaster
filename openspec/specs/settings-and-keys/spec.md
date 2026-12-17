@@ -71,8 +71,8 @@ Checked by: `ApiCostsAutoConfigurationTest`, `cost-badges.test.js`
 - **THEN** it's still on and buttons that spend calls show their cost
 
 ### Requirement: Required or optional keys
-Each API key in Setup and Settings SHALL show a badge beside its name: "Required" for a key the app needs, "Optional"
-for one it works without, with a tooltip saying which. Required keys SHALL be listed first, then optional ones, each
+Each API key in Setup and Settings SHALL show a badge beside its name: "Required" (yellow) for a key the app needs,
+"Optional" (muted) for one it works without, with a tooltip saying which. Required keys SHALL be listed first, then optional ones, each
 in the app's order.
 
 Checked by: `settings.test.js`
