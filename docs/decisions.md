@@ -217,3 +217,7 @@ The address names what it is for, not the library behind it.
 D25 again (17 Dec): Show API Costs badges ask Steward's `/price` for what a button does (`data-action`, `data-field-*`,
 `data-units`), not `/confirmation` for a count the page worked out, so a page holds no prices.
 
+D26 (17 Dec): an `ApiKey` can be optional (`required()` false). Setup waits only for required keys, and each key
+shows Required or Optional, so an app that works without an API (the betting app without The Odds API) can be used
+before its key is saved. Usage boxes always show their mode: Individual or Pooled.
+

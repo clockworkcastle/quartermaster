@@ -95,7 +95,8 @@ Options:
 ## An API The App Needs A Key For
 
 Declare an `ApiKey`. Setup gets an API Keys step and Settings an API Keys card. The app counts as set up once every
-key is saved.
+required key is saved. A key is required unless it overrides `required()` to return false: an optional key is one the
+app works without (what it adds stays off until it's saved). Each key shows a Required or Optional badge by its name.
 
 ```java
 @Bean

@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * An outside API the app needs a key for (a bean of the app's). Setup gets an API Keys step and Settings an API Keys
- * card; the app counts as set up once every key is saved. The key is read with {@code apiKeys.key(name())}.
+ * card; the app counts as set up once every required key is saved. The key is read with {@code apiKeys.key(name())}.
  */
 public interface ApiKey {
 
@@ -16,6 +16,14 @@ public interface ApiKey {
 
     /** Where to get or manage a key (the ⓘ pop-up's Request API Key). */
     String getKeyUrl();
+
+    /**
+     * Whether the app needs this key (Setup waits for it; the page shows "Required"), or works without it ("Optional":
+     * what it adds is off until it's saved). Default: required.
+     */
+    default boolean required() {
+        return true;
+    }
 
     /** The ⓘ pop-up's Used for. */
     default List<String> uses() {

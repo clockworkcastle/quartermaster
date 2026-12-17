@@ -30,12 +30,13 @@ public final class SettingsApi {
             @Schema(description = "What the app uses it for") List<String> uses,
             @Schema(description = "The API's plans") List<String> plans,
             String plansUrl,
-            @Schema(description = "What checking the key costs", example = "Free") String checkCost) {
+            @Schema(description = "What checking the key costs", example = "Free") String checkCost,
+            @Schema(description = "The app needs it (false: it works without it)", example = "true") boolean required) {
 
     }
 
     @Schema(description = "A key saved (or removed), and whether the app is set up now")
-    public record KeySaved(@JsonUnwrapped KeyStatus status, @Schema(description = "Set up: storage chosen and every key in") boolean ready) {
+    public record KeySaved(@JsonUnwrapped KeyStatus status, @Schema(description = "Set up: storage chosen and every required key in") boolean ready) {
     }
 
     @Schema(description = "A new API key: blank removes it")

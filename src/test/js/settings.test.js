@@ -383,3 +383,14 @@ test('Settings: Storage is a Card Inputs (the template\'s), its tabs Local and C
   assert.deepStrictEqual(card.querySelectorAll('.card-header .nav-link').map(b => b.textContent), ['Local', 'Cloud Backup']);
   assert.ok(card.querySelectorAll('.tab-pane')[1].querySelector('.ui-empty'), 'Cloud Backup: the template\'s Empty (Coming later)');
 });
+
+// optional-api-keys: each key says whether the app needs it
+test('Settings: each API key has a Required or Optional badge by its name, with a tooltip', async () => {
+  const ODDS = Object.assign({}, KEY, { name: 'odds-api', label: 'Odds API', set: false, key: '', required: false });
+  const w = page({ routes: { '/api/settings': { keys: [Object.assign({}, KEY, { required: true }), ODDS], ready: true, theme: 'black', mode: 'auto', themes: THEMES, sounds: true } } });
+  await settle();
+  const need = w.document.querySelectorAll('.api-key-need');
+  assert.deepStrictEqual(need.map(b => b.textContent), ['Required', 'Optional']);
+  assert.match(need[0].title, /needs this key/);
+  assert.match(need[1].title, /works without it/);
+});

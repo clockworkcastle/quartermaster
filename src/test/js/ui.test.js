@@ -1033,7 +1033,12 @@ test('UI.usage({now}): the bar, its line and Steward\'s warnings from /api/allow
   const hhmm = reset.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   assert.ok(box.textContent.includes('60 of 1,000 calls used · 940 remaining · resets ' + hhmm));
   assert.ok(box.textContent.includes('At this rate it runs out around 16:40, 7 hours before it resets.'));
-  assert.ok(!box.textContent.includes('Pooled'), 'individual: no badge');
+  const mode = box.querySelectorAll('.badge').filter(b => b.textContent === 'Individual');
+  assert.equal(mode.length, 1, 'individual: says so');
+  assert.match(mode[0].title, /yours alone/);
+  assert.ok(!box.textContent.includes('Pooled'));
+  const none = w.UI.usage({ api: 'X', now: { unit: 'calls', limit: 10, spent: 0, remaining: 10, warnings: [] } });
+  assert.equal(none.querySelectorAll('.badge').length, 0, 'no mode given: no badge');
 });
 
 test('UI.usage({now}): a monthly reset says its date; a pooled allowance says Pooled', () => {

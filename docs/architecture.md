@@ -79,7 +79,7 @@ sequenceDiagram
 ```
 
 - **SetupGate** sends the app's pages to Setup until the app is ready. That means a storage place is chosen, every
-  `ApiKey` is saved and every `ReadyCheck` passes.
+  required `ApiKey` is saved and every `ReadyCheck` passes.
 - **PageModel** adds what every page needs to the model: the app's name, theme, menu, slots and debug flags.
 - **ApiErrors** turns exceptions into standard JSON errors (see [REST API](usage/rest-api.md)).
 - **RepositorySupport** wraps every `@Repository`. Each call keeps the database's one connection for its whole

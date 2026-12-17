@@ -53,6 +53,11 @@ public class ApiKeys {
         return keys.stream().allMatch(k -> !key(k.name()).isEmpty());
     }
 
+    /** Every required key saved (optional ones may be missing): what Setup waits for. */
+    public boolean requiredSet() {
+        return keys.stream().filter(ApiKey::required).allMatch(k -> !key(k.name()).isEmpty());
+    }
+
     /** Saves a key (blank removes it). */
     public void set(String name, String value) {
         ApiKey k = find(name);
@@ -93,7 +98,7 @@ public class ApiKeys {
 
     /**
      * What the pages show for a key: {name, label, getKey, set, key (for its masked box: Show reveals it), ending,
-     * preview, uses, plans, plansUrl, checkCost}.
+     * preview, uses, plans, plansUrl, checkCost, required}.
      */
     public SettingsApi.KeyStatus status(String name) {
         ApiKey k = find(name);
@@ -103,6 +108,6 @@ public class ApiKeys {
                 : key.length() >= 4 ? "…" + key.substring(key.length() - 4) : null;
         return new SettingsApi.KeyStatus(k.name(), k.label(), k.getKeyUrl(), !key.isEmpty(), key,
                 key.length() >= 4 ? key.substring(key.length() - 4) : null, preview, k.uses(), k.plans(), k.plansUrl(),
-                k.checkCost());
+                k.checkCost(), k.required());
     }
 }

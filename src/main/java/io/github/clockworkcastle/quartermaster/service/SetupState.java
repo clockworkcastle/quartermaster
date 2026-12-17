@@ -31,6 +31,6 @@ public class SetupState {
     }
 
     public boolean ready() {
-        return storage.chosen() && keys.allSet() && checks.stream().allMatch(ReadyCheck::ready);
+        return storage.chosen() && keys.requiredSet() && checks.stream().allMatch(ReadyCheck::ready);
     }
 }

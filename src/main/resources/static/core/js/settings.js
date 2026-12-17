@@ -60,6 +60,13 @@ window.Settings = (function () {
   function infoButton(k) {
     return UI.iconButton('info', 'What it\'s used for, plans and how to get a key', function () { showInfo(keys[k.name] || k); });
   }
+  /** Required or Optional by a key's name (optional-api-keys): whether the app needs it. */
+  function requiredBadge(k) {
+    var optional = k.required === false, b = UI.badge(optional ? 'Optional' : 'Required', optional ? 'muted' : 'primary');
+    b.classList.add('ms-2', 'api-key-need');
+    b.title = optional ? 'The app works without it; what it adds is off until it\'s saved.' : 'The app needs this key.';
+    return b;
+  }
   /** Which button a key row shows: true Save (no key saved, or the box isn't the saved key), false Remove. */
   function keyButton(set, saved, typed) {
     return !set || typed.trim() !== saved;
@@ -72,6 +79,7 @@ window.Settings = (function () {
     var name = el('span', null, k.label);
     // its ⓘ by the name (an app can put it elsewhere instead, e.g. on its usage box: <div id="keys" data-info="app">)
     if (SETUP || !$('keys') || $('keys').getAttribute('data-info') !== 'app') name.appendChild(infoButton(k));
+    name.appendChild(requiredBadge(k));
     var save = UI.button('Save', { size: 'sm', title: 'Checks the key works, then saves it (' + (k.checkCost || 'free') +
       '); a key that doesn\'t work isn\'t saved' });
     var remove = UI.button('Remove', { size: 'sm', kind: 'outline', title: 'Removes this key' });

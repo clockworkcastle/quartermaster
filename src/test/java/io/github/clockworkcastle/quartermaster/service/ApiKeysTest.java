@@ -60,6 +60,20 @@ class ApiKeysTest {
     }
 
     @Test
+    void anOptionalKeyMissingStillCountsAsSetUp() {
+        ApiKeys[] ref = new ApiKeys[1];
+        ApiKeys some = new ApiKeys(TestApp.settings(store), List.of(TestApp.key("goal-api", "other-key-456", ref),
+                TestApp.key("odds-api", "good-key-123", ref, false)));
+        ref[0] = some;
+        assertThat(some.requiredSet()).as("the required one missing").isFalse();
+        some.set("goal-api", "other-key-456");
+        assertThat(some.requiredSet()).as("only the optional one missing").isTrue();
+        assertThat(some.allSet()).isFalse();
+        assertThat(some.status("odds-api").required()).isFalse();
+        assertThat(some.status("goal-api").required()).isTrue();
+    }
+
+    @Test
     void onlySomethingThatLooksLikeAKeyIsSaved() {
         assertThatThrownBy(() -> keys.set("odds-api", "short")).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> keys.set("odds-api", "has spaces in it")).isInstanceOf(IllegalArgumentException.class);

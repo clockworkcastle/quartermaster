@@ -99,7 +99,7 @@ App.getJson('/api/allowances').then(function (a) {
 - **The level:** `GET /api/allowances/{resource}/level?each=&low=&medium=` (runs per period: `low` or more is low,
   `medium` or more medium; no calls) gives Steward's `Level`; the box shows Low / Medium / High Usage in green / amber /
   red with Steward's line ("about 21 a month at 23 credits each") as its tooltip.
-- **Pooled allowances** show a "Pooled" badge.
+- **Mode**: each box shows "Individual" (the key is yours alone) or "Pooled" (one key shared by everyone), from Steward's `mode`.
 
 Passing `used`, `limit`, `text`, `notes` and `level: [label, kind, tip]` yourself still works.
 

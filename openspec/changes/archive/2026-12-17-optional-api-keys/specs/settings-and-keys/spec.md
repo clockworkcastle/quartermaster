@@ -4,7 +4,7 @@
 Each API key in Setup and Settings SHALL show a badge beside its name: "Required" for a key the app needs, "Optional"
 for one it works without, with a tooltip saying which.
 
-Checked by: no test yet
+Checked by: `settings.test.js`
 
 #### Scenario: One of each
 - **WHEN** the app declares GOAL API (required) and The Odds API (optional)

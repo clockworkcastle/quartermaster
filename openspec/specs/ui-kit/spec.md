@@ -115,7 +115,7 @@ Checked by: `ui.test.js`, `templates.test.js`
 Given an allowance as `/api/allowances` answers it, `UI.usage` SHALL draw its bar and line itself (used of
 limit, left, and the reset: a time for a daily allowance, a date for a monthly one) and Steward's warnings under it;
 given a usage level answer, it SHALL show Low / Medium / High Usage in green / amber / red with Steward's line as the
-tooltip; a pooled allowance SHALL show a "Pooled" badge.
+tooltip; it SHALL show the allowance's mode as a badge, "Individual" or "Pooled".
 
 Checked by: `ui.test.js`
 
@@ -126,3 +126,7 @@ Checked by: `ui.test.js`
 #### Scenario: High usage
 - **WHEN** the level answer is HIGH, "about 21 a month at 23 credits each"
 - **THEN** the badge reads "High Usage" in red, with that line as its tooltip
+
+#### Scenario: Mode
+- **WHEN** GOAL API's answer has mode INDIVIDUAL and another's POOLED
+- **THEN** the first box shows an "Individual" badge and the second a "Pooled" badge

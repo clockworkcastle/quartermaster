@@ -42,7 +42,13 @@ public final class TestApp {
 
     /** An API key whose check works only for {@code good}. */
     public static ApiKey key(String name, String good, ApiKeys[] keys) {
+        return key(name, good, keys, true);
+    }
+
+    /** A test key the app needs (required) or works without. */
+    public static ApiKey key(String name, String good, ApiKeys[] keys, boolean required) {
         return new ApiKey() {
+            public boolean required() { return required; }
             public String name() { return name; }
             public String label() { return name.toUpperCase(); }
             public String getKeyUrl() { return "https://example.com/" + name; }
