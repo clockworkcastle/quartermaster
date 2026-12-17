@@ -1011,6 +1011,19 @@ test('UI.breakdown: the priority, the calls by group, the due ones numbered, eac
   assert.ok(text.indexOf('Tue 8 Dec') < text.indexOf('Wed 9 Dec'), 'grouped in order');
 });
 
+// a call can cost more than one unit: each call's cost shows, and the due calls' total in the header
+test('UI.breakdown: each call\'s cost and the total, number first (15 calls at 3 credits: 45 credits (max))', async () => {
+  const w = load(['ui.js']);
+  const calls = [1, 2].map(i => ({ order: i, label: 'Game ' + i, group: 'Premier League', due: true, cost: 3 }));
+  w.UI.breakdown({ action: 'extra-markets', answer: { action: 'extra-markets', priority: 'NORMAL', unit: 'credits', due: 2, total: 2,
+    cost: 'up to 6 credits', amount: 6, calls } });
+  await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
+  const text = w.document.querySelectorAll('.modal').pop().querySelector('.modal-body').textContent;
+  assert.match(text, /2 of 2 due now · 6 credits \(max\)/);
+  assert.match(text, /Game 1.*3 credits/);
+  assert.doesNotMatch(text, /up to/);
+});
+
 test('UI.usage: a cost row naming its action is a link that opens its breakdown', async () => {
   const w = load(['ui.js']);
   const box = w.UI.usage({ api: 'Scores API', used: 10, limit: 100,

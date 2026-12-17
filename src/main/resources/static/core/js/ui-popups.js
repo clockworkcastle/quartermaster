@@ -315,11 +315,18 @@
       : App.getJson('/api/allowances/actions/' + encodeURIComponent(opts.action) + '/calls');
     return modal({ ui: 'Pop-up: Breakdown', title: title, size: 'lg', load: function () { return ask.then(breakdownBody); } });
   }
+  /** A number of an allowance's units in words: 1 credit, 3 credits, 1 call. */
+  function units(n, unit) {
+    unit = unit || 'calls';
+    return n + ' ' + (n === 1 ? unit.replace(/s$/, '') : unit);
+  }
   function breakdownBody(a) {
     var body = el('div', 'ui-breakdown'), p = PRIORITIES[a.priority] || [a.priority, 'muted'];
     var head = el('div', 'd-flex align-items-center gap-2 mb-2');
+    // the due calls and what they cost together (Steward's line, number first: "45 credits (max)")
+    var total = String(a.cost || ''), costs = /^up to /.test(total) ? total.slice(6) + ' (max)' : total;
     head.append(badge(p[0], p[1]), el('span', 'text-muted', a.due + ' of ' + a.total + ' due now'
-      + (a.due > 1 ? ' · numbered in the order What Fits keeps them' : '')));
+      + (costs ? ' · ' + costs : '') + (a.due > 1 ? ' · numbered in the order What Fits keeps them' : '')));
     body.appendChild(head);
     if (!(a.calls || []).length) { body.appendChild(empty('Nothing to fetch.')); return body; }
     var group = {}, t = null;
@@ -335,6 +342,8 @@
       var tr = el('tr', c.due ? '' : 'text-muted');
       tr.append(el('td', 'text-end pe-2', c.order != null ? c.order + '.' : '–'),
         fill(el('td', 'w-100'), [el('div', 'text-body', c.label), c.why ? el('div', 'small text-muted', c.why) : null]),
+        // what this call costs (a call can cost more than one: 3 credits for 3 markets)
+        el('td', 'text-nowrap text-end small text-muted pe-2', c.cost != null ? units(c.cost, a.unit) : ''),
         // not due: the app's reason (Steward's notDueBecause), else the usual one
         fill(el('td', 'text-nowrap'), badge(c.due ? 'due now' : c.notDueBecause || 'saved: skipped now', c.due ? 'success' : 'muted')));
       t.appendChild(tr);
