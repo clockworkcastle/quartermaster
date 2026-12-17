@@ -30,10 +30,11 @@ public class ApiKeys {
 
     public ApiKeys(Settings settings, List<ApiKey> keys) {
         this.settings = settings;
-        this.keys = keys;
+        // required keys first, then optional ones, each in the app's order (a stable sort)
+        this.keys = keys.stream().sorted(java.util.Comparator.comparing(k -> !k.required())).toList();
     }
 
-    /** The APIs the app needs keys for (none: Setup has no API Keys step). */
+    /** The APIs the app has keys for, required ones first (none: Setup has no API Keys step). */
     public List<ApiKey> all() {
         return keys;
     }

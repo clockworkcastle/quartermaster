@@ -70,6 +70,10 @@ class ApiKeysTest {
         assertThat(some.requiredSet()).as("only the optional one missing").isTrue();
         assertThat(some.allSet()).isFalse();
         assertThat(some.status("odds-api").required()).isFalse();
+        ApiKeys optionalFirst = new ApiKeys(TestApp.settings(store), List.of(TestApp.key("odds-api", "good-key-123", ref, false),
+                TestApp.key("goal-api", "other-key-456", ref), TestApp.key("news-api", "news-key-789", ref)));
+        assertThat(optionalFirst.all()).extracting(ApiKey::name).as("required first, each in the app's order")
+                .containsExactly("goal-api", "news-api", "odds-api");
         assertThat(some.status("goal-api").required()).isTrue();
     }
 

@@ -54,7 +54,7 @@ Checked by: `SettingsTest`, `ApiCallsTest`, `ApiKeysTest`
 ### Requirement: Calls left
 Each API's calls left (limit, remaining, reset) SHALL be recorded and shown as a usage bar.
 
-Checked by: `settings.test.js`, `ui.test.js` (the bar); the betting app's `GoalApiClientTest` (calls left read from each answer)
+Checked by: `settings.test.js`, `ApiKeysTest`, `ui.test.js` (the bar); the betting app's `GoalApiClientTest` (calls left read from each answer)
 
 #### Scenario: After a call
 - **WHEN** an answer has `X-RateLimit-Remaining: 940` of 1,000
@@ -72,10 +72,15 @@ Checked by: `ApiCostsAutoConfigurationTest`, `cost-badges.test.js`
 
 ### Requirement: Required or optional keys
 Each API key in Setup and Settings SHALL show a badge beside its name: "Required" for a key the app needs, "Optional"
-for one it works without, with a tooltip saying which.
+for one it works without, with a tooltip saying which. Required keys SHALL be listed first, then optional ones, each
+in the app's order.
 
 Checked by: `settings.test.js`
 
 #### Scenario: One of each
 - **WHEN** the app declares GOAL API (required) and The Odds API (optional)
 - **THEN** GOAL API shows "Required" and The Odds API "Optional", whether or not their keys are saved
+
+#### Scenario: Required first
+- **WHEN** the app declares The Odds API (optional) before GOAL API (required)
+- **THEN** GOAL API is listed first
