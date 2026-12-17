@@ -1062,3 +1062,13 @@ test('UI.usage({level}): Steward\'s level as Low / Medium / High Usage, its line
   assert.match(b.className, /danger/);
   assert.equal(b.title, 'about 21 a month at 23 credits each');
 });
+
+// a usage level for work that costs nothing (Data Refresh off, odds off): No Usage, not Low
+test('UI.usage({level}): NONE reads No Usage, muted', () => {
+  const w = load(['ui.js']);
+  const box = w.UI.usage({ api: 'GOAL API Usage', level: { kind: 'NONE', howMany: 9e18, each: 0, text: 'costs nothing' } });
+  const b = box.querySelectorAll('.badge').filter(x => /Usage$/.test(x.textContent))[0];
+  assert.equal(b.textContent, 'No Usage');
+  assert.ok(b.className.includes('text-bg-light'));
+  assert.equal(b.title, 'costs nothing');
+});

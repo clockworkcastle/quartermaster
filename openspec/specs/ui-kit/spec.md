@@ -114,8 +114,8 @@ Checked by: `ui.test.js`, `templates.test.js`
 ### Requirement: The usage box draws Steward's answers
 Given an allowance as `/api/allowances` answers it, `UI.usage` SHALL draw its bar and line itself (used of
 limit, left, and the reset: a time for a daily allowance, a date for a monthly one) and Steward's warnings under it;
-given a usage level answer, it SHALL show Low / Medium / High Usage in green / amber / red with Steward's line as the
-tooltip; it SHALL show the allowance's mode as a badge, "Individual" or "Pooled".
+given a usage level answer, it SHALL show No Usage (grey) / Low / Medium / High Usage (green / amber / red) with
+Steward's line as the tooltip; it SHALL show the allowance's mode as a badge, "Individual" or "Pooled".
 
 Checked by: `ui.test.js`
 

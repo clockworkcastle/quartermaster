@@ -114,11 +114,11 @@
   }
   var MODES = { INDIVIDUAL: ['Individual', 'This key is yours alone.'],
                 POOLED: ['Pooled', 'One key shared by everyone, with your share shown separately.'] };
-  var LEVELS = { LOW: ['Low Usage', 'success'], MEDIUM: ['Medium Usage', 'warning'], HIGH: ['High Usage', 'danger'] };
+  var LEVELS = { NONE: ['No Usage', 'muted'], LOW: ['Low Usage', 'success'], MEDIUM: ['Medium Usage', 'warning'], HIGH: ['High Usage', 'danger'] };
   /**
    * A usage box from Steward's answers: u.now (an allowance as /api/allowances answers it) gives the bar, its line
    * ("60 of 1,000 calls used · 940 left · resets 00:00", or "… · resets on 1 Jan" when the reset is over a day away)
-   * and Steward's warnings under it, and the Individual / Pooled badge; u.level (/api/allowances/{resource}/level's answer) the Low / Medium /
+   * and Steward's warnings under it, and the Individual / Pooled badge; u.level (/api/allowances/{resource}/level's answer) the No / Low / Medium /
    * High badge with Steward's line as its tooltip. Fields given as before still work.
    */
   function fromSteward(u) {
