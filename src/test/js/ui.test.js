@@ -1019,8 +1019,10 @@ test('UI.breakdown: each call\'s cost and the total, number first (15 calls at 3
     cost: 'up to 6 credits', amount: 6, calls } });
   await new Promise(r => setTimeout(r, 0)); await new Promise(r => setTimeout(r, 0));
   const text = w.document.querySelectorAll('.modal').pop().querySelector('.modal-body').textContent;
-  assert.match(text, /2 of 2 due now · 6 credits \(max\)/);
+  assert.match(text, /2 of 2 due now/);
   assert.match(text, /Game 1.*3 credits/);
+  const total = w.document.querySelectorAll('.modal').pop().querySelector('.ui-breakdown-total').textContent;
+  assert.equal(total, 'Total6 credits (max)', 'a Total row under the list, number first');
   assert.doesNotMatch(text, /up to/);
 });
 

@@ -101,8 +101,8 @@ Checked by: `cost-badges.test.js`
 - **THEN** its badge reads "75 calls (max)"
 
 ### Requirement: The breakdown pop-up
-`UI.breakdown({action, title})` SHALL show the breakdown answer as a pop-up: the action's priority as a badge, the due
-calls' total cost (number first), the calls by group, the due ones numbered, each with its own cost and marked "due now"
+`UI.breakdown({action, title})` SHALL show the breakdown answer as a pop-up: the action's priority as a badge, the calls
+by group, a Total row under them with the due calls' cost (number first), the due ones numbered, each with its own cost and marked "due now"
 or with why it isn't (the app's reason, else "saved: skipped now"). A usage-box cost row that names an
 action SHALL be a link that opens it.
 
@@ -114,7 +114,7 @@ Checked by: `ui.test.js`, `templates.test.js`
 
 #### Scenario: Calls of their own cost
 - **WHEN** an extra-markets answer has 15 due calls at 3 credits each, "up to 45 credits"
-- **THEN** the header reads "15 of 15 due now · 45 credits (max)" and each call shows "3 credits"
+- **THEN** each call shows "3 credits" and a Total row under the list reads "45 credits (max)"
 
 ### Requirement: The usage box draws Steward's answers
 Given an allowance as `/api/allowances` answers it, `UI.usage` SHALL draw its bar and line itself (used of

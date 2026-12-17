@@ -323,10 +323,8 @@
   function breakdownBody(a) {
     var body = el('div', 'ui-breakdown'), p = PRIORITIES[a.priority] || [a.priority, 'muted'];
     var head = el('div', 'd-flex align-items-center gap-2 mb-2');
-    // the due calls and what they cost together (Steward's line, number first: "45 credits (max)")
-    var total = String(a.cost || ''), costs = /^up to /.test(total) ? total.slice(6) + ' (max)' : total;
     head.append(badge(p[0], p[1]), el('span', 'text-muted', a.due + ' of ' + a.total + ' due now'
-      + (costs ? ' · ' + costs : '') + (a.due > 1 ? ' · numbered in the order What Fits keeps them' : '')));
+      + (a.due > 1 ? ' · numbered in the order What Fits keeps them' : '')));
     body.appendChild(head);
     if (!(a.calls || []).length) { body.appendChild(empty('Nothing to fetch.')); return body; }
     var group = {}, t = null;
@@ -348,6 +346,16 @@
         fill(el('td', 'text-nowrap'), badge(c.due ? 'due now' : c.notDueBecause || 'saved: skipped now', c.due ? 'success' : 'muted')));
       t.appendChild(tr);
     });
+    // the due calls' total, as its own row under the list (Steward's line, number first: "45 credits (max)")
+    var total = String(a.cost || '');
+    if (total) {
+      var tt = el('table', 'table table-sm mb-0 mt-2 ui-breakdown-total'), tb = el('tbody'), row = el('tr', 'fw-semibold');
+      row.append(el('td', 'pe-2', ''), el('td', 'w-100 text-body', 'Total' + (a.due < a.total ? ' (the ' + a.due + ' due now)' : '')),
+        el('td', 'text-nowrap text-end pe-2', /^up to /.test(total) ? total.slice(6) + ' (max)' : total), el('td', null, ''));
+      tb.appendChild(row);
+      tt.appendChild(tb);
+      body.appendChild(tt);
+    }
     return body;
   }
 
