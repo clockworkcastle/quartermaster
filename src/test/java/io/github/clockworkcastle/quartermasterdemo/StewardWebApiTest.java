@@ -23,14 +23,14 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
-import io.github.clockworkcastle.steward.Action;
+import io.github.clockworkcastle.steward.StewardAction;
 import io.github.clockworkcastle.steward.Spends;
-import io.github.clockworkcastle.steward.Allowance;
+import io.github.clockworkcastle.steward.StewardAllowance;
 import io.github.clockworkcastle.steward.Calls;
 
 /**
  * use-steward-web-api (outside the template's package, so its component scan leaves this app alone): the template serves Steward's web API at /api/allowances (an app can move it), finds the app's
- * Action and Calls beans through Steward, lists it as "Allowances" in the API docs, and has no allowance URLs of its own.
+ * StewardAction and Calls beans through Steward, lists it as "Allowances" in the API docs, and has no allowance URLs of its own.
  */
 @SpringBootTest(classes = StewardWebApiTest.TestApp.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class StewardWebApiTest {
@@ -55,11 +55,11 @@ class StewardWebApiTest {
     @EnableAutoConfiguration
     static class TestApp {
         /** Two actions, each a class of its own: sync has a calls list, share doesn't. */
-        @Spends("notes-api") record Sync() implements Action {}
-        @Spends("notes-api") record Share() implements Action {}
+        @Spends("notes-api") record Sync() implements StewardAction {}
+        @Spends("notes-api") record Share() implements StewardAction {}
 
-        @Bean Allowance notesAllowance() {
-            return new Allowance() {
+        @Bean StewardAllowance notesAllowance() {
+            return new StewardAllowance() {
                 public String resource() { return "notes-api"; }
                 public long limit() { return 1000; }
                 public Period period() { return Period.DAY; }

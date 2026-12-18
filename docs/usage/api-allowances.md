@@ -2,7 +2,7 @@
 
 Apps keep within their outside APIs' allowances with **Steward**, a library of its own
 ([clockworkcastle/steward](https://github.com/clockworkcastle/steward), `io.github.clockworkcastle:steward`), which
-every app gets with Quartermaster (D22): API keys and their usage are one feature. An app declares an `Allowance`
+every app gets with Quartermaster (D22): API keys and their usage are one feature. An app declares a `StewardAllowance`
 beside each `ApiKey`, with the same name. Steward's README says how to declare one and spend through it.
 
 What Quartermaster adds:
@@ -20,7 +20,7 @@ An app declares its allowances as beans:
 
 ```java
 @Component
-class TrainsAllowance implements Allowance {    // io.github.clockworkcastle.steward.Allowance
+class TrainsAllowance implements StewardAllowance {    // io.github.clockworkcastle.steward.Allowance
     public String resource() { return "trains-api"; }
     public String label() { return "Example Trains API"; }
     public long limit() { return 1000; }
@@ -36,10 +36,10 @@ work again when it runs.
 
 ```java
 @Spends("trains-api") @Cost(1) @UpTo                       // "up to": as many as fit
-public record Timetables() implements Action {}
+public record Timetables() implements StewardAction {}
 
 @Spends("trains-api") @Cost(1) @Importance(Priority.OPTIONAL)
-public record History() implements Action {}
+public record History() implements StewardAction {}
 ```
 
 ```js

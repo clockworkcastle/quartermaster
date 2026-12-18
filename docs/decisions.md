@@ -187,7 +187,7 @@ betting app had four ways of adding up a cost. **Needed Steward 0.3.1:** What Fi
 cut down where they can be), so a refresh that doesn't all fit can still do most of it.
 
 **Action classes (18 Dec 2026):** with Steward 0.12 the work is declared as action classes in the app's packages
-(`@Spends("trains-api") @Cost(1) record Timetables() implements Action`), not `Action` beans; Steward finds them by
+(`@Spends("trains-api") @Cost(1) record Timetables() implements StewardAction`), not `Action` beans; Steward finds them by
 name.
 
 ### D24. Breakdowns: The App's List, The Template's Answer And Pop-up (6 Dec 2026)
