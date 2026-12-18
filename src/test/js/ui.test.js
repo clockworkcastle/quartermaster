@@ -5,6 +5,13 @@ const { load, plain } = require('./load-scripts');
 
 function kit() { return load(['ui.js']).UI; }
 
+test('UI.numberFirst: Steward\'s "up to 75 calls" reads "75 calls (max)"; any other line as it is', () => {
+  const UI = kit();
+  assert.equal(UI.numberFirst('up to 75 calls'), '75 calls (max)');
+  assert.equal(UI.numberFirst('6 calls'), '6 calls');
+  assert.equal(UI.numberFirst(null), '');
+});
+
 test('UI.plural: "1 call", "3 calls", "0 credits"', () => {
   const UI = kit();
   assert.strictEqual(UI.plural(1, 'call'), '1 call');

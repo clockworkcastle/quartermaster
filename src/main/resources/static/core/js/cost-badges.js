@@ -11,7 +11,7 @@
   /** Steward's price, short: "up to 75 calls" -> "75 calls (max)". */
   function badgeText(p) {
     var t = String((p && p.text) || '');
-    return (/^up to /.test(t) ? t.slice(6) + ' (max)' : t) || null;   // number first: "75 calls (max)"
+    return UI.numberFirst(t) || null;   // number first: "75 calls (max)"
   }
 
   /** What a button does, as /price's query: its data-field-* attributes, then data-units. */

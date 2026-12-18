@@ -61,13 +61,17 @@ Checked by: the tests themselves
 - **THEN** `node --test "src/test/js/*.test.js"` runs every script test
 
 ### Requirement: Wording
-Labels SHALL be short, button labels Capitalised, titles with a capital for every word, a short line above each setting, and cost lines with the number first.
+Labels SHALL be short, button labels Capitalised, titles with a capital for every word, a short line above each setting, and cost lines with the number first (`UI.numberFirst`, which badges, the breakdown pop-up and apps share).
 
-Checked by: review
+Checked by: review, `ui.test.js`
 
 #### Scenario: Cost line
 - **WHEN** a refresh costs 12 credits
 - **THEN** it reads "12 credits per refresh", not "up to 12 credits"
+
+#### Scenario: An up-to cost
+- **WHEN** Steward says "up to 75 calls"
+- **THEN** `UI.numberFirst` makes it "75 calls (max)"
 
 ### Requirement: The offer pop-up
 `UI.offer` SHALL draw a pop-up from an offer answer: the API's usage box with the cost on its bar, Steward's why, and

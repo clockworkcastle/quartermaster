@@ -351,7 +351,7 @@
     if (total) {
       var tt = el('table', 'table table-sm mb-0 mt-2 ui-breakdown-total'), tb = el('tbody'), row = el('tr', 'fw-semibold');
       row.append(el('td', 'pe-2', ''), el('td', 'w-100 text-body', 'Total' + (a.due < a.total ? ' (the ' + a.due + ' due now)' : '')),
-        el('td', 'text-nowrap text-end pe-2', /^up to /.test(total) ? total.slice(6) + ' (max)' : total), el('td', null, ''));
+        el('td', 'text-nowrap text-end pe-2', UI.numberFirst(total)), el('td', null, ''));
       tb.appendChild(row);
       tt.appendChild(tb);
       body.appendChild(tt);

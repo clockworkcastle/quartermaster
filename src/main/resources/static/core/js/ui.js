@@ -63,7 +63,7 @@
 // Bits        UI.badge(text, kind), UI.chip(text, onRemove), UI.progressBar(used, limit, text, right), UI.stat(label,
 //             value, note, kind), UI.empty(title, text, button), UI.loading(text), UI.tooltip(element, text),
 //             UI.code(text, {format})   a block of code, coloured, laid out neatly (format), copied with one click
-//             UI.plural(3, 'call') "3 calls"
+//             UI.plural(3, 'call') "3 calls"; UI.numberFirst('up to 75 calls') "75 calls (max)"
 //             UI.usage({api, info, level, costs, used, limit, text, right}) an API's usage box (as Settings › APIs):
 //               name ⓘ, Low / Medium / High badge, what things cost, its usage bar; UI.usages([...]) two side by side
 // Files: this one is the kit's core (UI.el, UI.plural, UI.icon, UI.mark, UI.define); each part adds its pieces:
@@ -90,6 +90,8 @@ window.UI = (function () {
   }
 
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  /** A cost line, number first: Steward's "up to 75 calls" reads "75 calls (max)"; anything else as it is. */
+  function numberFirst(t) { t = String(t == null ? '' : t); return /^up to /.test(t) ? t.slice(6) + ' (max)' : t; }
 
   // ---------------------------------------------------------------- icons
 
@@ -162,7 +164,7 @@ window.UI = (function () {
       api[k] = NAMES[k] ? function (first) { return mark(make.apply(this, arguments), NAMES[k], first); } : make;
     });
   }
-  var api = { el: el, plural: plural, icon: icon, mark: mark, define: define, _raw: raw,
+  var api = { el: el, plural: plural, numberFirst: numberFirst, icon: icon, mark: mark, define: define, _raw: raw,
     _core: { el: el, fill: fill, plural: plural, icon: icon, mark: mark, NAMES: NAMES } };
   return api;
 })();
