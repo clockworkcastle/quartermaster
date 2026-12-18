@@ -39,6 +39,7 @@ class StewardWebApiTest {
 
     @DynamicPropertySource
     static void props(DynamicPropertyRegistry r) {
+        r.add("management.endpoints.web.exposure.include", () -> "health,steward");
         r.add("local-app.name", () -> "Notes App");
         r.add("local-app.publisher", () -> "local-app-tests");
         r.add("local-app.id", () -> ID);
@@ -83,6 +84,13 @@ class StewardWebApiTest {
         assertThat(get("/api/allowances/actions/sync/calls").body()).contains("Shopping list");
         assertThat(get("/api/allowances/actions/share/calls").statusCode()).isEqualTo(404);
         assertThat(get("/api/allowances/actions/nothing/estimate?units=1").statusCode()).isEqualTo(400);
+    }
+
+    @Test
+    void stewardsActuatorEndpointAnswersOverHttp() throws Exception {   // its class isn't public: Actuator still calls it
+        assertThat(get("/actuator/steward").body()).contains("\"resource\":\"notes-api\"");
+        assertThat(get("/actuator/steward/notes-api").statusCode()).isEqualTo(200);
+        assertThat(get("/actuator/steward/notes-api/sync").body()).contains("Shopping list");
     }
 
     @Test
