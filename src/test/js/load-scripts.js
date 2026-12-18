@@ -108,7 +108,28 @@ function load(files, options) {
 /** Lets pending promises (fake fetches) finish. */
 function settle() { return new Promise(r => setTimeout(r, 0)).then(() => new Promise(r => setTimeout(r, 0))).then(() => new Promise(r => setTimeout(r, 5))); }
 
+/**
+ * Waits, a settle at a time, until check() is true (an error counts as not yet), for up to ms (default 3 s): for a test
+ * that must not depend on how many ticks a page takes when the machine is busy.
+ */
+async function until(check, ms) {
+  const end = Date.now() + (ms || 3000);
+  for (;;) {
+    let ok = false;
+    try { ok = !!check(); } catch (e) { ok = false; }
+    if (ok || Date.now() > end) return ok;
+    await settle();
+  }
+}
+
+/** Waits until a loaded page is quiet: no new fetches and the same text across two settles in a row (up to ms, 3 s). */
+async function quiet(w, ms) {
+  const look = () => w.calls.length + '|' + w.document.body.textContent;
+  let last = null, same = 0;
+  await until(() => { const now = look(); same = now === last ? same + 1 : 0; last = now; return same >= 2; }, ms);
+}
+
 /** Copies a value made inside the sandbox into a plain one, so deepEqual can compare it. */
 function plain(v) { return JSON.parse(JSON.stringify(v)); }
 
-module.exports = { load, settle, plain };
+module.exports = { load, settle, until, quiet, plain };
