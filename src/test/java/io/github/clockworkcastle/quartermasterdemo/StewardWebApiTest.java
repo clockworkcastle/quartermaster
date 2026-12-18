@@ -24,9 +24,9 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 import io.github.clockworkcastle.steward.Action;
+import io.github.clockworkcastle.steward.Spends;
 import io.github.clockworkcastle.steward.Allowance;
 import io.github.clockworkcastle.steward.Calls;
-import io.github.clockworkcastle.steward.Cost;
 
 /**
  * use-steward-web-api (outside the template's package, so its component scan leaves this app alone): the template serves Steward's web API at /api/allowances (an app can move it), finds the app's
@@ -54,7 +54,9 @@ class StewardWebApiTest {
     @SpringBootConfiguration
     @EnableAutoConfiguration
     static class TestApp {
-        static final Action SYNC = Action.of("notes-api", "sync", Cost.each(1));
+        /** Two actions, each a class of its own: sync has a calls list, share doesn't. */
+        @Spends("notes-api") record Sync() implements Action {}
+        @Spends("notes-api") record Share() implements Action {}
 
         @Bean Allowance notesAllowance() {
             return new Allowance() {
@@ -63,9 +65,7 @@ class StewardWebApiTest {
                 public Period period() { return Period.DAY; }
             };
         }
-        @Bean Action syncAction() { return SYNC; }
-        @Bean Action shareAction() { return Action.of("notes-api", "share", Cost.each(1)); }
-        @Bean Calls syncCalls() { return Calls.of(SYNC, () -> List.of(new Calls.Call("Shopping list", null, null, true))); }
+        @Bean Calls syncCalls() { return Calls.of(Sync.class, () -> List.of(new Calls.Call("Shopping list", null, null, true))); }
     }
 
     @LocalServerPort

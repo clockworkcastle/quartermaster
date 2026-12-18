@@ -186,6 +186,10 @@ rationed API needs a cost shown before spending, and a pop-up, a badge and a ref
 betting app had four ways of adding up a cost. **Needed Steward 0.3.1:** What Fits for a plan (its parts in order,
 cut down where they can be), so a refresh that doesn't all fit can still do most of it.
 
+**Action classes (18 Dec 2026):** with Steward 0.12 the work is declared as action classes in the app's packages
+(`@Spends("trains-api") @Cost(1) record Timetables() implements Action`), not `Action` beans; Steward finds them by
+name.
+
 ### D24. Breakdowns: The App's List, The Template's Answer And Pop-up (6 Dec 2026)
 **Decided:** an app may list the calls a declared action would make (`ActionBreakdown` beans); the template answers them
 with the action's priority and What Fits' order (`/api/allowances/breakdown`) and shows them (`UI.breakdown`, opened

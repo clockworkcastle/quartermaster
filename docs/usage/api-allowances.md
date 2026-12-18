@@ -30,12 +30,16 @@ class TrainsAllowance implements Allowance {    // io.github.clockworkcastle.ste
 
 ## Before Work That Costs: Offers, The Pop-up And Cost Badges
 
-An app declares each piece of work that spends calls as a Steward `Action` bean (each with its own name). Before the
-work runs, the page asks for Steward's offer and shows it; Steward checks the chosen work again when it runs.
+An app declares each piece of work that spends calls as a Steward action class in its own packages, named after the
+class ("timetables"). Before the work runs, the page asks for Steward's offer and shows it; Steward checks the chosen
+work again when it runs.
 
 ```java
-@Bean Action timetables() { return Action.of("trains-api", "timetables", Cost.each(1)).ranged(); }   // "up to": as many as fit
-@Bean Action history() { return Action.of("trains-api", "history", Cost.each(1)).at(Priority.OPTIONAL); }
+@Spends("trains-api") @Cost(1) @UpTo                       // "up to": as many as fit
+public record Timetables() implements Action {}
+
+@Spends("trains-api") @Cost(1) @Importance(Priority.OPTIONAL)
+public record History() implements Action {}
 ```
 
 ```js

@@ -15,16 +15,16 @@ Checked by: the apps' builds
 - **THEN** `mvn package` makes its jar with no other plugin setup
 
 ### Requirement: Beans found by type
-An app SHALL add its pieces as beans (`NavItem`, `AppSetting`, `ApiKey`, `SettingsDefaults`, `SettingsValues`, `ReadyCheck`, `UiSlot`, Steward `Action`s for the work that spends calls, and Steward `Calls` listing an action's calls) and the template SHALL find them by type; Steward SHALL find the `Action` and `Calls` beans.
+An app SHALL add its pieces as beans (`NavItem`, `AppSetting`, `ApiKey`, `SettingsDefaults`, `SettingsValues`, `ReadyCheck`, `UiSlot`, and Steward `Calls` listing an action's calls) and the template SHALL find them by type; Steward SHALL find the `Calls` beans, and the work that spends calls as action classes (`implements Action`) in the app's packages.
 
-Checked by: `PagesTest`, `StewardWebApiTest` (Action and Calls beans)
+Checked by: `PagesTest`, `StewardWebApiTest` (action classes and Calls beans)
 
 #### Scenario: Nav item
 - **WHEN** an app declares `new NavItem("Notes", "/notes", 10)`
 - **THEN** Notes is in the top bar
 
 #### Scenario: Action
-- **WHEN** an app declares `Action.of("scores-api", "squads", Cost.each(1))` as a bean
+- **WHEN** an app declares `@Spends("scores-api") record Squads() implements Action` in its packages
 - **THEN** `/api/allowances/actions/squads/confirmation?units=1` answers
 
 #### Scenario: Breakdown
