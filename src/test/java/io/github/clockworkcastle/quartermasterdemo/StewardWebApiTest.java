@@ -79,10 +79,10 @@ class StewardWebApiTest {
     @Test
     void stewardsWebApiIsAtApiAllowances() throws Exception {
         assertThat(get("/api/allowances").body()).contains("\"resource\":\"notes-api\"");
-        assertThat(get("/api/allowances/actions/sync/confirmation?units=3").body()).contains("\"text\":\"3 calls · 1000 remaining\"");
+        assertThat(get("/api/allowances/actions/sync/estimate?units=3").body()).contains("\"text\":\"3 calls · 1000 remaining\"");
         assertThat(get("/api/allowances/actions/sync/calls").body()).contains("Shopping list");
         assertThat(get("/api/allowances/actions/share/calls").statusCode()).isEqualTo(404);
-        assertThat(get("/api/allowances/actions/nothing/confirmation?units=1").statusCode()).isEqualTo(400);
+        assertThat(get("/api/allowances/actions/nothing/estimate?units=1").statusCode()).isEqualTo(400);
     }
 
     @Test

@@ -35,23 +35,23 @@ class ("timetables"). Before the work runs, the page asks for Steward's offer an
 work again when it runs.
 
 ```java
-@Spends("trains-api") @Cost(1) @UpTo                       // "up to": as many as fit
+@Spends("trains-api") @Cost(1) @AtMost                     // "up to": as many as fit
 public record Timetables() implements StewardAction {}
 
-@Spends("trains-api") @Cost(1) @Importance(Priority.OPTIONAL)
+@Spends("trains-api") @Cost(1) @Priority(OPTIONAL)
 public record History() implements StewardAction {}
 ```
 
 ```js
 // one action, or several on one API as a plan
-App.getJson('/api/allowances/actions/timetables/confirmation?units=75')
-App.sendJson('/api/allowances/confirmation', [{ action: 'timetables', units: 75 }, { action: 'history', units: 6 }])
+App.getJson('/api/allowances/actions/timetables/estimate?units=75')
+App.sendJson('/api/allowances/estimate', [{ action: 'timetables', units: 75 }, { action: 'history', units: 6 }])
   .then(function (offer) { return UI.offer({ title: 'Refresh', offer: offer, ok: 'Refresh', always: true }); })
   .then(function (choice) { if (choice) run(choice.parts); });   // null: Not Now or Cancel
 ```
 
-- **`GET /api/allowances/actions/{action}/confirmation?units=`** and **`POST /api/allowances/confirmation`**: whether to ask, why, the choices (All, What Fits, Important Only, Not Now),
-  each with its cost, whether it fits and its line (number first), and the API's usage. No calls; an action not
+- **`GET /api/allowances/actions/{action}/estimate?units=`** and **`POST /api/allowances/estimate`**: whether to ask, why, the choices (All, What Fits, Important Only, Not Now),
+  each with its cost, whether it's affordable and its line (number first), and the API's usage. No calls; an action not
   declared is a 400.
 - **`UI.offer({title, offer, ok, always})`**: the pop-up (usage box, Steward's why, the choices); resolves the choice
   picked, or null. An offer that doesn't ask resolves All at once, unless `always`.

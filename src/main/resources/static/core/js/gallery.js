@@ -365,8 +365,8 @@
     }],
     ['Offer', function () {   // Steward's offer before work that costs (made up here: no API asked)
       UI.offer({ title: 'Title', ok: 'Confirm', offer: { ask: true, why: '87 calls needed, 60 remaining',
-        choices: [{ kind: 'WHAT_FITS', cost: 60, fits: true, text: '60 calls · Item 48 of the 75' },
-                  { kind: 'NOT_NOW', cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC' }],
+        choices: [{ kind: 'WHAT_FITS', cost: 60, affordable: true, text: '60 calls · Item 48 of the 75' },
+                  { kind: 'NOT_NOW', cost: 0, affordable: true, text: 'Not now: starts again at 00:00 UTC' }],
         usage: { label: 'API', unit: 'calls', limit: 1000, remaining: 110 } } })
         .then(function (c) { notify(c ? 'Picked ' + c.text + '.' : 'Not now.', c ? 'success' : 'info'); });
     }],

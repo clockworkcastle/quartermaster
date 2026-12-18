@@ -190,6 +190,9 @@ cut down where they can be), so a refresh that doesn't all fit can still do most
 (`@Spends("trains-api") @Cost(1) record Timetables() implements StewardAction`), not `Action` beans; Steward finds them by
 name.
 
+**One estimate (18 Dec 2026, Steward 0.13):** the offer pop-up and the cost badges ask Steward's estimate
+(`/api/allowances/estimate`, `.../actions/{action}/estimate`); a choice says `affordable` (was `fits`).
+
 ### D24. Breakdowns: The App's List, The Template's Answer And Pop-up (6 Dec 2026)
 **Decided:** an app may list the calls a declared action would make (`ActionBreakdown` beans); the template answers them
 with the action's priority and What Fits' order (`/api/allowances/breakdown`) and shows them (`UI.breakdown`, opened

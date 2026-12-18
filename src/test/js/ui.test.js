@@ -293,10 +293,10 @@ test('UI.confirm: what it uses on top, a note by the buttons, and OK off until r
   void again;
 });
 
-// Steward's offer (GET /api/allowances/actions/{action}/confirmation, POST /api/allowances/confirmation): 110 of 1,000 calls left, 50 kept spare
+// Steward's offer (GET /api/allowances/actions/{action}/estimate, POST /api/allowances/estimate): 110 of 1,000 calls left, 50 kept spare
 const OFFER = { ask: true, why: '87 calls needed, 60 remaining',
-  choices: [{ kind: 'WHAT_FITS', units: 0, cost: 60, fits: true, text: '60 calls · squads 48 of the 75', parts: [] },
-            { kind: 'NOT_NOW', units: 0, cost: 0, fits: true, text: 'Not now: starts again at 00:00 UTC', parts: [] }],
+  choices: [{ kind: 'WHAT_FITS', units: 0, cost: 60, affordable: true, text: '60 calls · squads 48 of the 75', parts: [] },
+            { kind: 'NOT_NOW', units: 0, cost: 0, affordable: true, text: 'Not now: starts again at 00:00 UTC', parts: [] }],
   usage: { resource: 'scores-api', label: 'Scores API', unit: 'calls', limit: 1000, spent: 890, remaining: 110, reserve: 50 } };
 
 test('UI.offer: the usage box, Steward\'s why and its choices; OK resolves the one picked', async () => {
@@ -339,7 +339,7 @@ test('UI.offer: Not Now and Cancel resolve null; an offer that doesn\'t ask reso
   picked = w.UI.offer({ title: 'Refresh', offer: OFFER });
   w.document.querySelectorAll('.modal').pop().dispatchEvent(new w.Event('hidden.bs.modal'));
   assert.strictEqual(await picked, null, 'Cancel');
-  const all = { ask: false, why: null, choices: [{ kind: 'ALL', units: 12, cost: 12, fits: true, text: '12 calls · 838 remaining', parts: [] }],
+  const all = { ask: false, why: null, choices: [{ kind: 'ALL', units: 12, cost: 12, affordable: true, text: '12 calls · 838 remaining', parts: [] }],
     usage: OFFER.usage };
   w = load(['ui.js']);
   const at = await w.UI.offer({ title: 'Refresh', offer: all });

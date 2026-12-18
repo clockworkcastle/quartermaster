@@ -25,7 +25,7 @@ Checked by: `PagesTest`, `StewardWebApiTest` (action classes and Calls beans)
 
 #### Scenario: Action
 - **WHEN** an app declares `@Spends("scores-api") record Squads() implements StewardAction` in its packages
-- **THEN** `/api/allowances/actions/squads/confirmation?units=1` answers
+- **THEN** `/api/allowances/actions/squads/estimate?units=1` answers
 
 #### Scenario: Breakdown
 - **WHEN** an app declares a Steward `Calls` for "squads"

@@ -27,7 +27,7 @@ test('Show API Costs on: each data-action button has Steward\'s price for what i
   assert.equal(badge(w, 'fields'), '4 calls', 'its fields priced by Steward');
   assert.equal(badge(w, 'plain'), null, 'not a spending button');
   assert.equal(badge(w, 'priced'), '~72 calls', 'priced by Steward already (a plan, a learnt match): its line as given');
-  assert.ok(!w.calls.some(c => /confirmation/.test(c.url || c)), 'a price, not an offer');
+  assert.ok(!w.calls.some(c => /estimate/.test(c.url || c)), 'a price, not an estimate');
 });
 
 test('Show API Costs off: no badge, and nothing asked', async () => {
