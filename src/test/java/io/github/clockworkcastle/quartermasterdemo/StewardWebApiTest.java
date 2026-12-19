@@ -66,7 +66,7 @@ class StewardWebApiTest {
                 public Period period() { return Period.DAY; }
             };
         }
-        @Bean Calls syncCalls() { return Calls.of(Sync.class, () -> List.of(new Calls.Call("Shopping list", null, null, true))); }
+        @Bean Calls syncCalls() { return Calls.of(Sync.class, () -> List.of(new Calls.Entry("Shopping list", null, null, true))); }
     }
 
     @LocalServerPort
